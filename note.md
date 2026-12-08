@@ -188,6 +188,7 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
   - Toàn màn hình: ẩn thanh trạng thái + điều hướng (vuốt mép hiện tạm), ẩn lại khi quay về app/đóng hộp thoại. Phần tai thỏ do SystemBars của Capacitor chừa ra (nền đen). Phải đặt `plugins.SystemBars.hidden: true` trong `capacitor.config.json`, nếu không plugin này sẽ hiện lại thanh trạng thái sau `onCreate`.
   - Vào nền: bấm Dừng ván đang chơi + `webView.onPause()/pauseTimers()` (dừng vẽ, hẹn giờ, âm thanh); quay lại vẫn ở màn Tạm dừng.
   - Nút Back: đang chơi → tạm dừng; trang chủ → hộp thoại "Thoát ứng dụng?" (theo ngôn ngữ trong Cài đặt); trang khác → quay lại.
+- Icon: nguồn ở `assets/icon/` (art.svg.part). `python assets/icon/build-icon.py` vẽ lại PNG bằng Chrome rồi tạo mipmap + splash; `--android-only` chỉ tạo mipmap + splash từ PNG có sẵn (notebook Colab chạy bước này trước khi build). Web dùng `icon.svg`/`icon-512.png` (favicon, tiêu đề trang chủ, màn chờ game).
 - Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android\app\build\outputs\apk\debug\app-debug.apk`. Hoặc `npm run open` rồi Build > Build APK.
 
 ## Đăng nhập Google + đồng bộ tiến trình (08/12/2026)
