@@ -546,13 +546,19 @@ html.hc .group { background: #fff; border: 2px solid #000; border-left-width: 6p
 
 /* APK toàn màn hình: nền vẽ tràn cả vùng camera/tai thỏ (viewport-fit=cover);
    chỉ đẩy các phần nằm sát mép xuống/vào để không bị camera che. Trên web env() = 0. */
-.hud, #prompt, #practice-badge { margin-top: env(safe-area-inset-top, 0px); }
+/* Vùng an toàn: env() của WebView, hoặc --cutout-* do app Android đặt (WebView < 140). */
+:root {
+  --sa-top: max(env(safe-area-inset-top, 0px), var(--cutout-top, 0px));
+  --sa-left: max(env(safe-area-inset-left, 0px), var(--cutout-left, 0px));
+  --sa-right: max(env(safe-area-inset-right, 0px), var(--cutout-right, 0px));
+}
+.hud, #prompt, #practice-badge { margin-top: var(--sa-top); }
 .home {
-  padding-top: calc(28px + env(safe-area-inset-top, 0px));
-  padding-left: calc(20px + env(safe-area-inset-left, 0px));
-  padding-right: calc(20px + env(safe-area-inset-right, 0px));
+  padding-top: calc(28px + var(--sa-top));
+  padding-left: calc(20px + var(--sa-left));
+  padding-right: calc(20px + var(--sa-right));
 }
 html.fs-xl .home, html.fs-lg .home {
-  padding-left: calc(10px + env(safe-area-inset-left, 0px));
-  padding-right: calc(10px + env(safe-area-inset-right, 0px));
+  padding-left: calc(10px + var(--sa-left));
+  padding-right: calc(10px + var(--sa-right));
 }

@@ -5,10 +5,14 @@ import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
+import java.util.Locale;
 
 public class MainActivity extends BridgeActivity {
 
@@ -35,6 +39,24 @@ public class MainActivity extends BridgeActivity {
         // sau onCreate; ẩn lại sau đó để không bị hiện lại.
         getWindow().getDecorView().post(this::hideSystemBars);
         getWindow().getDecorView().postDelayed(this::hideSystemBars, 500);
+
+        // Vùng camera/tai thỏ → biến CSS --cutout-* (dự phòng cho WebView < 140, nơi
+        // env(safe-area-inset-*) luôn bằng 0). Đặt lại mỗi khi tải trang hoặc xoay màn hình.
+        ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (v, insets) -> {
+            injectCutoutCss(insets);
+            return insets;
+        });
+        bridge.addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                injectCutoutCss(ViewCompat.getRootWindowInsets(getWindow().getDecorView()));
+            }
+
+            @Override
+            public void onPageLoaded(WebView view) {
+                injectCutoutCss(ViewCompat.getRootWindowInsets(getWindow().getDecorView()));
+            }
+        });
 
         // Nút Back: đang chơi → tạm dừng; trang chủ → hỏi thoát; trang khác → quay lại.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -68,6 +90,17 @@ public class MainActivity extends BridgeActivity {
             .setNegativeButton(vi ? "Ở lại" : "Stay", null)
             .setOnDismissListener((d) -> hideSystemBars())
             .show();
+    }
+
+    private void injectCutoutCss(WindowInsetsCompat insets) {
+        if (insets == null || bridge == null || bridge.getWebView() == null) return;
+        Insets c = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
+        float d = getResources().getDisplayMetrics().density;
+        String js = String.format(Locale.US,
+            "(function(s){s.setProperty('--cutout-top','%.1fpx');s.setProperty('--cutout-right','%.1fpx');" +
+            "s.setProperty('--cutout-bottom','%.1fpx');s.setProperty('--cutout-left','%.1fpx')})(document.documentElement.style)",
+            c.top / d, c.right / d, c.bottom / d, c.left / d);
+        bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(js, null));
     }
 
     // Toàn màn hình: ẩn thanh trạng thái + thanh điều hướng; vuốt từ mép để hiện tạm rồi tự ẩn.
