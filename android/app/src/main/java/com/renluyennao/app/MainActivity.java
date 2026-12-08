@@ -31,6 +31,10 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         hideSystemBars();
+        // Plugin SystemBars của Capacitor áp cấu hình thanh hệ thống bằng tác vụ đẩy vào luồng chính
+        // sau onCreate; ẩn lại sau đó để không bị hiện lại.
+        getWindow().getDecorView().post(this::hideSystemBars);
+        getWindow().getDecorView().postDelayed(this::hideSystemBars, 500);
 
         // Nút Back: đang chơi → tạm dừng; trang chủ → hỏi thoát; trang khác → quay lại.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

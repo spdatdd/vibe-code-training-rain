@@ -185,7 +185,7 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
 ## APK Android (Capacitor 9, 08/12/2026)
 - `package.json` + `capacitor.config.json` (appId `com.renluyennao.app`, webDir `www`). `tools/copy-www.mjs` chép *.html, style.css, games/, dist/ vào `www/` (không commit).
 - `android/app/src/main/java/com/renluyennao/app/MainActivity.java`:
-  - Toàn màn hình: ẩn thanh trạng thái + điều hướng (vuốt mép hiện tạm), ẩn lại khi quay về app/đóng hộp thoại. Phần tai thỏ do SystemBars của Capacitor chừa ra (nền đen).
+  - Toàn màn hình: ẩn thanh trạng thái + điều hướng (vuốt mép hiện tạm), ẩn lại khi quay về app/đóng hộp thoại. Phần tai thỏ do SystemBars của Capacitor chừa ra (nền đen). Phải đặt `plugins.SystemBars.hidden: true` trong `capacitor.config.json`, nếu không plugin này sẽ hiện lại thanh trạng thái sau `onCreate`.
   - Vào nền: bấm Dừng ván đang chơi + `webView.onPause()/pauseTimers()` (dừng vẽ, hẹn giờ, âm thanh); quay lại vẫn ở màn Tạm dừng.
   - Nút Back: đang chơi → tạm dừng; trang chủ → hộp thoại "Thoát ứng dụng?" (theo ngôn ngữ trong Cài đặt); trang khác → quay lại.
 - Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android\app\build\outputs\apk\debug\app-debug.apk`. Hoặc `npm run open` rồi Build > Build APK.
