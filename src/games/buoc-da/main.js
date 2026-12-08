@@ -6,6 +6,7 @@ import { timeScale } from '../../core/settings.js';
 import { tapMany } from '../../core/collect.js';
 import { txt } from '../../core/draw2d.js';
 import { stoneGame, STONES } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 const R = (H) => H * 0.085;
 const cellsOf = (W, H) => STONES.map(([x, y], i) => ({ i, x: x * W - R(H) * 1.3, y: y * H - R(H), w: R(H) * 2.6, h: R(H) * 2 }));
@@ -49,14 +50,14 @@ bootGame({
   async collect(scene, t, s, ui) {
     const picks = [];
     const redraw = () => scene.paint((g, W, H) => pond(g, W, H, { nums: Object.fromEntries(picks.map((p, k) => [p, k + 1])) }));
-    ui.setPrompt(`👆 Tap the path · 0/${t.seq.length}`);
+    ui.setPrompt(tr(`👆 Tap the path · 0/${t.seq.length}`, `👆 Chạm lối đi · 0/${t.seq.length}`));
     const res = await tapMany(scene, ui, cellsOf(scene.W, scene.H), (v) => {
       if (v === 'undo') picks.pop();
       else if (!picks.includes(v)) picks.push(v);
       redraw();
-      ui.setPrompt(`👆 Tap the path · ${picks.length}/${t.seq.length}`);
+      ui.setPrompt(tr(`👆 Tap the path · ${picks.length}/${t.seq.length}`, `👆 Chạm lối đi · ${picks.length}/${t.seq.length}`));
       return picks.length >= t.seq.length;
-    }, { buttons: [{ value: 'undo', html: '↩', key: 'Backspace', cls: 'diff', label: 'Undo' }] });
+    }, { buttons: [{ value: 'undo', html: '↩', key: 'Backspace', cls: 'diff', label: tr('Undo', 'Hoàn tác') }] });
     return { value: picks, rt: res.rt };
   },
   async feedback(scene, ok, t, value) {

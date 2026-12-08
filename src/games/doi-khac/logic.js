@@ -1,16 +1,17 @@
 // Logic Cái Gì Đổi (change detection): xem bảng đồ vật, bảng tắt thoáng chốc, hiện lại với MỘT món đã đổi.
 // Chạm vào món đã đổi (đổi màu, đổi hình, hoặc biến mất / xuất hiện).
 import { pick, shuffle, sample, COLORS } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 const SH = ['circle', 'square', 'triangle', 'star', 'heart', 'diamond', 'hexagon'];
 
 export const changeGame = {
   key: 'doi-khac',
-  title: 'What Changed?',
+  title: tr('What Changed?', 'Cái Gì Đổi?'),
   howto: [
-    'Look at the shapes on the board. It goes blank for a moment, then comes back.',
-    '<b>One thing changed</b>: its color, its shape, or it vanished/appeared.',
-    '<b>Tap the spot</b> that changed.',
+    tr('Look at the shapes on the board. It goes blank for a moment, then comes back.', 'Nhìn các hình trên bảng. Bảng trống đi một lát rồi hiện lại.'),
+    tr('<b>One thing changed</b>: its color, its shape, or it vanished/appeared.', '<b>Có một thứ thay đổi</b>: đổi màu, đổi dạng, hoặc biến mất/xuất hiện.'),
+    tr('<b>Tap the spot</b> that changed.', '<b>Chạm vào chỗ</b> đã thay đổi.'),
   ],
   // n: số món; view: ms xem; gap: ms bảng trống
   levels: [
@@ -38,8 +39,8 @@ export const changeGame = {
       if (kind === 'color') after[k].color = pick(s.rnd, COLORS.filter((c) => c.hex !== before[k].color)).hex;
       if (kind === 'shape') after[k].shape = pick(s.rnd, SH.filter((x) => x !== before[k].shape));
     }
-    return { before: shuffle(s.rnd, before), after, kind, view: cfg.view, gap: cfg.gap, answer: target, type: kind, needsAnswer: true, prompt: '👀 Look closely…' };
+    return { before: shuffle(s.rnd, before), after, kind, view: cfg.view, gap: cfg.gap, answer: target, type: kind, needsAnswer: true, prompt: tr('👀 Look closely…', '👀 Nhìn kỹ…') };
   },
   check: (t, a) => a === t.answer,
-  hint: (t) => ({ color: 'A shape changed color.', shape: 'A shape changed into another shape.', gone: 'A shape disappeared.', new: 'A new shape appeared.' }[t.kind]),
+  hint: (t) => ({ color: tr('A shape changed color.', 'Một hình đã đổi màu.'), shape: tr('A shape changed into another shape.', 'Một hình đã đổi sang dạng khác.'), gone: tr('A shape disappeared.', 'Một hình đã biến mất.'), new: tr('A new shape appeared.', 'Một hình mới xuất hiện.') }[t.kind]),
 };

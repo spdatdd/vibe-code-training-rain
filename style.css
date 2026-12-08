@@ -507,3 +507,15 @@ html.hc .group { background: #fff; border: 2px solid #000; border-left-width: 6p
   }
   .answers .answer.word { font-size: 18px; white-space: normal; }
 }
+
+/* Tài khoản Google & đồng bộ (Cài đặt, chỉ app Android) */
+.account .set-title { margin-bottom: 10px; }
+.account .acc-note { color: var(--ink2); margin: 8px 0 14px; font-size: 18px; }
+.account .acc-err { color: #b3261e; margin: 12px 0 0; font-size: 18px; }
+.account .acc-user { display: flex; align-items: center; gap: 14px; }
+.account .acc-user img, .account .acc-ava { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; background: rgba(0,0,0,.06); }
+.account .acc-user b { display: block; font-size: 20px; }
+.account .acc-user small { color: var(--ink2); font-size: 16px; word-break: break-all; }
+.account .acc-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.account .acc-btns button { flex: 1 1 160px; min-height: 56px; font-size: 20px; }
+.account #acc-in { width: 100%; }

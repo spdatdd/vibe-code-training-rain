@@ -4,6 +4,7 @@ import { boardGame } from '../../core/board.js';
 import { tapMany } from '../../core/collect.js';
 import { rr, txt } from '../../core/draw2d.js';
 import { plateGame, PLATES, CAP, move, same } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 // Vẽ 3 cọc trong vùng (x, y, w, h); held = cọc đang nhấc đĩa
 function posts(g, st, x, y, w, h, held = -1) {
@@ -48,11 +49,11 @@ bootGame({
         held = -1;
       }
       redraw();
-      ui.setPrompt(`🍽 Moves: ${moves} · Best: ${t.opt}`);
+      ui.setPrompt(tr(`🍽 Moves: ${moves} · Best: ${t.opt}`, `🍽 Đã đi: ${moves} · Tốt nhất: ${t.opt}`));
       return held < 0 && same(st, t.goal);
     }, { buttons: [
-      { value: 'undo', html: '↩', key: 'Backspace', cls: 'diff', label: 'Undo' },
-      { value: 'skip', html: '⏭', cls: 'diff', label: 'Skip' },
+      { value: 'undo', html: '↩', key: 'Backspace', cls: 'diff', label: tr('Undo', 'Hoàn tác') },
+      { value: 'skip', html: '⏭', cls: 'diff', label: tr('Skip', 'Bỏ qua') },
     ] });
     return { value: moves, rt: res.rt };
   },

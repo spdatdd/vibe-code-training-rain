@@ -6,6 +6,7 @@ import { timeScale } from '../../core/settings.js';
 import { tapOnce } from '../../core/collect.js';
 import { grid, shape, rr } from '../../core/draw2d.js';
 import { changeGame } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 const cellsOf = (W, H) => grid(5, 4, { x: W * 0.04, y: H * 0.05, w: W * 0.92, h: H * 0.9, gap: 0.3 });
 
@@ -30,7 +31,7 @@ bootGame({
     scene.paint((g, W, H) => draw(g, W, H, t.after));
   },
   collect: (scene, t, s, ui) => {
-    ui.setPrompt('👆 What changed?');
+    ui.setPrompt(tr('👆 What changed?', '👆 Cái gì đã đổi?'));
     return tapOnce(scene, ui, cellsOf(scene.W, scene.H), { limitMs: 7000 });
   },
   async feedback(scene, ok, t) {

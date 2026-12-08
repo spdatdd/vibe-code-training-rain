@@ -9,6 +9,7 @@ import { applySettings, timeScale, lessMotion } from './settings.js';
 import { loadDaily, markDailyDone, nextDailyGame } from './daily.js';
 import { preloadModels } from './models.js';
 import { tr } from './i18n.js';
+import { initCloud, scheduleSync } from './cloud.js';
 
 // Mở từ bài tập hôm nay (trang chủ thêm ?bai-tap=1)
 const isDaily = () => new URLSearchParams(location.search).has('bai-tap');
@@ -312,6 +313,7 @@ function finish(game, s, store) {
   const best = Math.max(prevBest, sum.score);
   const history = [...(store.history || []), { date: new Date().toISOString(), ...sum }].slice(-30);
   saveStore(game.key, { ...store, best, nextStartLevel: sum.nextStartLevel, history });
+  scheduleSync(); // đã đăng nhập Google thì gửi kết quả lên cloud (gom sau 1 giây, kể cả bài tập hôm nay)
 
   const prev = (store.history || []).at(-1);
   countUp($('res-score'), sum.score);
@@ -424,6 +426,7 @@ export async function bootGame(game) {
     return;
   }
   applySettings();
+  initCloud();
   loaderShowGame(game);
   mountUI(game);
   // Nạp model Meshy (nếu game có) trong lúc màn chờ còn hiện

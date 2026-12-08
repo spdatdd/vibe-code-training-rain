@@ -5,6 +5,7 @@ import { loadStore } from '../core/store.js';
 import { loadDaily, nextDailyGame, lastDays } from '../core/daily.js';
 
 import { applySettings } from '../core/settings.js';
+import { initCloud } from '../core/cloud.js';
 
 const $ = (id) => document.getElementById(id);
 applySettings();
@@ -70,3 +71,5 @@ function maybeCongrats() {
 renderDaily();
 renderCards();
 maybeCongrats();
+// Đã đăng nhập Google: đồng bộ khi mở trang chủ, có dữ liệu mới từ máy khác thì vẽ lại
+initCloud({ sync: true, merged: () => { renderDaily(); renderCards(); } });

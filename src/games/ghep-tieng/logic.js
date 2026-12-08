@@ -1,8 +1,9 @@
 // Logic Ghép Tiếng Thành Từ: cho một tiếng, chọn tiếng ghép vào để thành từ có nghĩa.
 // Mỗi mục có 3 tiếng sai chọn tay sẵn (ghép vào không thành từ) để tránh trường hợp "sai mà vẫn đúng".
+import { VI, tr } from '../../core/i18n.js';
 
 // [first part, correct second part, [3 wrong parts that do not form a word]]
-export const WORDS = [
+const WORDS_EN = [
   ['sun', 'flower', ['spoon', 'goat', 'ladder']],
   ['rain', 'bow', ['sock', 'desk', 'carrot']],
   ['foot', 'ball', ['cup', 'pear', 'onion']],
@@ -55,6 +56,61 @@ export const WORDS = [
   ['flower', 'pot', ['goat', 'desk', 'sock']],
 ];
 
+const WORDS_VI = [
+  ['bàn', 'tay', ['sữa', 'mưa', 'gạo']],
+  ['áo', 'dài', ['cơm', 'đá', 'mèo']],
+  ['nhà', 'cửa', ['bút', 'mây', 'cá']],
+  ['cá', 'vàng', ['ghế', 'núi', 'sách']],
+  ['hoa', 'hồng', ['bếp', 'xe', 'giày']],
+  ['bánh', 'mì', ['sông', 'ghế', 'đèn']],
+  ['trăng', 'rằm', ['cá', 'ghế', 'bút']],
+  ['mặt', 'trời', ['dép', 'cơm', 'gà']],
+  ['cây', 'cối', ['mũ', 'dép', 'mưa']],
+  ['ông', 'bà', ['ghế', 'nồi', 'mây']],
+  ['cơm', 'nước', ['dép', 'núi', 'bút']],
+  ['sông', 'núi', ['bàn', 'áo', 'chén']],
+  ['trường', 'học', ['dép', 'cá', 'mưa']],
+  ['bác', 'sĩ', ['gạo', 'nồi', 'mây']],
+  ['xe', 'đạp', ['gối', 'mưa', 'sách']],
+  ['đồng', 'hồ', ['gối', 'chén', 'mèo']],
+  ['kính', 'mắt', ['gạo', 'ghế', 'mưa']],
+  ['quê', 'hương', ['bút', 'dép', 'nồi']],
+  ['gia', 'đình', ['mưa', 'cá', 'ghế']],
+  ['bếp', 'núc', ['sách', 'mây', 'dép']],
+  ['sức', 'khỏe', ['bàn', 'dép', 'cá']],
+  ['tiền', 'bạc', ['mây', 'ghế', 'dép']],
+  ['chợ', 'búa', ['sữa', 'mây', 'kính']],
+  ['vui', 'vẻ', ['bàn', 'gạo', 'cửa']],
+  ['sạch', 'sẽ', ['cá', 'mây', 'ghế']],
+  ['mưa', 'phùn', ['ghế', 'sách', 'dép']],
+  ['ruộng', 'lúa', ['sách', 'ghế', 'kính']],
+  ['trà', 'xanh', ['ghế', 'dép', 'nồi']],
+  ['thể', 'dục', ['cá', 'mây', 'nồi']],
+  ['điện', 'thoại', ['cá', 'gối', 'dép']],
+  ['máy', 'bay', ['sữa', 'gối', 'cơm']],
+  ['bãi', 'biển', ['gối', 'dép', 'sách']],
+  ['học', 'trò', ['nồi', 'gối', 'mây']],
+  ['bạn', 'bè', ['nồi', 'gạo', 'đèn']],
+  ['ngày', 'tết', ['bút', 'gối', 'chén']],
+  ['tóc', 'bạc', ['cửa', 'nồi', 'sách']],
+  ['bánh', 'chưng', ['núi', 'ghế', 'dép']],
+  ['phở', 'bò', ['sách', 'ghế', 'mây']],
+  ['nón', 'lá', ['gạo', 'sữa', 'mèo']],
+  ['hạnh', 'phúc', ['gạo', 'ghế', 'mây']],
+  ['mùa', 'xuân', ['bút', 'gối', 'dép']],
+  ['công', 'viên', ['cá', 'ghế', 'dép']],
+  ['thời', 'tiết', ['ghế', 'cá', 'gạo']],
+  ['cầu', 'vồng', ['ghế', 'gạo', 'dép']],
+  ['sân', 'vườn', ['gối', 'chén', 'mây']],
+  ['cửa', 'sổ', ['gạo', 'nồi', 'mây']],
+  ['bờ', 'sông', ['gối', 'nồi', 'sách']],
+  ['thầy', 'giáo', ['nồi', 'dép', 'mây']],
+  ['lịch', 'sử', ['ghế', 'cá', 'dép']],
+  ['âm', 'nhạc', ['gạo', 'dép', 'ghế']],
+];
+
+export const WORDS = VI ? WORDS_VI : WORDS_EN;
+
 function shuffle(arr, rnd) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -66,12 +122,12 @@ function shuffle(arr, rnd) {
 
 export const syllableGame = {
   key: 'ghep-tieng',
-  title: 'Compound Words',
-  subtitle: 'Trains language · 60 seconds',
+  title: tr('Compound Words', 'Ghép Tiếng Thành Từ'),
+  subtitle: tr('Trains language · 60 seconds', 'Rèn luyện ngôn ngữ · 60 giây'),
   howto: [
-    'A word appears on a wooden tile, next to a <b>?</b> tile.',
-    'Pick the part that joins it to make a <b>real word</b> (keys 1–4).',
-    'Example: <b>sun</b> + <b>flower</b> = sunflower.',
+    tr('A word appears on a wooden tile, next to a <b>?</b> tile.', 'Một tiếng hiện trên miếng gỗ, bên cạnh là ô <b>?</b>.'),
+    tr('Pick the part that joins it to make a <b>real word</b> (keys 1–4).', 'Chọn tiếng ghép vào để thành <b>từ có nghĩa</b> (phím 1–4).'),
+    tr('Example: <b>sun</b> + <b>flower</b> = sunflower.', 'Ví dụ: <b>áo</b> + <b>dài</b> = áo dài.'),
   ],
   // n: số nút; responseMs: thời gian mỗi lượt
   levels: [
@@ -95,7 +151,7 @@ export const syllableGame = {
     if (!s.deck?.length) s.deck = shuffle(WORDS.map((_, i) => i), s.rnd);
     const [first, answer, wrong] = WORDS[s.deck.pop()];
     const options = shuffle([answer, ...shuffle(wrong, s.rnd).slice(0, cfg.n - 1)], s.rnd);
-    return { first, answer, options, needsAnswer: true, prompt: '🧩 Which makes a word?' };
+    return { first, answer, options, needsAnswer: true, prompt: tr('🧩 Which makes a word?', '🧩 Ghép thành từ?') };
   },
 
   buttons(s, trial) {
@@ -103,5 +159,5 @@ export const syllableGame = {
   },
 
   check: (trial, answer) => answer === trial.answer,
-  hint: (t) => `${t.first} + ${t.answer} = ${t.first}${t.answer}`,
+  hint: (t) => (VI ? `${t.first} ${t.answer}` : `${t.first} + ${t.answer} = ${t.first}${t.answer}`),
 };

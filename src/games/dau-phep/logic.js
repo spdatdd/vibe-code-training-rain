@@ -1,16 +1,17 @@
 // Logic Điền Dấu (tìm phép tính): "12 ? 4 = 3" — chọn dấu + − × ÷ cho đúng. Luôn chỉ một dấu đúng.
 import { rint, pick } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 export const OPS = ['+', '−', '×', '÷'];
 const calc = (a, op, b) => ({ '+': a + b, '−': a - b, '×': a * b, '÷': b && a % b === 0 ? a / b : NaN }[op]);
 
 export const signGame = {
   key: 'dau-phep',
-  title: 'Missing Sign',
+  title: tr('Missing Sign', 'Điền Dấu'),
   howto: [
-    'A sum is missing its sign: <b>12 ? 4 = 3</b>.',
-    'Pick the sign that makes it true: <b>+ − × ÷</b> (keys 1–4).',
-    'Numbers get bigger as you go up. Only one sign is right each time.',
+    tr('A sum is missing its sign: <b>12 ? 4 = 3</b>.', 'Phép tính bị thiếu dấu: <b>12 ? 4 = 3</b>.'),
+    tr('Pick the sign that makes it true: <b>+ − × ÷</b> (keys 1–4).', 'Chọn dấu để phép tính đúng: <b>+ − × ÷</b> (phím 1–4).'),
+    tr('Numbers get bigger as you go up. Only one sign is right each time.', 'Lên cấp thì số lớn dần. Mỗi lần chỉ có một dấu đúng.'),
   ],
   // ops: các dấu có thể dùng; max: giới hạn số
   levels: [
@@ -30,9 +31,9 @@ export const signGame = {
       const c = calc(a, op, b);
       // chỉ một dấu cho ra đúng kết quả (vd 2+2 = 2×2 thì bỏ)
       if (OPS.filter((o) => calc(a, o, b) === c).length !== 1) continue;
-      return { a, b, c, op, ops: cfg.ops, answer: op, needsAnswer: true, prompt: '➕ Which sign?' };
+      return { a, b, c, op, ops: cfg.ops, answer: op, needsAnswer: true, prompt: tr('➕ Which sign?', '➕ Dấu nào?') };
     }
-    return { a: 5, b: 3, c: 8, op: '+', ops: cfg.ops, answer: '+', needsAnswer: true, prompt: '➕ Which sign?' };
+    return { a: 5, b: 3, c: 8, op: '+', ops: cfg.ops, answer: '+', needsAnswer: true, prompt: tr('➕ Which sign?', '➕ Dấu nào?') };
   },
   buttons(s, t) {
     const ops = t?.ops ?? this.levels[s.level - 1].ops;

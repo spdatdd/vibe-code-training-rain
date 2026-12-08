@@ -5,6 +5,7 @@ import { skillGroupPct, weeklyPct, lastDays } from '../core/daily.js';
 import { loadStore } from '../core/store.js';
 
 import { applySettings } from '../core/settings.js';
+import { initCloud } from '../core/cloud.js';
 
 const $ = (id) => document.getElementById(id);
 applySettings();
@@ -47,3 +48,4 @@ function renderWeeks() {
 
 renderSkills();
 renderWeeks();
+initCloud({ sync: true, merged: () => { renderSkills(); renderWeeks(); } });

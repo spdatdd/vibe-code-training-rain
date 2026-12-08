@@ -1,14 +1,15 @@
 // Logic Bật Đèn (phản xạ lựa chọn): một bóng đèn sáng VÀNG — bấm đúng số của bóng đó thật nhanh.
 // Cấp cao có thêm bóng sáng XANH để đánh lạc hướng (bỏ qua).
 import { rint } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 export const lampGame = {
   key: 'bat-den',
-  title: 'Light Switch',
+  title: tr('Light Switch', 'Bật Đèn'),
   howto: [
-    'A row of light bulbs. One bulb lights up <b>yellow</b>.',
-    'Press its <b>number</b> (button or keyboard 1–6) as fast as you can.',
-    'Later a <b>blue</b> bulb may light up too. Ignore it: only yellow counts.',
+    tr('A row of light bulbs. One bulb lights up <b>yellow</b>.', 'Một hàng bóng đèn. Một bóng sáng màu <b>vàng</b>.'),
+    tr('Press its <b>number</b> (button or keyboard 1–6) as fast as you can.', 'Bấm <b>số</b> của bóng đó (nút hoặc phím 1–6) thật nhanh.'),
+    tr('Later a <b>blue</b> bulb may light up too. Ignore it: only yellow counts.', 'Về sau có thể có thêm bóng sáng <b>xanh</b>. Bỏ qua nó: chỉ tính bóng vàng.'),
   ],
   levels: [
     { n: 2, decoy: 0, responseMs: 2500 }, { n: 3, decoy: 0, responseMs: 2300 }, { n: 3, decoy: 0, responseMs: 1900 },
@@ -24,11 +25,11 @@ export const lampGame = {
     s.lastLit = lit;
     let decoy = -1;
     if (s.rnd() < cfg.decoy) do decoy = rint(s.rnd, 0, cfg.n - 1); while (decoy === lit);
-    return { n: cfg.n, lit, decoy, answer: lit, type: decoy >= 0 ? 'decoy' : 'plain', needsAnswer: true, prompt: '💡 Which bulb is yellow?' };
+    return { n: cfg.n, lit, decoy, answer: lit, type: decoy >= 0 ? 'decoy' : 'plain', needsAnswer: true, prompt: tr('💡 Which bulb is yellow?', '💡 Bóng nào sáng vàng?') };
   },
   buttons(s, t) {
     return Array.from({ length: t?.n ?? this.levels[s.level - 1].n }, (_, i) => ({ value: i, html: String(i + 1), key: String(i + 1), cls: 'swatch' }));
   },
   check: (t, a) => a === t.answer,
-  hint: (t) => `The yellow bulb was number ${t.lit + 1}.`,
+  hint: (t) => tr(`The yellow bulb was number ${t.lit + 1}.`, `Bóng vàng là bóng số ${t.lit + 1}.`),
 };

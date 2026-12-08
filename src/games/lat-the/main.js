@@ -6,6 +6,7 @@ import { timeScale } from '../../core/settings.js';
 import { tapMany } from '../../core/collect.js';
 import { grid, rr, emoji } from '../../core/draw2d.js';
 import { pairsGame, LAYOUT } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 const cellsOf = (t, W, H) => {
   const [c, r] = LAYOUT[t.pairs];
@@ -42,14 +43,14 @@ bootGame({
     const done = new Set();
     let open = [], tries = 0;
     const redraw = () => scene.paint((g, W, H) => draw(g, W, H, t, new Set(open), done));
-    ui.setPrompt('🃏 Tries: 0');
+    ui.setPrompt(tr('🃏 Tries: 0', '🃏 Lượt: 0'));
     const res = await tapMany(scene, ui, cellsOf(t, scene.W, scene.H), async (i) => {
       if (done.has(i) || open.includes(i)) return false;
       open.push(i);
       redraw();
       if (open.length < 2) return false;
       tries++;
-      ui.setPrompt(`🃏 Tries: ${tries}`);
+      ui.setPrompt(`🃏 ${tr('Tries', 'Lượt')}: ${tries}`);
       const [a, b] = open;
       if (t.cards[a] === t.cards[b]) { done.add(a); done.add(b); scene.tick(); }
       else await wait(750 * timeScale());

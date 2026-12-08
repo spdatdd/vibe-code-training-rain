@@ -1,8 +1,9 @@
 // Logic Soát Chính Tả: một từ hiện ra — viết đúng hay sai chính tả?
 import { pick } from '../../core/draw2d.js';
+import { VI, tr } from '../../core/i18n.js';
 
 // [đúng, sai thường gặp, độ khó 1–3]
-const PAIRS = [
+const PAIRS_EN = [
   ['friend', 'freind', 1], ['because', 'becuase', 1], ['school', 'shcool', 1], ['people', 'poeple', 1], ['water', 'watter', 1],
   ['little', 'litle', 1], ['happy', 'hapy', 1], ['family', 'familly', 1], ['coffee', 'cofee', 1], ['window', 'windoe', 1],
   ['garden', 'gardin', 1], ['kitchen', 'kitchin', 1], ['yellow', 'yelow', 1], ['letter', 'leter', 1], ['summer', 'sumer', 1],
@@ -17,13 +18,17 @@ const PAIRS = [
   ['maintenance', 'maintainance', 3], ['acquaintance', 'aquaintance', 3],
 ];
 
+// Tiếng Việt: lỗi s/x, ch/tr, d/gi/r, l/n, dấu hỏi/ngã
+const PAIRS_VI = [['sạch sẽ', 'sạch xẽ', 1], ['xinh xắn', 'sinh xắn', 1], ['trung thực', 'chung thực', 1], ['chăm chỉ', 'trăm chỉ', 1], ['giản dị', 'dản dị', 1], ['dịu dàng', 'dịu giàng', 1], ['rực rỡ', 'dực rỡ', 1], ['nóng nực', 'lóng nực', 1], ['lo lắng', 'no lắng', 1], ['buổi sáng', 'buổi xáng', 1], ['trường học', 'chường học', 1], ['xe đạp', 'se đạp', 1], ['con trâu', 'con châu', 1], ['quả chuối', 'quả truối', 1], ['nước mắt', 'lước mắt', 1], ['sản xuất', 'xản suất', 2], ['xuất sắc', 'suất sắc', 2], ['chẳng lẽ', 'chẳng lẻ', 2], ['sửa chữa', 'sữa chữa', 2], ['giữ gìn', 'giữ dìn', 2], ['rộn ràng', 'dộn ràng', 2], ['lấp lánh', 'nấp lánh', 2], ['lung linh', 'nung linh', 2], ['ngã ba', 'ngả ba', 2], ['suy nghĩ', 'suy nghỉ', 2], ['kĩ lưỡng', 'kĩ lưởng', 2], ['trân trọng', 'chân trọng', 2], ['chia sẻ', 'chia sẽ', 2], ['bổ ích', 'bỗ ích', 2], ['dã man', 'giã man', 2], ['sáng sủa', 'sáng xủa', 3], ['xao xuyến', 'sao xuyến', 3], ['sừng sững', 'xừng xững', 3], ['chuyện trò', 'truyện trò', 3], ['dành dụm', 'giành dụm', 3], ['giành giật', 'dành giật', 3], ['rành mạch', 'dành mạch', 3], ['ngổn ngang', 'ngỗn ngang', 3], ['lỗ chỗ', 'lổ chổ', 3], ['bỡ ngỡ', 'bở ngở', 3], ['vẻ vang', 'vẽ vang', 3], ['nỗ lực', 'nổ lực', 3], ['khuyến khích', 'khuyếch khích', 3], ['xuất xứ', 'xuất sứ', 3], ['sơ sài', 'xơ sài', 3], ['chặt chẽ', 'chặt chẻ', 3], ['dí dỏm', 'dí dõm', 3], ['chỉn chu', 'chỉnh chu', 3], ['xử lý', 'sử lý', 3], ['tranh giành', 'tranh dành', 3]];
+const PAIRS = VI ? PAIRS_VI : PAIRS_EN;
+
 export const spellGame = {
   key: 'chinh-ta',
-  title: 'Spell Check',
+  title: tr('Spell Check', 'Soát Chính Tả'),
   howto: [
-    'A word appears on the board.',
-    'Is it spelled <b>correctly</b>? Press <b>✓ Correct</b> (→) or <b>✗ Misspelled</b> (←).',
-    'The words get trickier as you go up. Take a careful look at double letters!',
+    tr('A word appears on the board.', 'Một từ hiện trên bảng.'),
+    tr('Is it spelled <b>correctly</b>? Press <b>✓ Correct</b> (→) or <b>✗ Misspelled</b> (←).', 'Từ đó viết <b>đúng chính tả</b> không? Bấm <b>✓ Đúng</b> (→) hoặc <b>✗ Sai</b> (←).'),
+    tr('The words get trickier as you go up. Take a careful look at double letters!', 'Lên cấp thì từ khó hơn. Chú ý s/x, ch/tr, d/gi/r, l/n và dấu hỏi/ngã!'),
   ],
   levels: [1, 1, 1, 2, 2, 2, 3, 3, 3, 3].map((diff, i) => ({ diff, responseMs: 6000 - i * 250 })),
 
@@ -36,13 +41,13 @@ export const spellGame = {
     const [right, wrong] = pick(s.rnd, fresh.length ? fresh : list);
     s.used.push(right);
     const ok = s.rnd() < 0.5;
-    return { word: ok ? right : wrong, right, answer: ok ? 'ok' : 'bad', type: ok ? 'ok' : 'bad', needsAnswer: true, prompt: '✏️ Spelled right?' };
+    return { word: ok ? right : wrong, right, answer: ok ? 'ok' : 'bad', type: ok ? 'ok' : 'bad', needsAnswer: true, prompt: tr('✏️ Spelled right?', '✏️ Đúng chính tả?') };
   },
   buttons: () => [
-    { value: 'bad', html: '◀ ✗', key: 'ArrowLeft', cls: 'diff', label: 'Misspelled' },
-    { value: 'ok', html: '✓ ▶', key: 'ArrowRight', cls: 'same', label: 'Correct' },
+    { value: 'bad', html: '◀ ✗', key: 'ArrowLeft', cls: 'diff', label: tr('Misspelled', 'Sai') },
+    { value: 'ok', html: '✓ ▶', key: 'ArrowRight', cls: 'same', label: tr('Correct', 'Đúng') },
   ],
   check: (t, a) => a === t.answer,
-  hint: (t) => `The right spelling is "${t.right}".`,
+  hint: (t) => tr(`The right spelling is "${t.right}".`, `Viết đúng là "${t.right}".`),
   resultText: (r, t) => `${r.result === 'correct' ? '✓' : '✗'} ${t.right}${r.points ? ` +${r.points}` : ''}`,
 };

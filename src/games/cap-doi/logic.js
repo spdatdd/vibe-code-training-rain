@@ -1,6 +1,7 @@
 // Logic Cặp Đôi (so khớp nhanh kiểu Posner): hai hình/chữ hiện cạnh nhau — Giống hay Khác?
 // Cấp 8+: so theo TÊN chữ cái, "A" và "a" tính là Giống.
 import { pick, COLORS } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 const SH = ['circle', 'square', 'triangle', 'star', 'diamond', 'hexagon', 'heart', 'cross'];
 const LETTERS = 'ABDEGHMNQRT'.split(''); // chữ hoa và thường trông khác nhau rõ
@@ -8,11 +9,11 @@ const LOOKALIKE = { E: 'F', F: 'E', B: 'R', R: 'B', M: 'N', N: 'M', O: 'Q', Q: '
 
 export const pairGame = {
   key: 'cap-doi',
-  title: 'Pair or Not',
+  title: tr('Pair or Not', 'Giống Hay Khác'),
   howto: [
-    'Two pictures appear side by side. Are they <b>the Same</b> or <b>Different</b>?',
-    '◀ Different (← key) · Same ▶ (→ key). Be quick!',
-    'Later they are <b>letters</b>, and at the top levels a big and small letter (A and a) count as the <b>same</b> letter.',
+    tr('Two pictures appear side by side. Are they <b>the Same</b> or <b>Different</b>?', 'Hai hình hiện cạnh nhau. Chúng <b>Giống</b> hay <b>Khác</b>?'),
+    tr('◀ Different (← key) · Same ▶ (→ key). Be quick!', '◀ Khác (phím ←) · Giống ▶ (phím →). Nhanh lên!'),
+    tr('Later they are <b>letters</b>, and at the top levels a big and small letter (A and a) count as the <b>same</b> letter.', 'Về sau là <b>chữ cái</b>, và ở cấp cao chữ hoa với chữ thường (A và a) tính là <b>giống</b> nhau.'),
   ],
   // kind: shape (khác hình) | color (cùng hình khác màu) | letter (khác chữ) | name (Aa = giống)
   levels: [
@@ -50,13 +51,13 @@ export const pairGame = {
     return {
       a: swap ? b : a, b: swap ? a : b, flash: cfg.flash, kind: cfg.kind,
       answer: same ? 'same' : 'diff', type: same ? 'same' : 'diff', needsAnswer: true,
-      prompt: cfg.kind === 'name' ? '🔤 Same letter? (A = a)' : '👀 Same or different?',
+      prompt: cfg.kind === 'name' ? tr('🔤 Same letter? (A = a)', '🔤 Cùng chữ? (A = a)') : tr('👀 Same or different?', '👀 Giống hay khác?'),
     };
   },
   buttons: () => [
-    { value: 'diff', html: '◀ ≠', key: 'ArrowLeft', cls: 'diff', label: 'Different' },
-    { value: 'same', html: '= ▶', key: 'ArrowRight', cls: 'same', label: 'Same' },
+    { value: 'diff', html: '◀ ≠', key: 'ArrowLeft', cls: 'diff', label: tr('Different', 'Khác') },
+    { value: 'same', html: '= ▶', key: 'ArrowRight', cls: 'same', label: tr('Same', 'Giống') },
   ],
   check: (t, a) => a === t.answer,
-  hint: (t) => (t.answer === 'same' ? 'They were the same.' : 'They were different.'),
+  hint: (t) => (t.answer === 'same' ? tr('They were the same.', 'Hai hình giống nhau.') : tr('They were different.', 'Hai hình khác nhau.')),
 };

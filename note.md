@@ -168,3 +168,37 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
   - Script test logic chơi đúng hết → phải lên level 10, và chơi sai ở mọi level → phải bị chấm sai.
   - Truot-o dùng bảng BFS từ đích (sâu 24) lưu cache, nên không chậm.
   - Đã mở cả 28 trang trên trình duyệt: không lỗi console.
+
+## Song ngữ: tiếng Việt mặc định + English (08/12/2026)
+- `src/core/i18n.js`: `LANG` đọc 1 lần lúc tải trang từ `settings.lang` (mặc định `'vi'`), `VI`, `tr(en, vi)`, `localizeDom()`.
+  Đổi ngôn ngữ ở Cài đặt (nhóm 🌐 Ngôn ngữ) → trang tải lại. Test node đặt `globalThis.__LANG = 'en'|'vi'` trước khi import.
+- Chuỗi ngắn: `tr('English', 'Tiếng Việt')` ngay tại chỗ. Dữ liệu dài: `X = VI ? X_VI : X_EN`
+  (thoi-tien ITEMS/LEVELS tiền VND, tuc-ngu PROVERBS, ghep-tieng WORDS, xao-chu WORDS, dong-nghia SYN/ANT/FILL/NEAR,
+  chinh-ta PAIRS (s/x, ch/tr, d/gi/r, l/n, hỏi/ngã), lac-loai CATS/NAME).
+- HTML tĩnh: `data-vi` (thay innerHTML), `data-vi-label` (aria-label + title), `data-vi-title`; `localizeDom()` áp khi VI.
+- `catalog.js`: `GAMES_EN` + `VI_TEXT[key] = [short, title, tips]`; `ICON_VI` đổi chữ trong icon (ĐỎ, đ, áo, È-O-M, to/lớn).
+  Tên tiêu đề game lấy từ catalog (`titleOf` trong runner) nên `title` trong logic chỉ là dự phòng.
+- Khoá kỹ năng giữ tiếng Anh nội bộ, hiển thị qua `skillName()`.
+- xao-chu tiếng Việt: từ có dấu cách (BÚP BÊ); chữ cái = ký tự có dấu, dấu cách không tính, ô trống hiện chỗ cách; `bare()` bỏ dấu cách khi so.
+- Game mới: nhớ bọc mọi chữ người chơi thấy bằng `tr()` và thêm dòng vào `VI_TEXT`.
+
+## APK Android (Capacitor 9, 08/12/2026)
+- `package.json` + `capacitor.config.json` (appId `com.renluyennao.app`, webDir `www`). `tools/copy-www.mjs` chép *.html, style.css, games/, dist/ vào `www/` (không commit).
+- `android/app/src/main/java/com/renluyennao/app/MainActivity.java`:
+  - Toàn màn hình: ẩn thanh trạng thái + điều hướng (vuốt mép hiện tạm), ẩn lại khi quay về app/đóng hộp thoại. Phần tai thỏ do SystemBars của Capacitor chừa ra (nền đen).
+  - Vào nền: bấm Dừng ván đang chơi + `webView.onPause()/pauseTimers()` (dừng vẽ, hẹn giờ, âm thanh); quay lại vẫn ở màn Tạm dừng.
+  - Nút Back: đang chơi → tạm dừng; trang chủ → hộp thoại "Thoát ứng dụng?" (theo ngôn ngữ trong Cài đặt); trang khác → quay lại.
+- Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android\app\build\outputs\apk\debug\app-debug.apk`. Hoặc `npm run open` rồi Build > Build APK.
+
+## Đăng nhập Google + đồng bộ tiến trình (08/12/2026)
+- Plugin `@capacitor-firebase/authentication` + `firestore` 8.7 (dùng được với Capacitor 9). `android/variables.gradle`: `rgcfaIncludeGoogle = true`.
+- `src/core/cloud.js`: gọi plugin native bằng `registerPlugin` (không kéo Firebase Web SDK vào bundle). Chỉ chạy trong app Android; trên trình duyệt thẻ tài khoản ẩn, app vẫn offline như cũ.
+  - Document `brainTraining/{uid}` = { email, displayName, progress, updatedAt }; progress = mọi khoá game + `daily` + `days` (bỏ tiền tố `ren-luyen-nao:`). Cài đặt không đồng bộ (mỗi máy một kiểu).
+  - Đồng bộ = đọc cloud → gộp (`src/core/merge.js`) → lưu máy → ghi đè cloud. Khi: mở trang chủ / Tiến bộ / Cài đặt, 1 giây sau khi xong ván, bấm "Đồng bộ ngay", vừa đăng nhập.
+  - Gộp: lịch sử theo `date` (≤30), kỷ lục cao nhất, cấp bắt đầu theo bên có ván mới nhất; ngày tập hợp lại; bài tập hôm nay lấy ngày mới hơn, cùng ngày gộp game đã xong. Test: `npm run test:merge`.
+  - Lỗi Credential Manager "No credentials" → thử lại `useCredentialManager: false`.
+- Cài đặt: thẻ "☁️ Tài khoản Google & đồng bộ" (đăng nhập, avatar/tên/email, lần đồng bộ cuối, Đồng bộ ngay, Đăng xuất).
+- `firestore.rules` + `firebase.json`: chỉ chủ tài khoản đọc/ghi. Dùng chung project với app khác → chỉ chép khối `match /brainTraining`.
+- Build: `tools/build.mjs` (esbuild, danh sách game lấy từ games/*.html) thay vòng for trong build.cmd; `npm run build`. `package.json` có `"type": "module"`.
+- `build_apk_colab.ipynb`: clone repo `spdatdd/vibe-code-training-rain`, cài SDK theo variables.gradle, giữ `debug.keystore` trên Drive (`MyDrive/ren-luyen-nao/`) để SHA-1 cố định, lấy `google-services.json` từ repo/Drive/tải lên.
+- Cần làm trên Firebase Console: app Android `com.renluyennao.app`, bật Google sign-in, thêm SHA-1, tải `google-services.json`, tạo Firestore + publish rules.

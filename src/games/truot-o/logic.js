@@ -1,6 +1,7 @@
 // Logic Trượt Ô (8-puzzle 3×3): trượt các ô số về đúng thứ tự 1–8, ô trống ở góc dưới phải.
 // Đề tạo bằng cách xáo từ lời giải k bước; số bước tối ưu tính bằng BFS.
 import { pick } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 export const GOAL = '123456780';
 const NB = [[1, 3], [0, 2, 4], [1, 5], [0, 4, 6], [1, 3, 5, 7], [2, 4, 8], [3, 7], [4, 6, 8], [5, 7]];
@@ -38,11 +39,11 @@ export function optimal(state) {
 
 export const slideGame = {
   key: 'truot-o',
-  title: 'Sliding Tiles',
+  title: tr('Sliding Tiles', 'Trượt Ô Số'),
   howto: [
-    'Tap a tile next to the empty space to <b>slide</b> it.',
-    'Put the tiles back in order <b>1 to 8</b>, with the gap in the bottom-right corner.',
-    'Fewer moves = more points. Press ⏭ to skip a puzzle that is too hard.',
+    tr('Tap a tile next to the empty space to <b>slide</b> it.', 'Chạm ô nằm cạnh ô trống để <b>trượt</b> nó.'),
+    tr('Put the tiles back in order <b>1 to 8</b>, with the gap in the bottom-right corner.', 'Xếp lại các ô theo thứ tự <b>1 đến 8</b>, ô trống ở góc dưới bên phải.'),
+    tr('Fewer moves = more points. Press ⏭ to skip a puzzle that is too hard.', 'Càng ít bước càng nhiều điểm. Bấm ⏭ để bỏ qua câu quá khó.'),
   ],
   // scramble: số bước xáo (độ khó ≈ số bước tối ưu)
   levels: [3, 4, 6, 8, 10, 12, 14, 16, 19, 22].map((scramble) => ({ scramble })),
@@ -63,11 +64,11 @@ export const slideGame = {
       opt = optimal(state);
       if (opt >= Math.max(2, cfg.scramble - 4)) break;
     }
-    return { start: state, opt, needsAnswer: true, prompt: `🧩 Best: ${opt} moves` };
+    return { start: state, opt, needsAnswer: true, prompt: tr(`🧩 Best: ${opt} moves`, `🧩 Tốt nhất: ${opt} bước`) };
   },
   // answer = số bước đã đi (Infinity nếu bỏ qua)
   check: (t, moves) => (moves <= t.opt + 2 ? true : moves <= t.opt * 2 + 4 ? 'partial' : false),
   points: (t, moves, s, res) => Math.round((t.opt * 8 + 10) * s.level * (res === 'partial' ? 0.4 : 1)),
   resultText: (r, t, moves) => (moves === Infinity ? '⏭' : `${r.result === 'correct' ? '✓' : r.result === 'partial' ? '≈' : '✗'} ${moves}/${t.opt}${r.points ? ` +${r.points}` : ''}`),
-  hint: (t) => `This one can be solved in ${t.opt} moves.`,
+  hint: (t) => tr(`This one can be solved in ${t.opt} moves.`, `Câu này giải được trong ${t.opt} bước.`),
 };

@@ -279,11 +279,19 @@ const SKILL_VI = {
 };
 export const skillName = (skill) => (VI ? SKILL_VI[skill] ?? skill : skill);
 
+// Chữ trong icon cần đổi sang tiếng Việt: [chuỗi cũ, chuỗi mới]
+const ICON_VI = {
+  'mau-hay-chu': [['font-size="19"', 'font-size="22"'], ['>RED<', '>ĐỎ<']],
+  'thoi-tien': [['>$<', '>đ<']],
+  'ghep-tieng': [['>sun<', '>áo<']],
+  'xao-chu': [['>T<', '>È<'], ['>A<', '>O<'], ['>C<', '>M<']],
+  'dong-nghia': [['>big<', '>to<'], ['font-size="9" font-weight="700" text-anchor="middle" fill="#0d47a1" font-family="Arial">large<', 'font-size="10" font-weight="700" text-anchor="middle" fill="#0d47a1" font-family="Arial">lớn<']],
+};
 export const GAMES = VI
   ? GAMES_EN.map((g) => {
     const v = VI_TEXT[g.key];
     if (!v) return g;
-    const icon = g.key === 'mau-hay-chu' ? g.icon.replace('font-size="19"', 'font-size="22"').replace('>RED<', '>ĐỎ<') : g.icon;
+    const icon = (ICON_VI[g.key] || []).reduce((ic, [a, b]) => ic.replace(a, b), g.icon);
     return { ...g, short: v[0], title: v[1], tips: v[2], icon };
   })
   : GAMES_EN;

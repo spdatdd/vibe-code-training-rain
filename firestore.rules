@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Rèn luyện não – mỗi người chỉ đọc/ghi document của chính mình.
+// brainTraining/{uid} = { email?, displayName?, progress: map (<= 100 khoá), updatedAt: số ms }
+// LƯU Ý: nếu dùng chung project Firebase với app khác, CHÉP khối `match /brainTraining/...`
+// vào rules hiện có của project đó, đừng ghi đè cả file (sẽ mất rules của app kia).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidDoc(data) {
+      return data.keys().hasOnly(['email', 'displayName', 'progress', 'updatedAt']) &&
+        data.keys().hasAll(['progress', 'updatedAt']) &&
+        isOptionalString(data, 'email', 320) &&
+        isOptionalString(data, 'displayName', 200) &&
+        data.progress is map && data.progress.size() <= 100 &&
+        (data.updatedAt is int || data.updatedAt is float) && data.updatedAt >= 0;
+    }
+
+    match /brainTraining/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidDoc(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { boardGame } from '../../core/board.js';
 import { tapMany } from '../../core/collect.js';
 import { grid, rr, txt } from '../../core/draw2d.js';
 import { sumGame } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 // Xu xếp 2 hàng bên phải hũ
 const cellsOf = (t, W, H) =>
@@ -51,8 +52,8 @@ bootGame({
     // tìm một lời giải để gợi ý
     const n = t.coins.length;
     for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
-      if (t.k === 2 && t.coins[a] + t.coins[b] === t.target) return `For example ${t.coins[a]} + ${t.coins[b]} = ${t.target}`;
-      if (t.k === 3) for (let c = b + 1; c < n; c++) if (t.coins[a] + t.coins[b] + t.coins[c] === t.target) return `For example ${t.coins[a]} + ${t.coins[b]} + ${t.coins[c]} = ${t.target}`;
+      if (t.k === 2 && t.coins[a] + t.coins[b] === t.target) return tr(`For example ${t.coins[a]} + ${t.coins[b]} = ${t.target}`, `Ví dụ ${t.coins[a]} + ${t.coins[b]} = ${t.target}`);
+      if (t.k === 3) for (let c = b + 1; c < n; c++) if (t.coins[a] + t.coins[b] + t.coins[c] === t.target) return tr(`For example ${t.coins[a]} + ${t.coins[b]} + ${t.coins[c]} = ${t.target}`, `Ví dụ ${t.coins[a]} + ${t.coins[b]} + ${t.coins[c]} = ${t.target}`);
     }
     return '';
   },

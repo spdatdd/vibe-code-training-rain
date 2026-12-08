@@ -3,6 +3,7 @@ import { bootGame } from '../../core/runner.js';
 import { boardGame } from '../../core/board.js';
 import { timeScale } from '../../core/settings.js';
 import { fireflyGame } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 // Vườn đêm: trời tím than, sao, bụi cỏ
 function night(g, W, H) {
@@ -52,7 +53,7 @@ bootGame({
   clear: (scene) => scene.paint((g, W, H) => night(g, W, H)),
   // Không bấm trong thời gian bay qua = "để yên" (đúng nếu là bướm)
   async collect(scene, trial, s, ui) {
-    ui.setButtons([{ value: 'catch', html: '✋', key: 'Enter', cls: 'same', label: 'Catch' }]);
+    ui.setButtons([{ value: 'catch', html: '✋', key: 'Enter', cls: 'same', label: tr('Catch', 'Bắt') }]);
     ui.setMode('answer');
     const r = await ui.waitInput('answer', trial.ms * timeScale(), ui.bar());
     return { value: r.value ?? 'wait', rt: r.rt };

@@ -1,5 +1,6 @@
 // Logic Đúng Hay Sai (kiểm tra phép tính): một phép tính hiện ra — kết quả đúng hay sai?
 import { rint, pick } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 // Mỗi cấp: hàm tạo [biểu thức, kết quả đúng]
 const GEN = [
@@ -17,11 +18,11 @@ const GEN = [
 
 export const trueGame = {
   key: 'dung-sai',
-  title: 'Right or Wrong?',
+  title: tr('Right or Wrong?', 'Đúng Hay Sai?'),
   howto: [
-    'A sum appears on the board, like <b>7 + 5 = 12</b>.',
-    'Is it right? Press <b>✓ Right</b> (→ key) or <b>✗ Wrong</b> (← key).',
-    'Wrong answers are often off by just a little, so check carefully!',
+    tr('A sum appears on the board, like <b>7 + 5 = 12</b>.', 'Một phép tính hiện trên bảng, ví dụ <b>7 + 5 = 12</b>.'),
+    tr('Is it right? Press <b>✓ Right</b> (→ key) or <b>✗ Wrong</b> (← key).', 'Có đúng không? Bấm <b>✓ Đúng</b> (phím →) hoặc <b>✗ Sai</b> (phím ←).'),
+    tr('Wrong answers are often off by just a little, so check carefully!', 'Kết quả sai thường chỉ lệch một chút, nên kiểm tra kỹ!'),
   ],
   levels: GEN.map((_, i) => ({ responseMs: 5000 + i * 700 })),
 
@@ -31,11 +32,11 @@ export const trueGame = {
     // sai lệch nhỏ khó phát hiện: ±1, ±2, ±10 (giữ dấu dương)
     let shown = val;
     if (!right) do shown = val + pick(s.rnd, [-2, -1, 1, 2, 10, -10]); while (shown < 0 || shown === val);
-    return { expr, val, shown, answer: right ? 'right' : 'wrong', type: right ? 'right' : 'wrong', needsAnswer: true, prompt: '🧮 Right or wrong?' };
+    return { expr, val, shown, answer: right ? 'right' : 'wrong', type: right ? 'right' : 'wrong', needsAnswer: true, prompt: tr('🧮 Right or wrong?', '🧮 Đúng hay sai?') };
   },
   buttons: () => [
-    { value: 'wrong', html: '◀ ✗', key: 'ArrowLeft', cls: 'diff', label: 'Wrong' },
-    { value: 'right', html: '✓ ▶', key: 'ArrowRight', cls: 'same', label: 'Right' },
+    { value: 'wrong', html: '◀ ✗', key: 'ArrowLeft', cls: 'diff', label: tr('Wrong', 'Sai') },
+    { value: 'right', html: '✓ ▶', key: 'ArrowRight', cls: 'same', label: tr('Right', 'Đúng') },
   ],
   check: (t, a) => a === t.answer,
   hint: (t) => `${t.expr} = ${t.val}`,

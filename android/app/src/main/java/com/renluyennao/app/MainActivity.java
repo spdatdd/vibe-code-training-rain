@@ -1,0 +1,105 @@
+package com.renluyennao.app;
+
+import android.os.Bundle;
+import android.webkit.WebView;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+
+    // Tạm dừng ván đang chơi (giống bấm nút Dừng) – dùng khi app vào nền.
+    private static final String JS_PAUSE =
+        "(function(){var g=document.getElementById('screen-game'),b=document.getElementById('btn-pause');" +
+        "if(g&&b&&!g.hidden)b.click();})()";
+
+    // Trả về "<trang>|<ngôn ngữ>": home = trang chủ, playing = đang chơi, other = trang khác.
+    private static final String JS_STATE =
+        "(function(){var l='vi';try{l=(JSON.parse(localStorage.getItem('ren-luyen-nao:settings'))||{}).lang||'vi'}catch(e){}" +
+        "var g=document.getElementById('screen-game'),s=document.getElementById('screen-pause');" +
+        "var st=/\\/(index\\.html)?$/.test(location.pathname)?'home':(g&&!g.hidden&&s&&s.hidden?'playing':'other');" +
+        "return st+'|'+l})()";
+
+    private AlertDialog exitDialog;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        hideSystemBars();
+
+        // Nút Back: đang chơi → tạm dừng; trang chủ → hỏi thoát; trang khác → quay lại.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView web = bridge.getWebView();
+                web.evaluateJavascript(JS_STATE, (res) -> {
+                    String[] parts = (res == null ? "" : res.replace("\"", "")).split("\\|");
+                    String state = parts[0];
+                    boolean vi = parts.length < 2 || !"en".equals(parts[1]);
+                    if ("playing".equals(state)) {
+                        web.evaluateJavascript(JS_PAUSE, null);
+                    } else if ("home".equals(state) || !"other".equals(state)) {
+                        confirmExit(vi);
+                    } else if (web.canGoBack()) {
+                        web.goBack();
+                    } else {
+                        web.evaluateJavascript("location.href=location.origin+'/index.html'", null);
+                    }
+                });
+            }
+        });
+    }
+
+    private void confirmExit(boolean vi) {
+        if (exitDialog != null && exitDialog.isShowing()) return;
+        exitDialog = new AlertDialog.Builder(this)
+            .setTitle(vi ? "Thoát ứng dụng?" : "Exit the app?")
+            .setMessage(vi ? "Bạn có muốn thoát Rèn luyện não không?" : "Do you want to close Brain Training?")
+            .setPositiveButton(vi ? "Thoát" : "Exit", (d, w) -> finish())
+            .setNegativeButton(vi ? "Ở lại" : "Stay", null)
+            .setOnDismissListener((d) -> hideSystemBars())
+            .show();
+    }
+
+    // Toàn màn hình: ẩn thanh trạng thái + thanh điều hướng; vuốt từ mép để hiện tạm rồi tự ẩn.
+    private void hideSystemBars() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        c.hide(WindowInsetsCompat.Type.systemBars());
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) hideSystemBars();
+    }
+
+    // Vào nền: dừng ván, dừng vẽ/hẹn giờ/âm thanh của WebView. Quay lại: chạy tiếp (ván vẫn ở màn Tạm dừng).
+    @Override
+    public void onPause() {
+        WebView web = bridge != null ? bridge.getWebView() : null;
+        if (web != null) {
+            web.evaluateJavascript(JS_PAUSE, null);
+            web.onPause();
+            web.pauseTimers();
+        }
+        super.onPause();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        WebView web = bridge != null ? bridge.getWebView() : null;
+        if (web != null) {
+            web.resumeTimers();
+            web.onResume();
+        }
+        hideSystemBars();
+    }
+}

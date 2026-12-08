@@ -1,6 +1,7 @@
 // Trang Cài đặt: các nhóm nút to, chạm là áp dụng và lưu ngay.
 import { tr, LANG, localizeDom } from '../core/i18n.js';
 import { loadSettings, saveSettings, applySettings, DEFAULT_SETTINGS } from '../core/settings.js';
+import { cloud, cloudAvailable, initCloud, onCloudChange, signIn, signOut, syncNow } from '../core/cloud.js';
 
 const GROUPS = [
   { key: 'lang', icon: '🌐', title: tr('Language', 'Ngôn ngữ'), opts: [['vi', '<b>VI</b>', 'Tiếng Việt'], ['en', '<b>EN</b>', 'English']] },
@@ -36,3 +37,38 @@ applySettings();
 localizeDom();
 render();
 document.getElementById('reset').onclick = () => { saveSettings({ ...DEFAULT_SETTINGS }); if (DEFAULT_SETTINGS.lang !== LANG) location.reload(); else render(); };
+
+// Thẻ Tài khoản Google: chỉ hiện trong app Android (có plugin Firebase)
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+function renderAccount(c) {
+  const box = document.getElementById('account');
+  if (!cloudAvailable()) { box.hidden = true; return; }
+  box.hidden = false;
+  const title = `<div class="set-title"><span class="set-ico" role="img" aria-hidden="true">☁️</span><span class="set-name">${tr('Google account & sync', 'Tài khoản Google & đồng bộ')}</span></div>`;
+  const err = c.error ? `<p class="acc-err" role="alert">⚠️ ${esc(c.error)}</p>` : '';
+  if (!c.ready) { box.innerHTML = title + `<p class="acc-note">…</p>`; return; }
+  if (!c.user) {
+    box.innerHTML = title + `<p class="acc-note">${tr('Sign in to keep your progress safe and use it on other phones.', 'Đăng nhập để giữ tiến trình an toàn và dùng được trên máy khác.')}</p>
+      <button id="acc-in" class="big primary" ${c.busy ? 'disabled' : ''}>G&nbsp; ${c.busy ? tr('Signing in…', 'Đang đăng nhập…') : tr('Sign in with Google', 'Đăng nhập Google')}</button>` + err;
+    document.getElementById('acc-in').onclick = () => signIn();
+    return;
+  }
+  const u = c.user;
+  const when = c.lastSyncAt ? new Date(c.lastSyncAt).toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+  const status = { syncing: tr('Syncing…', 'Đang đồng bộ…'), synced: '✓ ' + tr('Synced', 'Đã đồng bộ'), error: '⚠️ ' + tr('Not synced', 'Chưa đồng bộ'), idle: '' }[c.status];
+  box.innerHTML = title + `
+    <div class="acc-user">${u.photoUrl ? `<img src="${esc(u.photoUrl)}" alt="" referrerpolicy="no-referrer">` : '<span class="acc-ava">👤</span>'}
+      <div><b>${esc(u.displayName)}</b><small>${esc(u.email)}</small></div></div>
+    <p class="acc-note">${status} · ${tr('Last sync', 'Lần cuối')}: ${when}</p>
+    <div class="acc-btns">
+      <button id="acc-sync" class="primary" ${c.status === 'syncing' || c.busy ? 'disabled' : ''}>🔄 ${tr('Sync now', 'Đồng bộ ngay')}</button>
+      <button id="acc-out" class="ghost" ${c.busy ? 'disabled' : ''}>↩ ${tr('Sign out', 'Đăng xuất')}</button>
+    </div>` + err;
+  document.getElementById('acc-sync').onclick = () => syncNow();
+  document.getElementById('acc-out').onclick = () => {
+    if (confirm(tr('Sign out? Your progress stays on this phone.', 'Đăng xuất? Tiến trình vẫn được giữ trên máy này.'))) signOut();
+  };
+}
+onCloudChange(renderAccount);
+renderAccount(cloud);
+initCloud({ sync: true });

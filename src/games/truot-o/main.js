@@ -4,6 +4,7 @@ import { boardGame } from '../../core/board.js';
 import { tapMany } from '../../core/collect.js';
 import { grid, rr, txt } from '../../core/draw2d.js';
 import { slideGame, slide, GOAL } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 const TILE = ['', '#e57373', '#ffb74d', '#fff176', '#aed581', '#4db6ac', '#64b5f6', '#9575cd', '#f06292'];
 const cellsOf = (W, H) => grid(3, 3, { x: W * 0.2, y: H * 0.04, w: W * 0.6, h: H * 0.92, gap: 0.06 });
@@ -34,9 +35,9 @@ bootGame({
       if (!n) return false;
       state = n; moves++;
       scene.paint((g, W, H) => draw(g, W, H, state));
-      ui.setPrompt(`🧩 Moves: ${moves} · Best: ${t.opt}`);
+      ui.setPrompt(tr(`🧩 Moves: ${moves} · Best: ${t.opt}`, `🧩 Đã đi: ${moves} · Tốt nhất: ${t.opt}`));
       return state === GOAL;
-    }, { buttons: [{ value: 'skip', html: '⏭', cls: 'diff', label: 'Skip' }] });
+    }, { buttons: [{ value: 'skip', html: '⏭', cls: 'diff', label: tr('Skip', 'Bỏ qua') }] });
     return { value: moves, rt: res.rt };
   },
   async feedback(scene, ok) { await scene.feedback(ok); },

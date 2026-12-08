@@ -1,13 +1,14 @@
 // Logic Tìm Hình Lạ (oddball search): cả lưới giống nhau, chỉ một hình khác — chạm vào nó thật nhanh.
 import { rint, pick, SHAPES } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 export const oddGame = {
   key: 'khac-biet',
-  title: 'Odd One Out',
+  title: tr('Odd One Out', 'Tìm Hình Lạ'),
   howto: [
-    'The board fills with matching shapes. <b>One</b> of them is different.',
-    '<b>Tap the odd one</b> as fast as you can.',
-    'At first the shape is different; later only the <b>shade of color</b> or the <b>size</b> changes slightly.',
+    tr('The board fills with matching shapes. <b>One</b> of them is different.', 'Bảng đầy những hình giống nhau. Chỉ <b>một</b> hình khác.'),
+    tr('<b>Tap the odd one</b> as fast as you can.', '<b>Chạm vào hình lạ</b> thật nhanh.'),
+    tr('At first the shape is different; later only the <b>shade of color</b> or the <b>size</b> changes slightly.', 'Lúc đầu hình lạ khác dạng; về sau chỉ khác chút <b>sắc màu</b> hoặc <b>kích cỡ</b>.'),
   ],
   // diff: kiểu khác biệt; d: độ chênh (màu: độ hue; cỡ: tỉ lệ)
   levels: [
@@ -31,9 +32,9 @@ export const oddGame = {
       d: diff === 'size' ? (cfg.d ?? 0.8) : diff === 'rot' ? 0.5 : cfg.d,
       oddShape: pick(s.rnd, SHAPES.filter((x) => x !== shape && x !== 'cross')),
       sign: s.rnd() < 0.5 ? -1 : 1,
-      answer: rint(s.rnd, 0, n - 1), type: diff, needsAnswer: true, prompt: '👆 Tap the odd one',
+      answer: rint(s.rnd, 0, n - 1), type: diff, needsAnswer: true, prompt: tr('👆 Tap the odd one', '👆 Chạm hình lạ'),
     };
   },
   check: (t, a) => a === t.answer,
-  hint: () => 'Look for the one that is a little different, then tap it.',
+  hint: () => tr('Look for the one that is a little different, then tap it.', 'Tìm hình hơi khác một chút rồi chạm vào nó.'),
 };

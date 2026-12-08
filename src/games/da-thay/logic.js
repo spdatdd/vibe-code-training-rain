@@ -1,6 +1,7 @@
 // Logic Đã Thấy Chưa (nhận diện liên tục): đồ vật hiện từng cái — Mới hay Đã thấy?
 // Cấp cao: khoảng cách lặp lại xa hơn và có "song sinh" (🍎/🍏) để đánh lừa — song sinh tính là Mới.
 import { rint, pick } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 export const ITEMS = '🍎 🍌 🍇 🍉 🍓 🍍 🥕 🌽 🍄 🥐 🧀 🍩 🍪 🎂 ☕ 🍵 🧺 🪴 🌵 🌻 🌹 🍁 🐟 🐢 🐇 🐓 🦆 🐄 🐖 🐑 🐕 🐈 🦉 🐝 🦋 🐌 🚲 🛵 🚗 🚌 ⛵ 🏠 ⛪ 🏮 🎈 🎁 🧸 📚 📷 📻 ⏰ 🔑 🔔 🧭 🧵 🧶 👒 👓 🧤 🧦 👞 🎸 🎻 🥁 🪁 ⚽ 🎲 🧩 📌 🔨 🪣 🧹 🪑 🍳 🥄 🥚 🥥 🫐 🥝 🍐 🍑 🍒 🥑 🍆 🥔 🧅 🧄 🥜'.split(' ');
 // Cặp trông giống nhau
@@ -8,11 +9,11 @@ export const TWINS = [['🍎', '🍅'], ['🍋', '🍌'], ['🐢', '🐊'], ['�
 
 export const seenGame = {
   key: 'da-thay',
-  title: 'Seen It Before?',
+  title: tr('Seen It Before?', 'Đã Thấy Chưa?'),
   howto: [
-    'Things appear <b>one at a time</b>.',
-    'If it is the first time you see it, press <b>◀ New</b>. If it already came up, press <b>Seen ▶</b>.',
-    'Careful: later a <b>look-alike</b> (red apple vs tomato) is <b>New</b>, not Seen.',
+    tr('Things appear <b>one at a time</b>.', 'Các món đồ hiện <b>lần lượt từng món</b>.'),
+    tr('If it is the first time you see it, press <b>◀ New</b>. If it already came up, press <b>Seen ▶</b>.', 'Nếu lần đầu thấy, bấm <b>◀ Mới</b>. Nếu đã xuất hiện rồi, bấm <b>Đã thấy ▶</b>.'),
+    tr('Careful: later a <b>look-alike</b> (red apple vs tomato) is <b>New</b>, not Seen.', 'Cẩn thận: về sau món <b>trông giống</b> (táo đỏ và cà chua) là <b>Mới</b>, không phải Đã thấy.'),
   ],
   // lag: số lượt giữa lần đầu và lần lặp; twin: tỉ lệ đưa song sinh
   levels: [
@@ -44,12 +45,12 @@ export const seenGame = {
       if (!pool.length) s.shown = [];
     }
     s.shown.push(item);
-    return { item, answer: type === 'seen' ? 'seen' : 'new', type, needsAnswer: true, prompt: '🤔 New or seen?' };
+    return { item, answer: type === 'seen' ? 'seen' : 'new', type, needsAnswer: true, prompt: tr('🤔 New or seen?', '🤔 Mới hay đã thấy?') };
   },
   buttons: () => [
-    { value: 'new', html: '◀ 🆕', key: 'ArrowLeft', cls: 'diff', label: 'New' },
-    { value: 'seen', html: '👁 ▶', key: 'ArrowRight', cls: 'same', label: 'Seen' },
+    { value: 'new', html: '◀ 🆕', key: 'ArrowLeft', cls: 'diff', label: tr('New', 'Mới') },
+    { value: 'seen', html: '👁 ▶', key: 'ArrowRight', cls: 'same', label: tr('Seen', 'Đã thấy') },
   ],
   check: (t, a) => a === t.answer,
-  hint: (t) => (t.type === 'seen' ? 'You saw that one earlier.' : t.type === 'twin' ? 'A look-alike! This exact one is new.' : 'This was the first time.'),
+  hint: (t) => (t.type === 'seen' ? tr('You saw that one earlier.', 'Món này bạn đã thấy trước đó.') : t.type === 'twin' ? tr('A look-alike! This exact one is new.', 'Món trông giống! Chính món này là mới.') : tr('This was the first time.', 'Đây là lần đầu nó xuất hiện.')),
 };

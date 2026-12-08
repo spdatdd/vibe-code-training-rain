@@ -3,6 +3,7 @@ import { bootGame } from '../../core/runner.js';
 import { boardGame } from '../../core/board.js';
 import { txt, emoji, rr } from '../../core/draw2d.js';
 import { tallGame, ANIMALS } from './logic.js';
+import { VI } from '../../core/i18n.js';
 
 function draw(g, W, H, t) {
   if (!t) return;
@@ -10,7 +11,7 @@ function draw(g, W, H, t) {
   t.clues.forEach(([a, rel, b], i) => {
     const y = H * 0.1 + lh * (i + 0.5);
     emoji(g, ANIMALS[a][0], W * 0.2, y, lh * 0.75);
-    txt(g, `is ${rel} than`, W * 0.5, y, lh * 0.5, rel === 'taller' ? '#1565c0' : '#c62828');
+    txt(g, (VI ? (rel === 'taller' ? 'cao hơn' : 'thấp hơn') : `is ${rel} than`), W * 0.5, y, lh * 0.5, rel === 'taller' ? '#1565c0' : '#c62828');
     emoji(g, ANIMALS[b][0], W * 0.8, y, lh * 0.75);
   });
   rr(g, W * 0.1, H * 0.84, W * 0.8, H * 0.13, 24, '#fff3c4');

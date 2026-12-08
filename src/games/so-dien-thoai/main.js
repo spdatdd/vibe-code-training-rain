@@ -6,6 +6,7 @@ import { timeScale } from '../../core/settings.js';
 import { tapMany } from '../../core/collect.js';
 import { rr, txt } from '../../core/draw2d.js';
 import { phoneGame } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 // Màn hình: big = chữ số đang hiện; typed = chuỗi đã bấm; slots = số ô
 function screen(g, W, H, { big, typed, slots, note, color }) {
@@ -40,16 +41,16 @@ bootGame({
   },
   async collect(scene, t, s, ui) {
     let typed = '';
-    const note = t.back ? '🔁 Type it BACKWARDS' : '⌨️ Type the number';
+    const note = t.back ? tr('🔁 Type it BACKWARDS', '🔁 Bấm NGƯỢC LẠI') : tr('⌨️ Type the number', '⌨️ Bấm lại số');
     const redraw = () => scene.paint((g, W, H) => screen(g, W, H, { typed, slots: t.answer.length, note }));
     redraw();
-    ui.setPrompt(t.back ? '🔁 Backwards!' : '⌨️ Type the number');
+    ui.setPrompt(t.back ? tr('🔁 Backwards!', '🔁 Ngược lại!') : tr('⌨️ Type the number', '⌨️ Bấm lại số'));
     const res = await tapMany(scene, ui, [], (v) => {
       if (v === 'del') typed = typed.slice(0, -1);
       else typed += v;
       redraw();
       return typed.length >= t.answer.length;
-    }, { buttons: [...KEYS, { value: 'del', html: '⌫', key: 'Backspace', cls: 'diff', label: 'Delete' }] });
+    }, { buttons: [...KEYS, { value: 'del', html: '⌫', key: 'Backspace', cls: 'diff', label: tr('Delete', 'Xoá') }] });
     return { value: typed, rt: res.rt };
   },
   async feedback(scene, ok, t, value) {

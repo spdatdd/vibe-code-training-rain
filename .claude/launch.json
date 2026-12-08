@@ -4,8 +4,28 @@
     {
       "name": "static",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "http-server", "-p", "8765", "-c-1", "-s"],
+      "runtimeArgs": [
+        "--yes",
+        "http-server",
+        "-p",
+        "8765",
+        "-c-1",
+        "-s"
+      ],
       "port": 8765
+    },
+    {
+      "name": "static-2",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "http-server",
+        "-p",
+        "8766",
+        "-c-1",
+        "-s"
+      ],
+      "port": 8766
     }
   ]
 }

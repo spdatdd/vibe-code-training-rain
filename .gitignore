@@ -2,3 +2,7 @@
 tools/meshy-tasks.json
 .claude/settings.local.json
 node_modules/
+www/
+android/app/release/
+*.keystore
+*.jks

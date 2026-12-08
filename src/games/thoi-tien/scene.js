@@ -1,17 +1,22 @@
 // Cảnh 3D Thối Tiền: quầy hàng gỗ, thẻ giá treo phía trên, tờ tiền khách đưa đặt trên quầy.
 import { THREE, BaseScene, mat, canvasPlane, UI_FONT } from '../../core/scene3d.js';
 import { ease, popIn, burst, ripple, shakeNo, hop } from '../../core/fx.js';
-import { fmt } from './logic.js';
+import { fmt, vnd } from './logic.js';
 import { fitModel } from '../../core/models.js';
-import { tr } from '../../core/i18n.js';
+import { tr, VI } from '../../core/i18n.js';
 
 // Màu tờ tiền theo mệnh giá (tự chọn, không mô phỏng tờ tiền thật)
 const NOTE_COLORS = {
   1000: '#c9a23a', 2000: '#3f7fb0', 5000: '#c0587a', 10000: '#5f9a5a',
 };
+// Tiền đồng (tiếng Việt)
+const NOTE_COLORS_VI = {
+  1000: '#b9a37a', 2000: '#a68a6d', 5000: '#5b7fb5', 10000: '#c9a23a', 20000: '#3f7fb0',
+  50000: '#c0587a', 100000: '#5f9a5a', 200000: '#b5683a', 500000: '#3a8a9a',
+};
 
 function drawNote(g, W, H, value) {
-  const c = NOTE_COLORS[value] || '#6d8f6d';
+  const c = (VI ? NOTE_COLORS_VI : NOTE_COLORS)[value] || '#6d8f6d';
   g.fillStyle = c;
   g.beginPath(); g.roundRect(6, 6, W - 12, H - 12, 26); g.fill();
   g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 10;
@@ -23,7 +28,7 @@ function drawNote(g, W, H, value) {
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = `900 ${Math.round(H * 0.34)}px ${UI_FONT}`;
   g.lineWidth = 14; g.strokeStyle = 'rgba(0,0,0,.35)';
-  const txt = fmt(value);
+  const txt = VI ? vnd(value) : fmt(value);
   g.strokeText(txt, W / 2, H * 0.46);
   g.fillStyle = '#fff'; g.fillText(txt, W / 2, H * 0.46);
   g.font = `700 ${Math.round(H * 0.12)}px ${UI_FONT}`;

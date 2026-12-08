@@ -1,6 +1,7 @@
 // Logic Chén Trà (self-ordered pointing): mỗi lượt chọn một chén CHƯA chọn trong vòng này;
 // sau mỗi lần chọn các chén đổi chỗ. Chọn đủ hết = xong vòng; chọn trùng = vòng mới.
 import { shuffle, COLORS } from '../../core/draw2d.js';
+import { tr } from '../../core/i18n.js';
 
 // Hoạ tiết riêng của từng chén: màu + hình
 const PATTERNS = [
@@ -10,11 +11,11 @@ const PATTERNS = [
 
 export const cupGame = {
   key: 'chen-tra',
-  title: 'Pick a New Cup',
+  title: tr('Pick a New Cup', 'Chọn Chén Mới'),
   howto: [
-    'Each cup has its own pattern. <b>Tap one cup.</b>',
-    'The cups then <b>swap places</b>. Tap a cup you have <b>not picked yet</b> in this round.',
-    'Pick every cup once to finish the round. Picking the same cup twice starts a new round.',
+    tr('Each cup has its own pattern. <b>Tap one cup.</b>', 'Mỗi chén trà có hoạ tiết riêng. <b>Chạm một chén.</b>'),
+    tr('The cups then <b>swap places</b>. Tap a cup you have <b>not picked yet</b> in this round.', 'Sau đó các chén <b>đổi chỗ</b>. Chạm một chén <b>chưa chọn</b> trong vòng này.'),
+    tr('Pick every cup once to finish the round. Picking the same cup twice starts a new round.', 'Chọn đủ mỗi chén một lần là xong vòng. Chọn trùng chén thì bắt đầu vòng mới.'),
   ],
   levels: [3, 4, 4, 5, 5, 6, 6, 7, 8, 9].map((n) => ({ n, responseMs: 9000 })),
   config: { durationSec: 90, upAfter: 4 },
@@ -35,11 +36,11 @@ export const cupGame = {
     return {
       n, cups, picked: [...s.round.picked], patterns: PATTERNS,
       type: s.round.picked.length ? 'later' : 'first', needsAnswer: true,
-      prompt: `☕ A new cup · ${s.round.picked.length}/${n}`,
+      prompt: tr(`☕ A new cup · ${s.round.picked.length}/${n}`, `☕ Chén mới · ${s.round.picked.length}/${n}`),
     };
   },
   check: (t, a) => !t.picked.includes(a),
-  hint: () => 'You already picked that cup this round.',
-  resultText: (r, t) => (r.result === 'correct' ? (t.picked.length + 1 === t.n ? `🎉 Round done! +${r.points}` : `✓ +${r.points}`) : '✗ Picked before · new round'),
+  hint: () => tr('You already picked that cup this round.', 'Chén này bạn đã chọn trong vòng này rồi.'),
+  resultText: (r, t) => (r.result === 'correct' ? (t.picked.length + 1 === t.n ? tr(`🎉 Round done! +${r.points}`, `🎉 Xong vòng! +${r.points}`) : `✓ +${r.points}`) : tr('✗ Picked before · new round', '✗ Chọn trùng · vòng mới')),
 };
 export { PATTERNS };

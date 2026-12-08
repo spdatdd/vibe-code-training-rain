@@ -6,6 +6,7 @@ import { timeScale } from '../../core/settings.js';
 import { tapOnce } from '../../core/collect.js';
 import { emoji, shape, txt } from '../../core/draw2d.js';
 import { viewGame, CENTER, SPOTS } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 // Vị trí 8 chỗ quanh tâm (elip theo tỉ lệ bảng)
 const spotPos = (i, ring, W, H) => {
@@ -48,11 +49,11 @@ bootGame({
     scene.paint((g, W, H) => draw(g, W, H, t, 'mask'));
   },
   async collect(scene, t, s, ui) {
-    ui.setPrompt('🐟 or 🐦 in the middle?');
+    ui.setPrompt(tr('🐟 or 🐦 in the middle?', '🐟 hay 🐦 ở giữa?'));
     ui.setButtons(CENTER.map(([e, name], i) => ({ value: i, html: e, key: String(i + 1), cls: 'swatch', label: name })));
     ui.setMode('free');
     const a = await ui.waitInput('answer');
-    ui.setPrompt('👆 Where was the ⭐?');
+    ui.setPrompt(tr('👆 Where was the ⭐?', '👆 ⭐ ở chỗ nào?'));
     scene.paint((g, W, H) => draw(g, W, H, t, 'pick'));
     const b = await tapOnce(scene, ui, cellsOf(t, scene.W, scene.H));
     return { value: { c: a.value, p: b.value }, rt: a.rt + b.rt };
