@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "456599899916",
+    "project_id": "app-renluyennao",
+    "storage_bucket": "app-renluyennao.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:456599899916:android:6e25e38ad30c00a8164329",
+        "android_client_info": {
+          "package_name": "com.renluyennao.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "456599899916-hm55g986eofqb74fjso09rhgfjev4rcu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5lBiudP1GjWvP3SaVOf0gHWeLF7PaXE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "456599899916-hm55g986eofqb74fjso09rhgfjev4rcu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
