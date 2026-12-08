@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(0.62) translate(-512 -512)">  <defs>
+    <g id="hemi">
+      <circle cx="420" cy="330" r="92"/>
+      <circle cx="320" cy="370" r="96"/>
+      <circle cx="250" cy="470" r="92"/>
+      <circle cx="285" cy="580" r="92"/>
+      <circle cx="385" cy="645" r="90"/>
+      <circle cx="455" cy="590" r="70"/>
+      <circle cx="400" cy="470" r="120"/>
+      <rect x="420" y="290" width="92" height="400"/>
+    </g>
+    <g id="brain">
+      <use href="#hemi"/>
+      <use href="#hemi" transform="translate(1024 0) scale(-1 1)"/>
+    </g>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+  <!-- soft shadow -->
+  <ellipse cx="512" cy="790" rx="300" ry="40" fill="#1b1f6b" opacity=".35" filter="url(#soft)"/>
+  <!-- navy base plate -->
+  <rect x="250" y="700" width="524" height="92" rx="34" fill="#22357f"/>
+  <rect x="270" y="690" width="484" height="70" rx="26" fill="#2c4499"/>
+  <g transform="translate(0 -30)">
+  <!-- brain: underside then top -->
+  <use href="#brain" fill="#c9d1e3" transform="translate(0 26)"/>
+  <use href="#brain" fill="#ffffff"/>
+  <!-- centre fissure -->
+  <path d="M512 262 V700" stroke="#c9d1e3" stroke-width="22" stroke-linecap="round"/>
+  <!-- folds -->
+  <g fill="none" stroke="#b7c2da" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 400 q50 -10 70 40 q20 50 80 40"/>
+    <path d="M250 520 q60 0 90 -30"/>
+    <path d="M300 610 q40 -40 100 -20 q30 10 50 -10"/>
+    <path d="M410 330 q30 20 20 60"/>
+    <path d="M724 400 q-50 -10 -70 40 q-20 50 -80 40"/>
+    <path d="M774 520 q-60 0 -90 -30"/>
+    <path d="M724 610 q-40 -40 -100 -20 q-30 10 -50 -10"/>
+    <path d="M614 330 q-30 20 -20 60"/>
+  </g>
+  </g>
+  <!-- lightning bolt -->
+  <g transform="translate(585 610) scale(0.85) translate(-620 -628)">
+    <path d="M610 455 L520 640 L590 640 L548 800 L720 585 L640 585 L690 455 Z" fill="#e8a100" transform="translate(10 14)"/>
+    <path d="M610 455 L520 640 L590 640 L548 800 L720 585 L640 585 L690 455 Z" fill="#ffc12e"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#ffc12e">
+    <path d="M220 250 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <circle cx="800" cy="250" r="16"/>
+  </g>
+</g></svg>
