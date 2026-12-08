@@ -1,6 +1,7 @@
 // Cảnh 3D Chợ Phiên: quầy hàng, khách (màu áo + mũ/tóc khác nhau) trượt nhẹ vào quầy, hoạt ảnh đơn giản.
 import { THREE, BaseScene, mat, textSprite } from '../../core/scene3d.js';
 import { SHIRTS, ITEMS } from './logic.js';
+import { tr } from '../../core/i18n.js';
 import { getModel, fitModel } from '../../core/models.js';
 import { ease, hop, shakeNo, burst, popIn, worldPos } from '../../core/fx.js';
 
@@ -104,7 +105,7 @@ export class MarketScene extends BaseScene {
     const it = ITEMS.find((i) => i.id === p.item);
     const tag = textSprite(p.name, { w: 3.2 });
     tag.position.set(0, (g.userData.top ?? 3.9) + 0.5, 0);
-    const say = textSprite(`Buys: ${it.icon} ${it.name}`, { w: 4.6, bg: '#fff3c4' });
+    const say = textSprite(`${tr('Buys', 'Hay mua')}: ${it.icon} ${it.name}`, { w: 4.6, bg: '#fff3c4' });
     say.position.set(0, -0.7, 1.5);
     g.add(tag, say);
     await Promise.all([tag, say].map((t, i) => popIn(this, t, { dur: 300, delay: 80 + i * 120 })));
