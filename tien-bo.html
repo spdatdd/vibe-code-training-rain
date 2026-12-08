@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-vi="Tiến bộ – Rèn luyện não">Progress – Brain Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="home">
+    <header>
+      <h1><span role="img" aria-label="Progress" data-vi-label="Tiến bộ" title="Progress">📈</span> <span data-vi="Tiến bộ">Progress</span></h1>
+    </header>
+    <section class="daily glass">
+      <h2><span role="img" aria-label="Skills, out of 100, from the last 5 games" data-vi-label="Kỹ năng, thang 100, theo 5 ván gần nhất" title="Skills · out of 100 · last 5 games" data-vi-title="Kỹ năng · thang 100 · 5 ván gần nhất">🧠</span> <span data-vi="Kỹ năng">Skills</span></h2>
+      <div id="skills"></div>
+    </section>
+    <section class="daily glass">
+      <h2><span role="img" aria-label="Last 4 weeks" data-vi-label="4 tuần qua" title="Last 4 weeks">📅</span> <span data-vi="4 tuần">4 weeks</span></h2>
+      <div id="weeks" class="chart"></div>
+      <p id="weeks-empty" class="sub big-emoji" hidden role="img" aria-label="No games yet" data-vi-label="Chưa chơi ván nào">🎮 <span data-vi="Chưa chơi">Not played yet</span></p>
+      <p id="days-count" class="note"></p>
+    </section>
+  </main>
+  <nav class="tabbar glass">
+    <a href="index.html" aria-label="Today" data-vi-label="Hôm nay" title="Today"><span class="ti">🏠</span><small class="tl"><span data-vi="Hôm nay">Today</span></small></a>
+    <a href="tien-bo.html" class="active" aria-label="Progress" data-vi-label="Tiến bộ" title="Progress"><span class="ti">📈</span><small class="tl"><span data-vi="Tiến bộ">Progress</span></small></a>
+    <a href="cai-dat.html" aria-label="Settings" data-vi-label="Cài đặt" title="Settings"><span class="ti">⚙️</span><small class="tl"><span data-vi="Cài đặt">Settings</span></small></a>
+  </nav>
+  <script src="dist/progress.js"></script>
+</body>
+</html>

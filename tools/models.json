@@ -1,0 +1,134 @@
+[
+ {
+  "name": "cam",
+  "polycount": 3000,
+  "prompt": "a single ripe orange fruit with a small green leaf on the stem, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "chuoi",
+  "polycount": 3000,
+  "prompt": "a small bunch of three ripe yellow bananas, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "xoai",
+  "polycount": 3000,
+  "prompt": "a single ripe yellow mango fruit with a short stem, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "duahau",
+  "polycount": 3000,
+  "prompt": "a whole round green watermelon with dark green stripes, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "tao",
+  "polycount": 3000,
+  "prompt": "a single shiny red apple with a short stem and a green leaf, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "thanh-long",
+  "polycount": 3000,
+  "prompt": "a single realistic pitaya dragon fruit, oval pink-red skin with green-tipped leafy scales, whole fruit, no face, no eyes, not a character, simple game asset, clean shape, single object, no base"
+ },
+ {
+  "name": "nho",
+  "polycount": 4000,
+  "prompt": "a bunch of purple grapes with a small stem, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "chanh",
+  "polycount": 3000,
+  "prompt": "a single small green lime fruit, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "quay-cho",
+  "polycount": 5000,
+  "prompt": "a small Vietnamese wooden market stall with a striped red and white canopy and an empty wooden table, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "ca-koi",
+  "polycount": 4000,
+  "prompt": "an orange and white koi carp fish in a gentle swimming pose, fins visible, view from above, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "chim-se",
+  "polycount": 3000,
+  "prompt": "a cute small brown sparrow bird perched, side view, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "cay",
+  "polycount": 5000,
+  "prompt": "a small tree with a brown trunk, one long horizontal branch and a round green leafy crown, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "quan",
+  "polycount": 5000,
+  "prompt": "a tiny Vietnamese street food shop front with a green awning, old quarter style, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "nha",
+  "polycount": 5000,
+  "prompt": "a tiny narrow Vietnamese tube house with yellow walls and a red tiled roof, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "den-long",
+  "polycount": 3000,
+  "texture": false,
+  "prompt": "a traditional Vietnamese round silk lantern with top and bottom caps and a short tassel, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "xe-may",
+  "polycount": 4000,
+  "texture": false,
+  "prompt": "a small motor scooter, side view, simple smooth shapes, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "la-sen",
+  "polycount": 1500,
+  "texture": false,
+  "prompt": "a single flat round lotus leaf lily pad with a small notch, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "bao-gao",
+  "polycount": 3000,
+  "prompt": "a small plump burlap grain sack tied at the top with string, standing upright, front side flat and plain without any text or logo, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "ban-go",
+  "polycount": 3000,
+  "prompt": "a long low rectangular wooden table with four short legs, plain flat empty top, warm brown wood, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "may-tinh-tien",
+  "polycount": 4000,
+  "prompt": "a small vintage cash register with a cash drawer and round keys, cream and red colors, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "chau-cay",
+  "polycount": 3000,
+  "prompt": "a small potted green leafy plant in a round terracotta pot, stylized cartoon low-poly game asset, bright saturated colors, clean simple shape, single object, no base"
+ },
+ {
+  "name": "nguoi-nonla",
+  "polycount": 6000,
+  "prompt": "a friendly elderly Vietnamese woman wearing a wide conical straw non la hat, wearing a plain solid bright lime green long-sleeve shirt with no pattern, dark brown trousers, standing upright, arms relaxed at sides, full body, front view, stylized cartoon low-poly game character, simple clean shapes, single character, no base, no pedestal",
+  "taskId": "01a24fec-2836-754c-9dde-516e588a6319"
+ },
+ {
+  "name": "nguoi-mu",
+  "polycount": 6000,
+  "prompt": "a friendly middle-aged man wearing a dark navy blue baseball cap, wearing a plain solid bright lime green long-sleeve shirt with no pattern, dark brown trousers, standing upright, arms relaxed at sides, full body, front view, stylized cartoon low-poly game character, simple clean shapes, single character, no base, no pedestal",
+  "taskId": "01a24fec-36e2-735c-8ca6-fc59bdf3bc86"
+ },
+ {
+  "name": "nguoi-toc-den",
+  "polycount": 6000,
+  "prompt": "a friendly young woman with short neat black hair, no hat, wearing a plain solid bright lime green long-sleeve shirt with no pattern, dark brown trousers, standing upright, arms relaxed at sides, full body, front view, stylized cartoon low-poly game character, simple clean shapes, single character, no base, no pedestal",
+  "taskId": "01a24fec-44bd-7413-a273-bf6b3074b770"
+ },
+ {
+  "name": "nguoi-toc-bac",
+  "polycount": 6000,
+  "prompt": "a friendly elderly grandfather with short silver white hair, no hat, wearing a plain solid bright lime green long-sleeve shirt with no pattern, dark brown trousers, standing upright, arms relaxed at sides, full body, front view, stylized cartoon low-poly game character, simple clean shapes, single character, no base, no pedestal",
+  "taskId": "01a24fec-4e35-76aa-b4a0-8b1650d3e1ac"
+ }
+]

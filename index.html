@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-vi="Rèn luyện não">Brain Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="home">
+    <header><h1><span role="img" aria-label="Brain Training" data-vi-label="Rèn luyện não" title="Brain Training">🧠</span> <span data-vi="Rèn luyện não">Brain Training</span></h1></header>
+    <section class="daily glass">
+      <div class="daily-head"><h2><span role="img" aria-label="Today's workout" data-vi-label="Bài tập hôm nay" title="Today's workout">📅</span> <span data-vi="Hôm nay">Today</span></h2><span id="daily-progress" class="pill"></span></div>
+      <div id="daily-games" class="grid three"></div>
+      <a id="daily-start" class="big primary btn-link" hidden></a>
+      <p id="daily-done" class="done-msg" hidden role="img" aria-label="Today's workout is done" data-vi-label="Đã xong bài tập hôm nay" title="Today's workout is done">🎉 ✓</p>
+      <div id="daily-week"></div>
+    </section>
+    <h2 class="section-title"><span role="img" aria-label="Games" data-vi-label="Trò chơi" title="Games">🎮</span> <span data-vi="Trò chơi">Games</span></h2>
+    <div id="cards" class="groups"></div>
+  </main>
+  <nav class="tabbar glass">
+    <a href="index.html" class="active" aria-label="Today" data-vi-label="Hôm nay" title="Today"><span class="ti">🏠</span><small class="tl"><span data-vi="Hôm nay">Today</span></small></a>
+    <a href="tien-bo.html" aria-label="Progress" data-vi-label="Tiến bộ" title="Progress"><span class="ti">📈</span><small class="tl"><span data-vi="Tiến bộ">Progress</span></small></a>
+    <a href="cai-dat.html" aria-label="Settings" data-vi-label="Cài đặt" title="Settings"><span class="ti">⚙️</span><small class="tl"><span data-vi="Cài đặt">Settings</span></small></a>
+  </nav>
+  <section id="congrats" class="panel glass" hidden>
+    <h2 class="big-ico" role="img" aria-label="Today's workout complete" data-vi-label="Hoàn thành bài tập hôm nay" title="Today's workout complete">🎉</h2>
+    <p class="note big-emoji" role="img" aria-label="All 3 games done. Well done!" data-vi-label="Xong cả 3 trò. Giỏi lắm!">✓ ✓ ✓ 👏</p>
+    <div id="congrats-week"></div>
+    <div class="row">
+      <a class="big ghost btn-link icon-btn" href="tien-bo.html" aria-label="See progress" data-vi-label="Xem tiến bộ" title="See progress">📈<small class="cap"><span data-vi="Tiến bộ">Progress</span></small></a>
+      <button id="congrats-close" class="big primary icon-btn" aria-label="Close" data-vi-label="Đóng" title="Close">✕<small class="cap"><span data-vi="Đóng">Close</span></small></button>
+    </div>
+  </section>
+  <script src="dist/home.js"></script>
+</body>
+</html>

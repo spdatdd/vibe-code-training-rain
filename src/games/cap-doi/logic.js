@@ -1,0 +1,62 @@
+// Logic Cặp Đôi (so khớp nhanh kiểu Posner): hai hình/chữ hiện cạnh nhau — Giống hay Khác?
+// Cấp 8+: so theo TÊN chữ cái, "A" và "a" tính là Giống.
+import { pick, COLORS } from '../../core/draw2d.js';
+
+const SH = ['circle', 'square', 'triangle', 'star', 'diamond', 'hexagon', 'heart', 'cross'];
+const LETTERS = 'ABDEGHMNQRT'.split(''); // chữ hoa và thường trông khác nhau rõ
+const LOOKALIKE = { E: 'F', F: 'E', B: 'R', R: 'B', M: 'N', N: 'M', O: 'Q', Q: 'O', G: 'C', C: 'G', H: 'N', T: 'I', D: 'O', A: 'H' };
+
+export const pairGame = {
+  key: 'cap-doi',
+  title: 'Pair or Not',
+  howto: [
+    'Two pictures appear side by side. Are they <b>the Same</b> or <b>Different</b>?',
+    '◀ Different (← key) · Same ▶ (→ key). Be quick!',
+    'Later they are <b>letters</b>, and at the top levels a big and small letter (A and a) count as the <b>same</b> letter.',
+  ],
+  // kind: shape (khác hình) | color (cùng hình khác màu) | letter (khác chữ) | name (Aa = giống)
+  levels: [
+    { kind: 'shape', flash: 0, responseMs: 3000 }, { kind: 'shape', flash: 0, responseMs: 2500 },
+    { kind: 'color', flash: 0, responseMs: 2500 }, { kind: 'letter', flash: 0, responseMs: 2400 },
+    { kind: 'letter', flash: 0, responseMs: 2000 }, { kind: 'color', flash: 600, responseMs: 2200 },
+    { kind: 'letter', flash: 500, responseMs: 2000 }, { kind: 'name', flash: 0, responseMs: 2600 },
+    { kind: 'name', flash: 700, responseMs: 2400 }, { kind: 'name', flash: 500, responseMs: 2000 },
+  ],
+
+  makeTrial(s) {
+    const cfg = this.levels[s.level - 1];
+    const same = s.rnd() < 0.5;
+    let a, b;
+    if (cfg.kind === 'shape' || cfg.kind === 'color') {
+      const sh = pick(s.rnd, SH), col = pick(s.rnd, COLORS).hex;
+      a = { shape: sh, color: col };
+      if (same) b = { ...a };
+      else if (cfg.kind === 'shape') b = { shape: pick(s.rnd, SH.filter((x) => x !== sh)), color: col };
+      else b = { shape: sh, color: pick(s.rnd, COLORS.filter((c) => c.hex !== col)).hex };
+    } else {
+      const L = pick(s.rnd, LETTERS);
+      const up = s.rnd() < 0.5;
+      a = { ch: up ? L : L.toLowerCase() };
+      // khác: một nửa số lần dùng chữ trông giống (E/F, M/N...)
+      const other = LOOKALIKE[L] && s.rnd() < 0.5 ? LOOKALIKE[L] : pick(s.rnd, LETTERS.filter((x) => x !== L));
+      if (cfg.kind === 'letter') b = { ch: same ? a.ch : up ? other : other.toLowerCase() };
+      else { // name: đổi hoa/thường ngẫu nhiên
+        const up2 = s.rnd() < 0.6 ? !up : up;
+        const ch = same ? L : other;
+        b = { ch: up2 ? ch : ch.toLowerCase() };
+      }
+    }
+    const swap = s.rnd() < 0.5;
+    return {
+      a: swap ? b : a, b: swap ? a : b, flash: cfg.flash, kind: cfg.kind,
+      answer: same ? 'same' : 'diff', type: same ? 'same' : 'diff', needsAnswer: true,
+      prompt: cfg.kind === 'name' ? '🔤 Same letter? (A = a)' : '👀 Same or different?',
+    };
+  },
+  buttons: () => [
+    { value: 'diff', html: '◀ ≠', key: 'ArrowLeft', cls: 'diff', label: 'Different' },
+    { value: 'same', html: '= ▶', key: 'ArrowRight', cls: 'same', label: 'Same' },
+  ],
+  check: (t, a) => a === t.answer,
+  hint: (t) => (t.answer === 'same' ? 'They were the same.' : 'They were different.'),
+};

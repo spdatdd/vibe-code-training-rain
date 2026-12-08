@@ -1,0 +1,38 @@
+// Logic Đá Qua Suối (Corsi): các hòn đá sáng lần lượt; chạm lại đúng thứ tự.
+import { rint } from '../../core/draw2d.js';
+
+// Vị trí 9 hòn đá (tỉ lệ bảng), rải không đều để khó nhớ theo hàng
+export const STONES = [
+  [0.14, 0.22], [0.38, 0.14], [0.66, 0.2], [0.88, 0.3], [0.24, 0.5],
+  [0.52, 0.44], [0.78, 0.6], [0.12, 0.8], [0.44, 0.78], [0.7, 0.86],
+].slice(0, 10);
+
+export const stoneGame = {
+  key: 'buoc-da',
+  title: 'Stepping Stones',
+  howto: [
+    'Stones across the stream light up <b>one after another</b>.',
+    'Then <b>tap the same stones in the same order</b>.',
+    'The path gets longer as you improve. One misstep still gets half points.',
+  ],
+  levels: [2, 3, 3, 4, 4, 5, 5, 6, 7, 8].map((len) => ({ len })),
+  config: { maxTrials: 10, upAfter: 1, downAfter: 2, practice: 1 },
+
+  makeTrial(s) {
+    const len = this.levels[s.level - 1].len;
+    const seq = [];
+    while (seq.length < len) {
+      const i = rint(s.rnd, 0, STONES.length - 1);
+      if (!seq.includes(i)) seq.push(i);
+    }
+    return { seq, answer: seq, needsAnswer: true, prompt: '👀 Watch the path' };
+  },
+  check(t, a) {
+    if (a.length !== t.seq.length) return false;
+    const right = a.filter((x, i) => x === t.seq[i]).length;
+    return right === a.length ? true : right === a.length - 1 && a.length >= 3 ? 'partial' : false;
+  },
+  points: (t, a, s, res) => Math.round(t.seq.length * 8 * s.level * (res === 'partial' ? 0.5 : 1)),
+  hint: () => 'Follow the stones in the order they lit up.',
+  extraStat: (s) => ({ icon: '🪨', label: 'Longest path', value: Math.max(0, ...s.trials.filter((t) => t.result === 'correct').map((t) => t.answer.length)) }),
+};

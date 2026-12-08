@@ -1,0 +1,45 @@
+// Logic Chén Trà (self-ordered pointing): mỗi lượt chọn một chén CHƯA chọn trong vòng này;
+// sau mỗi lần chọn các chén đổi chỗ. Chọn đủ hết = xong vòng; chọn trùng = vòng mới.
+import { shuffle, COLORS } from '../../core/draw2d.js';
+
+// Hoạ tiết riêng của từng chén: màu + hình
+const PATTERNS = [
+  ['red', 'circle'], ['blue', 'star'], ['green', 'heart'], ['yellow', 'diamond'], ['purple', 'square'],
+  ['orange', 'triangle'], ['blue', 'hexagon'], ['red', 'cross'], ['green', 'star'], ['purple', 'circle'],
+].map(([c, sh]) => ({ color: COLORS.find((x) => x.name === c).hex, shape: sh }));
+
+export const cupGame = {
+  key: 'chen-tra',
+  title: 'Pick a New Cup',
+  howto: [
+    'Each cup has its own pattern. <b>Tap one cup.</b>',
+    'The cups then <b>swap places</b>. Tap a cup you have <b>not picked yet</b> in this round.',
+    'Pick every cup once to finish the round. Picking the same cup twice starts a new round.',
+  ],
+  levels: [3, 4, 4, 5, 5, 6, 6, 7, 8, 9].map((n) => ({ n, responseMs: 9000 })),
+  config: { durationSec: 90, upAfter: 4 },
+
+  init(s) { s.round = { n: 0, picked: [] }; },
+
+  makeTrial(s) {
+    const n = this.levels[s.level - 1].n;
+    const last = s.trials.at(-1);
+    // Cập nhật vòng theo lượt trước (cần biết người chơi đã chọn gì)
+    if (last && s.round.lastTrial) {
+      if (last.result === 'correct') s.round.picked.push(last.answer);
+      else if (last.result === 'wrong') s.round.picked = []; // hết giờ: giữ nguyên vòng
+    }
+    if (s.round.n !== n || s.round.picked.length >= s.round.n) s.round = { n, picked: [] };
+    const cups = shuffle(s.rnd, Array.from({ length: n }, (_, i) => i));
+    s.round.lastTrial = true;
+    return {
+      n, cups, picked: [...s.round.picked], patterns: PATTERNS,
+      type: s.round.picked.length ? 'later' : 'first', needsAnswer: true,
+      prompt: `☕ A new cup · ${s.round.picked.length}/${n}`,
+    };
+  },
+  check: (t, a) => !t.picked.includes(a),
+  hint: () => 'You already picked that cup this round.',
+  resultText: (r, t) => (r.result === 'correct' ? (t.picked.length + 1 === t.n ? `🎉 Round done! +${r.points}` : `✓ +${r.points}`) : '✗ Picked before · new round'),
+};
+export { PATTERNS };

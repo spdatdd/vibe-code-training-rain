@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiến bộ – Rèn luyện não</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="home">
+    <header>
+      <h1><span role="img" aria-label="Tiến bộ" title="Tiến bộ">📈</span> Tiến bộ</h1>
+    </header>
+    <section class="daily glass">
+      <h2><span role="img" aria-label="5 kỹ năng, thang 100, theo 5 ván gần nhất" title="5 kỹ năng · thang 100 · 5 ván gần nhất">🧠</span> Kỹ năng</h2>
+      <div id="skills"></div>
+    </section>
+    <section class="daily glass">
+      <h2><span role="img" aria-label="4 tuần qua" title="4 tuần qua">📅</span> 4 tuần</h2>
+      <div id="weeks" class="chart"></div>
+      <p id="weeks-empty" class="sub big-emoji" hidden role="img" aria-label="Chưa có ván nào">🎮 Chưa chơi</p>
+      <p id="days-count" class="note"></p>
+    </section>
+  </main>
+  <nav class="tabbar glass">
+    <a href="index.html" aria-label="Hôm nay" title="Hôm nay"><span class="ti">🏠</span><small class="tl">Hôm nay</small></a>
+    <a href="tien-bo.html" class="active" aria-label="Tiến bộ" title="Tiến bộ"><span class="ti">📈</span><small class="tl">Tiến bộ</small></a>
+    <a href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><span class="ti">⚙️</span><small class="tl">Cài đặt</small></a>
+  </nav>
+  <script src="dist/progress.js"></script>
+</body>
+</html>

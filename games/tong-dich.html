@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain Training</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- Bật chế độ ít hiệu ứng sớm để màn chờ không chuyển động nếu người dùng chọn "Ít" -->
+  <script>try{var s=JSON.parse(localStorage.getItem('ren-luyen-nao:settings'))||{};if(s.motion==='less'||(!s.motion&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('less-motion');if(s.contrast)document.documentElement.classList.add('hc')}catch(e){}</script>
+</head>
+<body>
+  <!-- Màn chờ: hiện ngay khi mở, runner.js ẩn đi khi cảnh 3D sẵn sàng -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader-card glass">
+      <div class="loader-icon" aria-hidden="true">🧠</div>
+      <p class="loader-title"></p>
+      <p class="loader-text" aria-label="Loading"></p>
+      <div class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <!-- Giao diện do src/core/runner.js dựng; bản đóng gói chạy được khi nhấp đúp file -->
+  <script src="../dist/tong-dich.js"></script>
+</body>
+</html>
