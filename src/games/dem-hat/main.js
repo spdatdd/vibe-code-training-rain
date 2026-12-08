@@ -23,7 +23,7 @@ function draw(g, W, H, t, cur = -1) {
   g.strokeStyle = '#8a5a2b'; g.lineWidth = 6;
   g.beginPath(); g.moveTo(W * 0.5, 0); g.lineTo(W * 0.5, H * 0.3); g.stroke();
   if (!t) return;
-  if (cur >= 0) bead(g, W * 0.5, H * 0.5, H * 0.17, t.beads[cur]);
+  if (cur >= 0 && cur < t.beads.length) bead(g, W * 0.5, H * 0.5, H * 0.17, t.beads[cur]);
   // các hạt đã qua: chấm xám nhỏ ở đáy (chỉ cho biết tiến độ, không lộ màu)
   for (let i = 0; i < t.beads.length; i++) {
     g.fillStyle = i < cur ? '#b9a88f' : '#e2d6c0';
