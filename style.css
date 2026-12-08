@@ -543,3 +543,16 @@ html.hc .group { background: #fff; border: 2px solid #000; border-left-width: 6p
   .answers.n4:has(.money) { flex-wrap: wrap; }
   .answers.n4 .answer.money { flex: 1 0 40%; min-height: 56px; font-size: 24px; }
 }
+
+/* APK toàn màn hình: nền vẽ tràn cả vùng camera/tai thỏ (viewport-fit=cover);
+   chỉ đẩy các phần nằm sát mép xuống/vào để không bị camera che. Trên web env() = 0. */
+.hud, #prompt, #practice-badge { margin-top: env(safe-area-inset-top, 0px); }
+.home {
+  padding-top: calc(28px + env(safe-area-inset-top, 0px));
+  padding-left: calc(20px + env(safe-area-inset-left, 0px));
+  padding-right: calc(20px + env(safe-area-inset-right, 0px));
+}
+html.fs-xl .home, html.fs-lg .home {
+  padding-left: calc(10px + env(safe-area-inset-left, 0px));
+  padding-right: calc(10px + env(safe-area-inset-right, 0px));
+}
