@@ -1,4 +1,4 @@
-// Chép phần web chạy được (html, style.css, games/, dist/) vào www/ cho Capacitor đóng gói APK.
+// Chép phần web chạy được (html, style.css, games/, dist/, icon app) vào www/ cho Capacitor đóng gói APK.
 import { cpSync, rmSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -10,4 +10,5 @@ for (const f of readdirSync(root)) {
   if (f.endsWith('.html') || f === 'style.css') cpSync(join(root, f), join(out, f));
 }
 for (const d of ['games', 'dist']) cpSync(join(root, d), join(out, d), { recursive: true });
+for (const f of ['icon.svg', 'icon-512.png']) cpSync(join(root, 'assets/icon', f), join(out, 'assets/icon', f));
 console.log('www/ sẵn sàng');
