@@ -1,3 +1,5 @@
+import { sfx } from './sound.js';
+
 // Đồng hồ có tạm dừng và chờ nhập liệu (nút / phím / hết giờ lượt).
 
 export const clock = { paused: false, game: 0, trial: 0, last: 0 };
@@ -45,6 +47,7 @@ export function input(kind, value) {
   if (!pending || pending.kind !== kind || clock.paused) return false;
   const p = pending;
   pending = null;
+  if (kind === 'answer') sfx.tap(); // tiếng tách khi chạm/bấm được nhận
   p.resolve({ value, rt: clock.trial });
   return true;
 }

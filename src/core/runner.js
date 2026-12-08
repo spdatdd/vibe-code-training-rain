@@ -1,7 +1,8 @@
 // Khung chạy game dùng chung: dựng giao diện, vòng lượt, tạm dừng, màn kết quả.
 import { createState, judge, summary, levelCfg, DEFAULTS } from './engine.js';
 import { clock, startClock, wait, waitInput, input } from './clock.js';
-import { loadStore, saveStore, beep, hasWebGL } from './store.js';
+import { loadStore, saveStore, hasWebGL } from './store.js';
+import { sfx } from './sound.js';
 import { gameInfo, appIcon, skillIcon, skillName } from './catalog.js';
 // Tên game theo ngôn ngữ lấy từ catalog
 const titleOf = (game) => gameInfo(game.key)?.title ?? game.title;
@@ -220,7 +221,7 @@ async function runPractice(game, scene) {
     setMode('none');
     const r = judge(game, s, trial, value, 0);
     const ok = r.result === 'correct';
-    beep(r.result !== 'wrong');
+    sfx[r.result]?.();
     const hint = ok ? '' : game.hint?.(trial) ?? '';
     setPrompt(ok ? '✓' : r.result === 'partial' ? '≈' : `✗ ${hint}`, ok ? 'correct' : 'wrong');
     await game.feedback(scene, ok, trial, value, r);
@@ -252,7 +253,16 @@ async function runSession(game, scene) {
   const durMs = (game.config?.durationSec ?? DEFAULTS.durationSec) * 1000;
   const maxTrials = game.config?.maxTrials;
   const finished = () => (maxTrials ? s.trials.length >= maxTrials : clock.game >= durMs);
-  const hud = setInterval(() => updateHud(game, s), 200);
+  let lastTick = null;
+  const hud = setInterval(() => {
+    updateHud(game, s);
+    // Tiếng tích 5 giây cuối (game tính giờ)
+    if (!maxTrials && !clock.paused) {
+      const left = Math.ceil((durMs - clock.game) / 1000);
+      if (left <= 5 && left >= 1 && left !== lastTick) { lastTick = left; sfx.tick(left === 1); }
+    }
+  }, 200);
+  sfx.start();
   updateHud(game, s);
 
   while (!finished()) {
@@ -289,13 +299,14 @@ async function runSession(game, scene) {
     updateHud(game, s);
     if (r.points > 0) floatPoints(r.points, game.pointAt?.(scene, trial, value));
     if (r.result === 'wrong') shakeStage();
-    if (s.level > lvBefore) levelUpFx(s.level);
+    if (s.level > lvBefore) { levelUpFx(s.level); setTimeout(sfx.levelUp, 380); }
     if (r.result === 'skip') {
+      sfx.timeout();
       setPrompt('⌛', 'soft');
       await wait(700);
     } else {
       const ok = r.result === 'correct';
-      beep(r.result !== 'wrong');
+      sfx[r.result]?.();
       const text = { correct: `✓ +${r.points}`, partial: `≈ +${r.points}`, wrong: '✗' };
       setPrompt(game.resultText?.(r, trial, value) ?? text[r.result], r.result === 'partial' ? 'correct' : r.result);
       await game.feedback(scene, ok, trial, value, r);
@@ -318,6 +329,10 @@ function finish(game, s, store) {
   const prev = (store.history || []).at(-1);
   countUp($('res-score'), sum.score);
   const stars = starCount(sum.accuracy);
+  sfx.finish();
+  // Mỗi ngôi sao "keng" đúng lúc nó bật lên (khớp animation-delay bên dưới)
+  for (let i = 1; i <= stars; i++) setTimeout(() => sfx.star(i), (0.3 + i * 0.25 + 0.2) * 1000);
+  if (sum.score > prevBest && sum.score > 0) setTimeout(sfx.record, 1900);
   $('res-stars').innerHTML = [1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : ''}" style="animation-delay:${0.3 + i * 0.25}s">★</span>`).join('');
   $('res-compare').innerHTML = (prev ? `${ico('↩', tr('Last time', 'Lần trước'))} ${tr("Last", "Trước")} ${prev.score} · ` : '') + `${ico('🏆', tr('Best', 'Kỷ lục'))} ${tr("Best", "Kỷ lục")} ${best}`;
   let note;
@@ -370,8 +385,8 @@ function bind(game, scene) {
     start();
   };
   $('btn-next').onclick = () => input('next', true);
-  $('btn-pause').onclick = () => { clock.paused = true; $('screen-pause').hidden = false; };
-  $('btn-resume').onclick = () => { clock.paused = false; $('screen-pause').hidden = true; };
+  $('btn-pause').onclick = () => { clock.paused = true; $('screen-pause').hidden = false; sfx.pause(); };
+  $('btn-resume').onclick = () => { clock.paused = false; $('screen-pause').hidden = true; sfx.resume(); };
   // Rời tab, khoá màn hình, nghe điện thoại... giữa ván: tự tạm dừng, quay lại bấm "Chơi tiếp"
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !$('screen-game').hidden && !clock.paused) $('btn-pause').click();
@@ -430,7 +445,10 @@ export async function bootGame(game) {
   loaderShowGame(game);
   mountUI(game);
   // Nạp model Meshy (nếu game có) trong lúc màn chờ còn hiện
-  await preloadModels(game.models);
+  // Thanh tải (loader.js): file game đã chạy = 60%, nạp từng model đẩy dần tới 95%, sẵn sàng = 100%
+  const prog = (f) => globalThis.loaderProgress?.(f);
+  prog(0.6);
+  await preloadModels(game.models, (d, n) => prog(0.6 + (0.35 * d) / n));
   const scene = game.createScene($('stage'));
   startClock();
   bind(game, scene);
@@ -442,5 +460,6 @@ export async function bootGame(game) {
     if (i >= 0) document.querySelector('#screen-start .sub').innerHTML = `${ico('📅', tr("Today's workout", 'Bài tập hôm nay'))} ${i + 1}/${d.games.length} · ${subLine(game)}`;
   }
   show('screen-start');
+  prog(1);
   loaderHide();
 }

@@ -1,6 +1,7 @@
 // Trang Cài đặt: các nhóm nút to, chạm là áp dụng và lưu ngay.
 import { tr, LANG, localizeDom } from '../core/i18n.js';
 import { loadSettings, saveSettings, applySettings, DEFAULT_SETTINGS } from '../core/settings.js';
+import { sfx } from '../core/sound.js';
 import { cloud, cloudAvailable, initCloud, onCloudChange, signIn, signOut, syncNow } from '../core/cloud.js';
 
 const GROUPS = [
@@ -28,6 +29,7 @@ function render() {
       saveSettings({ ...loadSettings(), [b.dataset.k]: JSON.parse(b.dataset.v) });
       // Đổi ngôn ngữ: tải lại trang để mọi chữ đổi theo
       if (loadSettings().lang !== LANG) { location.reload(); return; }
+      if (b.dataset.k === 'sound' && loadSettings().sound) sfx.preview(); // bật lại thì phát thử
       render();
     };
   });

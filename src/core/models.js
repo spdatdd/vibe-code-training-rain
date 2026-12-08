@@ -28,13 +28,16 @@ function parseOne(bytes) {
 }
 
 // Nạp sẵn mọi model của game; model lỗi thì bỏ qua (game dùng hình cũ)
-export async function preloadModels(map = {}) {
-  await Promise.all(Object.entries(map).map(async ([name, bytes]) => {
+export async function preloadModels(map = {}, onProgress) {
+  const list = Object.entries(map);
+  let done = 0;
+  await Promise.all(list.map(async ([name, bytes]) => {
     try {
       const gltf = await parseOne(bytes);
       cache[name] = normalize(gltf.scene);
       clips[name] = gltf.animations || [];
     } catch (e) { console.warn('Could not load model', name, e); }
+    onProgress?.(++done, list.length);
   }));
 }
 
