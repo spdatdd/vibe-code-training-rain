@@ -19,16 +19,16 @@ export const scaleGame = {
   ],
   // l, r: số bao mỗi bên; max: ký tối đa mỗi bao; diff: chênh lệch tối đa; equal: tỉ lệ lượt bằng nhau
   levels: [
-    { l: 1, r: 1, max: 9, minDiff: 2, maxDiff: 8, equal: 0, responseMs: 6000 },
     { l: 1, r: 1, max: 9, minDiff: 1, maxDiff: 3, equal: 0, responseMs: 5500 },
-    { l: 2, r: 1, max: 8, minDiff: 1, maxDiff: 4, equal: 0, responseMs: 7000 },
+    { l: 2, r: 1, max: 9, minDiff: 1, maxDiff: 4, equal: 0, responseMs: 7000 },
     { l: 2, r: 2, max: 9, minDiff: 1, maxDiff: 4, equal: 0, responseMs: 7500 },
-    { l: 2, r: 2, max: 9, minDiff: 1, maxDiff: 2, equal: 0, responseMs: 7500 },
-    { l: 2, r: 2, max: 9, minDiff: 1, maxDiff: 2, equal: 0.25, responseMs: 8000 },
+    { l: 2, r: 2, max: 9, minDiff: 1, maxDiff: 2, equal: 0.2, responseMs: 7500 },
     { l: 3, r: 2, max: 9, minDiff: 1, maxDiff: 3, equal: 0.2, responseMs: 9000 },
     { l: 3, r: 3, max: 9, minDiff: 1, maxDiff: 2, equal: 0.25, responseMs: 10000 },
-    { l: 3, r: 3, max: 15, minDiff: 1, maxDiff: 3, equal: 0.25, responseMs: 11000 },
+    { l: 3, r: 3, max: 15, minDiff: 1, maxDiff: 3, equal: 0.25, responseMs: 10500 },
+    { l: 3, r: 3, max: 15, minDiff: 1, maxDiff: 2, equal: 0.3, responseMs: 10000 },
     { l: 4, r: 3, max: 15, minDiff: 1, maxDiff: 2, equal: 0.3, responseMs: 12000 },
+    { l: 4, r: 3, max: 20, minDiff: 1, maxDiff: 1, equal: 0.35, responseMs: 11000 },
   ],
 
   makeTrial(s) {

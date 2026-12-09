@@ -16,10 +16,10 @@ export const viewGame = {
   ],
   // flash: ms hiện; ring: bán kính vòng (tỉ lệ); decoys: có vật nhiễu
   levels: [
-    { flash: 700, ring: 0.6, decoys: false }, { flash: 550, ring: 0.65, decoys: false }, { flash: 450, ring: 0.75, decoys: false },
-    { flash: 350, ring: 0.8, decoys: false }, { flash: 300, ring: 0.9, decoys: false }, { flash: 450, ring: 0.8, decoys: true },
-    { flash: 350, ring: 0.85, decoys: true }, { flash: 280, ring: 0.9, decoys: true }, { flash: 220, ring: 0.95, decoys: true },
-    { flash: 170, ring: 1, decoys: true },
+    { flash: 550, ring: 0.65, decoys: false }, { flash: 450, ring: 0.75, decoys: false }, { flash: 350, ring: 0.8, decoys: false },
+    { flash: 300, ring: 0.9, decoys: false }, { flash: 450, ring: 0.8, decoys: true }, { flash: 350, ring: 0.85, decoys: true },
+    { flash: 280, ring: 0.9, decoys: true }, { flash: 220, ring: 0.95, decoys: true }, { flash: 170, ring: 1, decoys: true },
+    { flash: 130, ring: 1, decoys: true },
   ],
   config: { durationSec: 90 },
 

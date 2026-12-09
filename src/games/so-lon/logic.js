@@ -13,11 +13,11 @@ export const bigGame = {
   ],
   // conflict: tỉ lệ lượt cỡ chữ trái với giá trị; size: tỉ lệ lượt hỏi theo cỡ
   levels: [
-    { conflict: 0.3, size: 0, responseMs: 3000 }, { conflict: 0.5, size: 0, responseMs: 2700 },
-    { conflict: 0.7, size: 0, responseMs: 2500 }, { conflict: 0.8, size: 0, responseMs: 2200 },
-    { conflict: 0.6, size: 0.3, responseMs: 3000 }, { conflict: 0.7, size: 0.4, responseMs: 2800 },
-    { conflict: 0.8, size: 0.5, responseMs: 2600 }, { conflict: 0.8, size: 0.5, responseMs: 2400 },
-    { conflict: 0.9, size: 0.5, responseMs: 2200 }, { conflict: 0.9, size: 0.5, responseMs: 2000 },
+    { conflict: 0.5, size: 0, responseMs: 2700 }, { conflict: 0.7, size: 0, responseMs: 2500 },
+    { conflict: 0.8, size: 0, responseMs: 2200 }, { conflict: 0.6, size: 0.3, responseMs: 2800 },
+    { conflict: 0.7, size: 0.4, responseMs: 2600 }, { conflict: 0.8, size: 0.5, responseMs: 2400 },
+    { conflict: 0.85, size: 0.5, responseMs: 2200 }, { conflict: 0.9, size: 0.5, responseMs: 2000 },
+    { conflict: 0.9, size: 0.5, responseMs: 1800 }, { conflict: 0.95, size: 0.5, responseMs: 1600 },
   ],
 
   makeTrial(s) {

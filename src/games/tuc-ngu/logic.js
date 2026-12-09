@@ -113,7 +113,6 @@ export const proverbGame = {
   ],
   // tiers: độ khó câu được chọn; n: số nút
   levels: [
-    { tiers: [1], n: 3, responseMs: 15000 },
     { tiers: [1], n: 3, responseMs: 13000 },
     { tiers: [1, 2], n: 3, responseMs: 13000 },
     { tiers: [1, 2], n: 4, responseMs: 12000 },
@@ -121,8 +120,9 @@ export const proverbGame = {
     { tiers: [2, 3], n: 4, responseMs: 11000 },
     { tiers: [2, 3], n: 4, responseMs: 10000 },
     { tiers: [3], n: 4, responseMs: 10000 },
-    { tiers: [1, 2, 3], n: 4, responseMs: 9000 },
+    { tiers: [3], n: 4, responseMs: 9000 },
     { tiers: [1, 2, 3], n: 4, responseMs: 8000 },
+    { tiers: [2, 3], n: 4, responseMs: 7000 },
   ],
   config: { durationSec: 90 },
 

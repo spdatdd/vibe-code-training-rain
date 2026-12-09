@@ -30,7 +30,7 @@ export const spellGame = {
     tr('Is it spelled <b>correctly</b>? Press <b>✓ Correct</b> (→) or <b>✗ Misspelled</b> (←).', 'Từ đó viết <b>đúng chính tả</b> không? Bấm <b>✓ Đúng</b> (→) hoặc <b>✗ Sai</b> (←).'),
     tr('The words get trickier as you go up. Take a careful look at double letters!', 'Lên cấp thì từ khó hơn. Chú ý s/x, ch/tr, d/gi/r, l/n và dấu hỏi/ngã!'),
   ],
-  levels: [1, 1, 1, 2, 2, 2, 3, 3, 3, 3].map((diff, i) => ({ diff, responseMs: 6000 - i * 250 })),
+  levels: [1, 1, 2, 2, 2, 3, 3, 3, 3, 3].map((diff, i) => ({ diff, responseMs: 5500 - i * 350 })),
 
   init(s) { s.used = []; },
 

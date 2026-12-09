@@ -131,16 +131,16 @@ export const syllableGame = {
   ],
   // n: số nút; responseMs: thời gian mỗi lượt
   levels: [
-    { n: 2, responseMs: 9000 },
-    { n: 2, responseMs: 7500 },
+    { n: 2, responseMs: 8000 },
+    { n: 2, responseMs: 6500 },
     { n: 3, responseMs: 8000 },
-    { n: 3, responseMs: 7000 },
-    { n: 3, responseMs: 6000 },
+    { n: 3, responseMs: 6500 },
+    { n: 3, responseMs: 5500 },
     { n: 4, responseMs: 7000 },
     { n: 4, responseMs: 6000 },
-    { n: 4, responseMs: 5200 },
-    { n: 4, responseMs: 4600 },
-    { n: 4, responseMs: 4000 },
+    { n: 4, responseMs: 5000 },
+    { n: 4, responseMs: 4200 },
+    { n: 4, responseMs: 3500 },
   ],
 
   init(s) { s.deck = []; },

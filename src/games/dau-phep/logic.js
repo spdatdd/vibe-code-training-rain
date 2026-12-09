@@ -15,9 +15,9 @@ export const signGame = {
   ],
   // ops: các dấu có thể dùng; max: giới hạn số
   levels: [
-    { ops: ['+', '−'], max: 10 }, { ops: ['+', '−'], max: 20 }, { ops: ['+', '−', '×'], max: 6 },
-    { ops: ['+', '−', '×'], max: 9 }, { ops: OPS, max: 9 }, { ops: OPS, max: 12 }, { ops: OPS, max: 20 },
-    { ops: OPS, max: 30 }, { ops: OPS, max: 50 }, { ops: OPS, max: 99 },
+    { ops: ['+', '−'], max: 20 }, { ops: ['+', '−', '×'], max: 6 }, { ops: ['+', '−', '×'], max: 9 },
+    { ops: OPS, max: 9 }, { ops: OPS, max: 12 }, { ops: OPS, max: 20 }, { ops: OPS, max: 35 },
+    { ops: OPS, max: 60 }, { ops: OPS, max: 99 }, { ops: OPS, max: 150 },
   ].map((l, i) => ({ ...l, responseMs: 5000 + i * 500 })),
 
   makeTrial(s) {

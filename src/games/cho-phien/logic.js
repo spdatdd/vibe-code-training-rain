@@ -18,7 +18,7 @@ export const ITEMS = [
   { id: 'chuoi', name: tr('Bananas', 'Chuối'), icon: '🍌' }, { id: 'dau', name: tr('Tofu', 'Đậu phụ'), icon: '🧈' },
   { id: 'ot', name: tr('Chili', 'Ớt'), icon: '🌶️' }, { id: 'bi', name: tr('Pumpkin', 'Bí đỏ'), icon: '🎃' },
 ];
-export const SHIRTS = [0xd32f2f, 0x1565c0, 0xf9a825, 0x2e7d32, 0x7b1fa2, 0xef6c00];
+export const SHIRTS = [0xd32f2f, 0x1565c0, 0xf9a825, 0x2e7d32, 0x7b1fa2, 0xef6c00, 0x00838f, 0x6d4c41];
 export const HATS = ['nonla', 'mu', 'toc-den', 'toc-bac'];
 
 function shuffle(arr, rnd) {
@@ -50,16 +50,16 @@ export const marketGame = {
   config: { maxTrials: 12 },
   // số khách mỗi lượt, hỏi những gì
   levels: [
-    { customers: 2, ask: ['item'] },
     { customers: 2, ask: ['name', 'item'] },
     { customers: 3, ask: ['item'] },
     { customers: 3, ask: ['name', 'item'] },
     { customers: 4, ask: ['item'] },
     { customers: 4, ask: ['name', 'item'] },
     { customers: 5, ask: ['name', 'item'] },
-    { customers: 5, ask: ['name', 'item'] },
     { customers: 6, ask: ['name', 'item'] },
-    { customers: 6, ask: ['name', 'item'] },
+    { customers: 7, ask: ['item'] },
+    { customers: 7, ask: ['name', 'item'] },
+    { customers: 8, ask: ['name', 'item'] },
   ],
 
   init(s) { s.queue = []; },

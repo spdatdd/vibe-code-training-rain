@@ -15,10 +15,10 @@ export const changeGame = {
   ],
   // n: số món; view: ms xem; gap: ms bảng trống
   levels: [
-    { n: 4, view: 2200, gap: 300 }, { n: 5, view: 2100, gap: 400 }, { n: 6, view: 2000, gap: 400 },
-    { n: 7, view: 2000, gap: 500 }, { n: 8, view: 1900, gap: 500 }, { n: 9, view: 1800, gap: 600 },
-    { n: 10, view: 1700, gap: 600 }, { n: 11, view: 1600, gap: 700 }, { n: 12, view: 1500, gap: 700 },
-    { n: 14, view: 1500, gap: 800 },
+    { n: 5, view: 2100, gap: 400 }, { n: 6, view: 2000, gap: 400 }, { n: 7, view: 2000, gap: 500 },
+    { n: 8, view: 1900, gap: 500 }, { n: 9, view: 1800, gap: 600 }, { n: 10, view: 1700, gap: 600 },
+    { n: 11, view: 1600, gap: 700 }, { n: 12, view: 1500, gap: 700 }, { n: 14, view: 1400, gap: 800 },
+    { n: 16, view: 1300, gap: 900 },
   ].map((l) => ({ ...l, responseMs: 7000 })),
   config: { durationSec: 90 },
 

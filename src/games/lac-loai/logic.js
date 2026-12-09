@@ -45,7 +45,7 @@ export const oddWordGame = {
     tr('Pick the word that <b>does not belong</b> (keys 1–4).', 'Chọn từ <b>không thuộc nhóm</b> (phím 1–4).'),
     tr('At higher levels the odd word comes from a <b>close</b> group, like a vegetable among fruits.', 'Ở cấp cao, từ lạc thuộc nhóm <b>gần giống</b>, như rau củ lẫn giữa trái cây.'),
   ],
-  levels: [0, 0, 0.2, 0.35, 0.5, 0.6, 0.7, 0.8, 0.9, 1].map((near, i) => ({ near, responseMs: 9000 - i * 300 })),
+  levels: [0, 0.2, 0.35, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1].map((near, i) => ({ near, responseMs: 9000 - i * 400 })),
 
   makeTrial(s) {
     const cfg = this.levels[s.level - 1];

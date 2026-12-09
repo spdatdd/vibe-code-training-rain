@@ -12,10 +12,10 @@ export const lampGame = {
     tr('Later a <b>blue</b> bulb may light up too. Ignore it: only yellow counts.', 'Về sau có thể có thêm bóng sáng <b>xanh</b>. Bỏ qua nó: chỉ tính bóng vàng.'),
   ],
   levels: [
-    { n: 2, decoy: 0, responseMs: 2500 }, { n: 3, decoy: 0, responseMs: 2300 }, { n: 3, decoy: 0, responseMs: 1900 },
-    { n: 4, decoy: 0, responseMs: 1900 }, { n: 4, decoy: 0.5, responseMs: 2000 }, { n: 4, decoy: 0.7, responseMs: 1800 },
-    { n: 5, decoy: 0.6, responseMs: 1900 }, { n: 5, decoy: 0.8, responseMs: 1700 }, { n: 6, decoy: 0.8, responseMs: 1700 },
-    { n: 6, decoy: 1, responseMs: 1500 },
+    { n: 3, decoy: 0, responseMs: 2200 }, { n: 3, decoy: 0.3, responseMs: 2000 }, { n: 4, decoy: 0.3, responseMs: 1900 },
+    { n: 4, decoy: 0.6, responseMs: 1700 }, { n: 5, decoy: 0.5, responseMs: 1700 }, { n: 5, decoy: 0.8, responseMs: 1500 },
+    { n: 6, decoy: 0.6, responseMs: 1500 }, { n: 6, decoy: 0.9, responseMs: 1350 }, { n: 6, decoy: 1, responseMs: 1200 },
+    { n: 6, decoy: 1, responseMs: 1050 },
   ],
 
   makeTrial(s) {

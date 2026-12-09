@@ -54,9 +54,9 @@ export const synGame = {
   ],
   // diff: độ khó tối đa; ant: tỉ lệ hỏi trái nghĩa
   levels: [
-    { diff: 1, ant: 0 }, { diff: 1, ant: 0 }, { diff: 2, ant: 0 }, { diff: 2, ant: 0 }, { diff: 2, ant: 0.3 },
-    { diff: 2, ant: 0.4 }, { diff: 3, ant: 0.3 }, { diff: 3, ant: 0.4 }, { diff: 3, ant: 0.5 }, { diff: 3, ant: 0.5 },
-  ].map((l, i) => ({ ...l, responseMs: 8000 - i * 200 })),
+    { diff: 1, ant: 0 }, { diff: 1, ant: 0.3 }, { diff: 2, ant: 0 }, { diff: 2, ant: 0.3 }, { diff: 2, ant: 0.5 },
+    { diff: 3, ant: 0 }, { diff: 3, ant: 0.3 }, { diff: 3, ant: 0.5 }, { diff: 3, ant: 0.5 }, { diff: 3, ant: 0.6 },
+  ].map((l, i) => ({ ...l, responseMs: 8000 - i * 350 })),
 
   init(s) { s.used = []; },
 

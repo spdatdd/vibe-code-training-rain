@@ -17,11 +17,11 @@ export const pairGame = {
   ],
   // kind: shape (khác hình) | color (cùng hình khác màu) | letter (khác chữ) | name (Aa = giống)
   levels: [
-    { kind: 'shape', flash: 0, responseMs: 3000 }, { kind: 'shape', flash: 0, responseMs: 2500 },
-    { kind: 'color', flash: 0, responseMs: 2500 }, { kind: 'letter', flash: 0, responseMs: 2400 },
-    { kind: 'letter', flash: 0, responseMs: 2000 }, { kind: 'color', flash: 600, responseMs: 2200 },
-    { kind: 'letter', flash: 500, responseMs: 2000 }, { kind: 'name', flash: 0, responseMs: 2600 },
-    { kind: 'name', flash: 700, responseMs: 2400 }, { kind: 'name', flash: 500, responseMs: 2000 },
+    { kind: 'shape', flash: 0, responseMs: 2600 }, { kind: 'color', flash: 0, responseMs: 2300 },
+    { kind: 'letter', flash: 0, responseMs: 2200 }, { kind: 'shape', flash: 600, responseMs: 2200 },
+    { kind: 'color', flash: 500, responseMs: 2000 }, { kind: 'letter', flash: 500, responseMs: 1900 },
+    { kind: 'name', flash: 0, responseMs: 2400 }, { kind: 'name', flash: 700, responseMs: 2200 },
+    { kind: 'name', flash: 500, responseMs: 2000 }, { kind: 'name', flash: 400, responseMs: 1700 },
   ],
 
   makeTrial(s) {

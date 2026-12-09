@@ -12,9 +12,9 @@ export const sumGame = {
   ],
   // n: số đồng xu; k: số xu cần chọn; max: giá trị lớn nhất
   levels: [
-    { n: 4, k: 2, max: 9 }, { n: 5, k: 2, max: 9 }, { n: 6, k: 2, max: 15 }, { n: 6, k: 2, max: 25 },
-    { n: 8, k: 2, max: 30 }, { n: 8, k: 2, max: 50 }, { n: 6, k: 3, max: 12 }, { n: 8, k: 3, max: 15 },
-    { n: 8, k: 3, max: 25 }, { n: 10, k: 3, max: 40 },
+    { n: 5, k: 2, max: 9 }, { n: 6, k: 2, max: 15 }, { n: 6, k: 2, max: 25 }, { n: 8, k: 2, max: 30 },
+    { n: 8, k: 2, max: 50 }, { n: 6, k: 3, max: 12 }, { n: 8, k: 3, max: 15 }, { n: 8, k: 3, max: 25 },
+    { n: 10, k: 3, max: 40 }, { n: 10, k: 3, max: 60 },
   ].map((l, i) => ({ ...l, responseMs: 9000 + i * 1200 })),
   config: { durationSec: 90 },
 

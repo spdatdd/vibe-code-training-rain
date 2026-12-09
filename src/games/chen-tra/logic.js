@@ -17,7 +17,7 @@ export const cupGame = {
     tr('The cups then <b>swap places</b>. Tap a cup you have <b>not picked yet</b> in this round.', 'Sau đó các chén <b>đổi chỗ</b>. Chạm một chén <b>chưa chọn</b> trong vòng này.'),
     tr('Pick every cup once to finish the round. Picking the same cup twice starts a new round.', 'Chọn đủ mỗi chén một lần là xong vòng. Chọn trùng chén thì bắt đầu vòng mới.'),
   ],
-  levels: [3, 4, 4, 5, 5, 6, 6, 7, 8, 9].map((n) => ({ n, responseMs: 9000 })),
+  levels: [[4, 9000], [5, 9000], [6, 9000], [7, 9000], [7, 7000], [8, 9000], [8, 7000], [9, 9000], [10, 9000], [10, 7000]].map(([n, responseMs]) => ({ n, responseMs })),
   config: { durationSec: 90, upAfter: 4 },
 
   init(s) { s.round = { n: 0, picked: [] }; },

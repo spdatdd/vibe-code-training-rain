@@ -13,11 +13,11 @@ export const beadGame = {
   ],
   // n: tổng số hạt; red: [ít, nhiều]; ms: thời gian mỗi hạt; lure: có hạt dễ nhầm
   levels: [
-    { n: 6, red: [2, 4], ms: 800, lure: false }, { n: 8, red: [3, 5], ms: 700, lure: false },
-    { n: 9, red: [3, 6], ms: 620, lure: false }, { n: 10, red: [3, 6], ms: 560, lure: true },
-    { n: 11, red: [4, 7], ms: 520, lure: true }, { n: 12, red: [4, 8], ms: 480, lure: true },
-    { n: 13, red: [5, 8], ms: 440, lure: true }, { n: 14, red: [5, 9], ms: 400, lure: true },
-    { n: 15, red: [6, 10], ms: 360, lure: true }, { n: 16, red: [6, 11], ms: 320, lure: true },
+    { n: 8, red: [3, 5], ms: 700, lure: false }, { n: 9, red: [3, 6], ms: 620, lure: false },
+    { n: 10, red: [3, 6], ms: 560, lure: true }, { n: 11, red: [4, 7], ms: 520, lure: true },
+    { n: 12, red: [4, 8], ms: 480, lure: true }, { n: 13, red: [5, 8], ms: 440, lure: true },
+    { n: 14, red: [5, 9], ms: 400, lure: true }, { n: 15, red: [6, 10], ms: 360, lure: true },
+    { n: 16, red: [6, 11], ms: 320, lure: true }, { n: 17, red: [7, 12], ms: 280, lure: true },
   ].map((l) => ({ ...l, responseMs: 7000 })),
   config: { durationSec: 90 },
 

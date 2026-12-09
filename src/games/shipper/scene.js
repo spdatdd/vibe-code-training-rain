@@ -7,7 +7,7 @@ import { bit } from './logic.js';
 import { ease, hop, shakeNo, pulse, burst, ripple, popIn, dropIn, worldPos, isBusy } from '../../core/fx.js';
 
 const STEP = 3;   // khoảng cách giữa 2 ngã
-const ORDER_COLORS = ['#d32f2f', '#1565c0', '#2e7d32', '#6a1b9a', '#ef6c00'];
+const ORDER_COLORS = ['#d32f2f', '#1565c0', '#2e7d32', '#6a1b9a', '#ef6c00', '#00838f'];
 const mat = (color) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.8 });
 
 // Nhãn chữ (sprite) luôn quay về phía camera, ví dụ "Quán 1", "Nhà 1"

@@ -12,11 +12,11 @@ export const oddGame = {
   ],
   // diff: kiểu khác biệt; d: độ chênh (màu: độ hue; cỡ: tỉ lệ)
   levels: [
-    { cols: 3, rows: 3, diff: 'shape', ms: 5000 }, { cols: 4, rows: 3, diff: 'shape', ms: 5000 },
-    { cols: 4, rows: 3, diff: 'hue', d: 60, ms: 5000 }, { cols: 5, rows: 3, diff: 'hue', d: 45, ms: 5000 },
-    { cols: 5, rows: 4, diff: 'size', d: 0.72, ms: 5500 }, { cols: 5, rows: 4, diff: 'hue', d: 32, ms: 5500 },
-    { cols: 6, rows: 4, diff: 'mix', d: 26, ms: 6000 }, { cols: 6, rows: 4, diff: 'hue', d: 22, ms: 6000 },
-    { cols: 7, rows: 4, diff: 'mix', d: 18, ms: 6500 }, { cols: 7, rows: 5, diff: 'hue', d: 15, ms: 7000 },
+    { cols: 4, rows: 3, diff: 'shape', ms: 5000 }, { cols: 4, rows: 3, diff: 'hue', d: 60, ms: 5000 },
+    { cols: 5, rows: 3, diff: 'hue', d: 45, ms: 5000 }, { cols: 5, rows: 4, diff: 'size', d: 0.75, ms: 5500 },
+    { cols: 5, rows: 4, diff: 'hue', d: 32, ms: 5500 }, { cols: 6, rows: 4, diff: 'mix', d: 26, ms: 6000 },
+    { cols: 6, rows: 4, diff: 'hue', d: 22, ms: 6000 }, { cols: 7, rows: 4, diff: 'mix', d: 18, ms: 6500 },
+    { cols: 7, rows: 5, diff: 'hue', d: 15, ms: 7000 }, { cols: 7, rows: 5, diff: 'hue', d: 11, ms: 6500 },
   ],
 
   makeTrial(s) {

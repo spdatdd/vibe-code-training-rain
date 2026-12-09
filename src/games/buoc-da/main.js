@@ -42,9 +42,9 @@ bootGame({
     await wait(500);
     for (const i of t.seq) {
       scene.paint((g, W, H) => pond(g, W, H, { lit: i }));
-      await wait(700 * timeScale());
+      await wait((t.ms || 700) * timeScale());
       scene.paint((g, W, H) => pond(g, W, H));
-      await wait(250 * timeScale());
+      await wait((t.ms || 700) * 0.36 * timeScale());
     }
   },
   async collect(scene, t, s, ui) {

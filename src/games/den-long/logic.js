@@ -14,7 +14,6 @@ export const lanternGame = {
   config: { maxTrials: 10, practice: 2 },
   // kích thước lưới, số đèn sáng, thời gian ghi nhớ, các góc xoay có thể có
   levels: [
-    { size: 3, n: 3, showMs: 3000, rots: [0] },
     { size: 3, n: 4, showMs: 3000, rots: [0] },
     { size: 4, n: 4, showMs: 3000, rots: [0] },
     { size: 4, n: 5, showMs: 3000, rots: [0] },
@@ -24,6 +23,7 @@ export const lanternGame = {
     { size: 5, n: 8, showMs: 2500, rots: [90] },
     { size: 6, n: 8, showMs: 2000, rots: [90, 180] },
     { size: 6, n: 9, showMs: 2000, rots: [90, 180] },
+    { size: 6, n: 10, showMs: 1800, rots: [90, 180] },
   ],
 
   makeTrial(s) {

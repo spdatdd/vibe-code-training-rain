@@ -46,7 +46,7 @@ export const slideGame = {
     tr('Fewer moves = more points. Press ⏭ to skip a puzzle that is too hard.', 'Càng ít bước càng nhiều điểm. Bấm ⏭ để bỏ qua câu quá khó.'),
   ],
   // scramble: số bước xáo (độ khó ≈ số bước tối ưu)
-  levels: [3, 4, 6, 8, 10, 12, 14, 16, 19, 22].map((scramble) => ({ scramble })),
+  levels: [4, 6, 8, 10, 12, 14, 16, 18, 21, 24].map((scramble) => ({ scramble })),
   config: { durationSec: 150, upAfter: 2, downAfter: 2, practice: 1 },
 
   makeTrial(s) {

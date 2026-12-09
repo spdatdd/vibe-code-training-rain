@@ -19,7 +19,7 @@ export const ruleGame = {
     tr('Follow the <b>rule</b> shown on the board: match by color, by shape, or by how many.', 'Làm theo <b>luật</b> ghi trên bảng: ghép theo màu, theo hình, hoặc theo số lượng.'),
     tr('After a few right answers the rule <b>changes</b>. Keep an eye on it!', 'Sau vài lần đúng, luật sẽ <b>đổi</b>. Nhớ để ý luật mới!'),
   ],  // run: số lần đúng liên tiếp trước khi đổi luật
-  levels: [8, 7, 6, 6, 5, 5, 4, 4, 3, 3].map((run) => ({ run, responseMs: 9000 })),
+  levels: [[6, 8000], [5, 7000], [4, 6500], [4, 5500], [3, 5000], [3, 4500], [2, 4500], [2, 4000], [2, 3500], [2, 3000]].map(([run, responseMs]) => ({ run, responseMs })),
   config: { durationSec: 90 },
 
   init(s) { s.rule = 'color'; s.run = 0; },

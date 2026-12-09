@@ -16,17 +16,17 @@ export const stoneGame = {
     tr('Then <b>tap the same stones in the same order</b>.', 'Rồi <b>chạm lại đúng những hòn đá đó theo đúng thứ tự</b>.'),
     tr('The path gets longer as you improve. One misstep still gets half points.', 'Lối đi dài dần khi bạn giỏi lên. Sai một bước vẫn được nửa điểm.'),
   ],
-  levels: [2, 3, 3, 4, 4, 5, 5, 6, 7, 8].map((len) => ({ len })),
+  levels: [[3, 700], [4, 700], [4, 480], [5, 650], [5, 460], [6, 600], [6, 440], [7, 550], [7, 420], [8, 500]].map(([len, ms]) => ({ len, ms })),
   config: { maxTrials: 10, upAfter: 1, downAfter: 2, practice: 1 },
 
   makeTrial(s) {
-    const len = this.levels[s.level - 1].len;
+    const { len, ms } = this.levels[s.level - 1];
     const seq = [];
     while (seq.length < len) {
       const i = rint(s.rnd, 0, STONES.length - 1);
       if (!seq.includes(i)) seq.push(i);
     }
-    return { seq, answer: seq, needsAnswer: true, prompt: tr('👀 Watch the path', '👀 Xem lối đi') };
+    return { seq, ms, answer: seq, needsAnswer: true, prompt: tr('👀 Watch the path', '👀 Xem lối đi') };
   },
   check(t, a) {
     if (a.length !== t.seq.length) return false;

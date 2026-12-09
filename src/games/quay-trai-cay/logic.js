@@ -30,16 +30,16 @@ export const fruitGame = {
   ],
   // n-back, thời gian trả lời, số loại trái, tỉ lệ trái dễ nhầm
   levels: [
-    { n: 1, responseMs: 4000, kinds: 4, lureRate: 0 },
     { n: 1, responseMs: 3500, kinds: 5, lureRate: 0.05 },
     { n: 1, responseMs: 3000, kinds: 6, lureRate: 0.1 },
     { n: 1, responseMs: 2600, kinds: 7, lureRate: 0.2 },
     { n: 1, responseMs: 2200, kinds: 8, lureRate: 0.3 },
-    { n: 1, responseMs: 2000, kinds: 8, lureRate: 0.35 },
+    { n: 1, responseMs: 1900, kinds: 8, lureRate: 0.4 },
     { n: 2, responseMs: 3000, kinds: 6, lureRate: 0.2 },
     { n: 2, responseMs: 2600, kinds: 7, lureRate: 0.3 },
     { n: 2, responseMs: 2300, kinds: 8, lureRate: 0.4 },
     { n: 2, responseMs: 2000, kinds: 8, lureRate: 0.5 },
+    { n: 2, responseMs: 1700, kinds: 8, lureRate: 0.6 },
   ],
 
   init(s) {

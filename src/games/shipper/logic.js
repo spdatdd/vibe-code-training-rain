@@ -16,7 +16,6 @@ export const shipperGame = {
   config: { maxTrials: 3, upAfter: 1, downAfter: 1, practice: 1 },
   // cột × hàng ngã rẽ, số đơn, sức chứa thùng, xăng dư so với tối ưu, hẻm cụt, đường một chiều
   levels: [
-    { cols: 3, rows: 3, orders: 1, cap: 1, slack: 1.0, deadEnds: 0, oneWay: 0 },
     { cols: 3, rows: 3, orders: 1, cap: 1, slack: 0.8, deadEnds: 0, oneWay: 0 },
     { cols: 4, rows: 4, orders: 2, cap: 2, slack: 0.6, deadEnds: 0, oneWay: 0 },
     { cols: 4, rows: 4, orders: 2, cap: 2, slack: 0.5, deadEnds: 0, oneWay: 0 },
@@ -26,6 +25,7 @@ export const shipperGame = {
     { cols: 5, rows: 5, orders: 4, cap: 2, slack: 0.1, deadEnds: 0.15, oneWay: 0 },
     { cols: 6, rows: 5, orders: 5, cap: 2, slack: 0.05, deadEnds: 0.15, oneWay: 0 },
     { cols: 6, rows: 5, orders: 5, cap: 2, slack: 0, deadEnds: 0.15, oneWay: 3 },
+    { cols: 6, rows: 5, orders: 6, cap: 2, slack: 0, deadEnds: 0.2, oneWay: 4 },
   ],
 
   makeTrial(s) {

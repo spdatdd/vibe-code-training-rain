@@ -16,16 +16,16 @@ export const fishGame = {
   ],
   // số cá, tỉ lệ lượt nhiễu (ngược hướng), thời gian trả lời, đàn trôi, tỉ lệ lượt luật đảo, xếp so le
   levels: [
-    { fish: 3, incongruent: 0.2, responseMs: 4000, drift: false, flip: 0, zigzag: false, halo: true },
     { fish: 3, incongruent: 0.28, responseMs: 3500, drift: false, flip: 0, zigzag: false, halo: true },
     { fish: 5, incongruent: 0.35, responseMs: 3000, drift: false, flip: 0, zigzag: false, halo: true },
     { fish: 5, incongruent: 0.42, responseMs: 2800, drift: false, flip: 0, zigzag: false, halo: false },
     { fish: 5, incongruent: 0.5, responseMs: 2500, drift: true, flip: 0, zigzag: false, halo: false },
-    { fish: 5, incongruent: 0.55, responseMs: 2500, drift: true, flip: 0, zigzag: false, halo: false },
-    { fish: 5, incongruent: 0.58, responseMs: 2500, drift: true, flip: 0, zigzag: false, halo: false },
-    { fish: 5, incongruent: 0.6, responseMs: 2500, drift: true, flip: 0.2, zigzag: false, halo: false },
-    { fish: 7, incongruent: 0.65, responseMs: 2300, drift: true, flip: 0.25, zigzag: false, halo: false },
-    { fish: 7, incongruent: 0.7, responseMs: 2000, drift: true, flip: 0.3, zigzag: true, halo: false },
+    { fish: 5, incongruent: 0.55, responseMs: 2300, drift: true, flip: 0, zigzag: false, halo: false },
+    { fish: 5, incongruent: 0.6, responseMs: 2200, drift: true, flip: 0.2, zigzag: false, halo: false },
+    { fish: 7, incongruent: 0.6, responseMs: 2200, drift: true, flip: 0.2, zigzag: false, halo: false },
+    { fish: 7, incongruent: 0.65, responseMs: 2000, drift: true, flip: 0.25, zigzag: false, halo: false },
+    { fish: 7, incongruent: 0.7, responseMs: 1900, drift: true, flip: 0.3, zigzag: true, halo: false },
+    { fish: 7, incongruent: 0.75, responseMs: 1700, drift: true, flip: 0.35, zigzag: true, halo: false },
   ],
 
   init(s) {

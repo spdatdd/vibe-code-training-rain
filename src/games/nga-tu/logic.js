@@ -62,7 +62,6 @@ export const trafficGame = {
   config: { maxTrials: 5 },
   // số hẻm, số xe mỗi đợt, tốc độ (đơn vị/giây), khoảng cách giữa hai xe (giây)
   levels: [
-    { dests: 2, bikes: 3, speed: 1.5, gap: 3.5 },
     { dests: 2, bikes: 4, speed: 1.7, gap: 3.0 },
     { dests: 3, bikes: 4, speed: 1.7, gap: 3.2 },
     { dests: 3, bikes: 5, speed: 1.9, gap: 2.8 },
@@ -72,6 +71,7 @@ export const trafficGame = {
     { dests: 4, bikes: 8, speed: 2.5, gap: 2.0 },
     { dests: 4, bikes: 9, speed: 2.7, gap: 1.8 },
     { dests: 4, bikes: 10, speed: 2.9, gap: 1.6 },
+    { dests: 4, bikes: 11, speed: 3.1, gap: 1.45 },
   ],
 
   makeTrial(s) {

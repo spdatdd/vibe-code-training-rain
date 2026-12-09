@@ -15,9 +15,9 @@ export const findGame = {
     tr('Later, other pieces share its color or its shape, so check both!', 'Về sau có hình khác trùng màu hoặc trùng dạng, nên kiểm tra cả hai!'),
   ],
   levels: [
-    { n: 6, conj: false }, { n: 9, conj: false }, { n: 12, conj: false }, { n: 8, conj: true }, { n: 11, conj: true },
-    { n: 14, conj: true }, { n: 17, conj: true }, { n: 20, conj: true }, { n: 24, conj: true }, { n: 28, conj: true },
-  ].map((l) => ({ ...l, responseMs: 2600 + l.n * 170 })),
+    { n: 8, conj: false }, { n: 12, conj: false }, { n: 9, conj: true }, { n: 12, conj: true }, { n: 15, conj: true },
+    { n: 18, conj: true }, { n: 21, conj: true }, { n: 24, conj: true }, { n: 26, conj: true }, { n: 28, conj: true },
+  ].map((l, i) => ({ ...l, responseMs: 2600 + l.n * 170 - (i >= 8 ? 800 : 0) })),
 
   makeTrial(s) {
     const cfg = this.levels[s.level - 1];

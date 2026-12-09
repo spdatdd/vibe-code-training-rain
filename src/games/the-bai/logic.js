@@ -15,7 +15,6 @@ export const cardGame = {
   ],
   // run: đổi luật sau mỗi run lượt (0 = đổi ngẫu nhiên theo p), warn: báo trước khi đổi
   levels: [
-    { run: 8, p: 0, warn: true, responseMs: 6000 },
     { run: 6, p: 0, warn: true, responseMs: 5500 },
     { run: 5, p: 0, warn: true, responseMs: 5000 },
     { run: 4, p: 0, warn: true, responseMs: 4500 },
@@ -25,6 +24,7 @@ export const cardGame = {
     { run: 0, p: 0.4, warn: false, responseMs: 3200 },
     { run: 0, p: 0.45, warn: false, responseMs: 3000 },
     { run: 0, p: 0.5, warn: false, responseMs: 2600 },
+    { run: 0, p: 0.5, warn: false, responseMs: 2200 },
   ],
 
   init(s) { s.rule = 'sky'; s.runCount = 0; s.lastNum = 0; },

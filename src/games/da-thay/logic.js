@@ -17,11 +17,11 @@ export const seenGame = {
   ],
   // lag: số lượt giữa lần đầu và lần lặp; twin: tỉ lệ đưa song sinh
   levels: [
-    { lag: [1, 2], twin: 0, responseMs: 4000 }, { lag: [1, 3], twin: 0, responseMs: 3800 },
-    { lag: [2, 4], twin: 0, responseMs: 3600 }, { lag: [2, 5], twin: 0.15, responseMs: 3500 },
-    { lag: [3, 6], twin: 0.2, responseMs: 3400 }, { lag: [3, 8], twin: 0.25, responseMs: 3300 },
-    { lag: [4, 9], twin: 0.25, responseMs: 3200 }, { lag: [5, 11], twin: 0.3, responseMs: 3000 },
-    { lag: [6, 13], twin: 0.3, responseMs: 2800 }, { lag: [8, 16], twin: 0.35, responseMs: 2600 },
+    { lag: [1, 3], twin: 0, responseMs: 3800 }, { lag: [2, 4], twin: 0, responseMs: 3600 },
+    { lag: [2, 5], twin: 0.15, responseMs: 3500 }, { lag: [3, 6], twin: 0.2, responseMs: 3400 },
+    { lag: [3, 8], twin: 0.25, responseMs: 3300 }, { lag: [4, 9], twin: 0.25, responseMs: 3200 },
+    { lag: [5, 11], twin: 0.3, responseMs: 3000 }, { lag: [6, 13], twin: 0.3, responseMs: 2800 },
+    { lag: [8, 16], twin: 0.35, responseMs: 2600 }, { lag: [10, 20], twin: 0.4, responseMs: 2400 },
   ],
 
   init(s) { s.shown = []; },

@@ -12,7 +12,6 @@ export const birdGame = {
   ],
   // số chim ít nhất–nhiều nhất trên cành ít hơn, chênh lệch, thời gian chim đậu, thời gian trả lời
   levels: [
-    { min: 1, max: 3, diff: 3, showMs: 1600, responseMs: 5000 },
     { min: 2, max: 4, diff: 2, showMs: 1400, responseMs: 4500 },
     { min: 2, max: 5, diff: 2, showMs: 1200, responseMs: 4000 },
     { min: 3, max: 6, diff: 2, showMs: 1000, responseMs: 3500 },
@@ -22,6 +21,7 @@ export const birdGame = {
     { min: 5, max: 9, diff: 1, showMs: 700, responseMs: 2800 },
     { min: 6, max: 10, diff: 1, showMs: 600, responseMs: 2500 },
     { min: 7, max: 11, diff: 1, showMs: 500, responseMs: 2500 },
+    { min: 8, max: 12, diff: 1, showMs: 420, responseMs: 2300 },
   ],
 
   init(s) { s.answers = []; },

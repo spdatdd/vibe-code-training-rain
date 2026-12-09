@@ -25,7 +25,8 @@ export const scrambleGame = {
     tr('<b>Tap the letters in order</b> to spell the word. ⌫ takes back the last letter.', '<b>Chạm các chữ theo thứ tự</b> để ghép thành từ. ⌫ để xoá chữ vừa chọn.'),
     tr('Words get longer as you go up. 💡 The picture clue helps at the first levels.', 'Lên cấp thì từ dài hơn; chỗ trống trên hàng là khoảng cách giữa hai tiếng. 💡 Ở các cấp đầu có hình gợi ý.'),
   ],
-  levels: [3, 3, 4, 4, 5, 5, 6, 6, 7, 7].map((len, i) => ({ len, clue: i < 4, responseMs: 15000 + len * 3000 })),
+  levels: [[3, true], [4, true], [4, false], [5, true], [5, false], [6, true], [6, false], [7, true], [7, false], [7, false, 5000]]
+    .map(([len, clue, less = 0]) => ({ len, clue, responseMs: 15000 + len * 3000 - less })),
   config: { durationSec: 120 },
 
   init(s) { s.used = []; },

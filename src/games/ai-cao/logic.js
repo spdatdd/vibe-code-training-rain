@@ -14,12 +14,12 @@ export const tallGame = {
   ],
   // n: số con vật; mixed: có câu "thấp hơn"; ask: loại câu hỏi
   levels: [
-    { n: 3, mixed: false, ask: ['tallest'] }, { n: 3, mixed: false, ask: ['tallest', 'shortest'] },
-    { n: 3, mixed: true, ask: ['tallest', 'shortest'] }, { n: 4, mixed: false, ask: ['tallest', 'shortest'] },
+    { n: 3, mixed: false, ask: ['tallest', 'shortest'] }, { n: 3, mixed: true, ask: ['tallest', 'shortest'] },
     { n: 4, mixed: true, ask: ['tallest', 'shortest'] }, { n: 4, mixed: true, ask: ['second'] },
     { n: 5, mixed: true, ask: ['tallest', 'shortest'] }, { n: 5, mixed: true, ask: ['second', 'shortest'] },
-    { n: 5, mixed: true, ask: ['second', 'middle'] }, { n: 6, mixed: true, ask: ['second', 'middle'] },
-  ].map((l) => ({ ...l, responseMs: 9000 + l.n * 3000 })),
+    { n: 5, mixed: true, ask: ['second', 'middle'] }, { n: 6, mixed: true, ask: ['tallest', 'shortest'] },
+    { n: 6, mixed: true, ask: ['second', 'middle'] }, { n: 6, mixed: true, ask: ['second', 'middle'], fast: true },
+  ].map((l) => ({ ...l, responseMs: (9000 + l.n * 3000) * (l.fast ? 0.7 : 1) })),
   config: { durationSec: 120 },
 
   makeTrial(s) {

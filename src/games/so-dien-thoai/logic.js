@@ -12,8 +12,8 @@ export const phoneGame = {
     tr('At the top levels you type them <b>backwards</b>. One digit wrong still gets half points.', 'Ở cấp cao phải bấm <b>ngược lại</b>. Sai một số vẫn được nửa điểm.'),
   ],
   levels: [
-    { len: 3 }, { len: 4 }, { len: 4 }, { len: 5 }, { len: 5 }, { len: 6 }, { len: 7 }, { len: 8 },
-    { len: 4, back: true }, { len: 5, back: true },
+    { len: 4 }, { len: 5 }, { len: 6 }, { len: 4, back: true }, { len: 7 }, { len: 5, back: true }, { len: 8 },
+    { len: 6, back: true }, { len: 9 }, { len: 7, back: true },
   ],
   config: { maxTrials: 10, upAfter: 1, downAfter: 2, practice: 1 },
 

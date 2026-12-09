@@ -12,10 +12,10 @@ export const fireflyGame = {
   ],
   // nogo: tỉ lệ bướm; lure: tỉ lệ bướm màu vàng nhạt dễ nhầm; ms: thời gian bay qua
   levels: [
-    { nogo: 0.25, lure: 0, ms: 1800 }, { nogo: 0.25, lure: 0, ms: 1600 }, { nogo: 0.3, lure: 0, ms: 1400 },
-    { nogo: 0.3, lure: 0.3, ms: 1300 }, { nogo: 0.3, lure: 0.4, ms: 1150 }, { nogo: 0.35, lure: 0.5, ms: 1050 },
-    { nogo: 0.35, lure: 0.6, ms: 950 }, { nogo: 0.4, lure: 0.7, ms: 850 }, { nogo: 0.4, lure: 0.8, ms: 780 },
-    { nogo: 0.4, lure: 1, ms: 700 },
+    { nogo: 0.25, lure: 0, ms: 1600 }, { nogo: 0.3, lure: 0, ms: 1400 }, { nogo: 0.3, lure: 0.3, ms: 1300 },
+    { nogo: 0.3, lure: 0.4, ms: 1150 }, { nogo: 0.35, lure: 0.5, ms: 1050 }, { nogo: 0.35, lure: 0.6, ms: 950 },
+    { nogo: 0.4, lure: 0.7, ms: 850 }, { nogo: 0.4, lure: 0.8, ms: 780 }, { nogo: 0.4, lure: 1, ms: 700 },
+    { nogo: 0.45, lure: 1, ms: 620 },
   ],
   config: { durationSec: 60 },
 

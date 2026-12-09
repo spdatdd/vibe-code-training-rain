@@ -16,9 +16,9 @@ export const pairsGame = {
   ],
   // pairs: số cặp; peek: ms xem trước toàn bộ thẻ (cấp thấp)
   levels: [
-    { pairs: 3, peek: 1500 }, { pairs: 4, peek: 1500 }, { pairs: 5, peek: 1200 }, { pairs: 6, peek: 1000 },
-    { pairs: 6, peek: 0 }, { pairs: 8, peek: 1500 }, { pairs: 8, peek: 0 }, { pairs: 10, peek: 0 },
-    { pairs: 10, peek: 0 }, { pairs: 12, peek: 0 },
+    { pairs: 4, peek: 1500 }, { pairs: 5, peek: 1200 }, { pairs: 6, peek: 1000 }, { pairs: 6, peek: 0 },
+    { pairs: 8, peek: 1200 }, { pairs: 8, peek: 0 }, { pairs: 10, peek: 800 }, { pairs: 10, peek: 0 },
+    { pairs: 12, peek: 600 }, { pairs: 12, peek: 0 },
   ],
   config: { maxTrials: 6, upAfter: 1, downAfter: 1, practice: 1 },
 

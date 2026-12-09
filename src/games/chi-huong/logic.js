@@ -15,11 +15,11 @@ export const wayGame = {
   ],
   // block: số lượt giữ một luật (0 = ngẫu nhiên theo p); conflict: tỉ lệ hướng ≠ chỗ
   levels: [
-    { block: 99, conflict: 0.4, responseMs: 3000 }, { block: 8, conflict: 0.5, responseMs: 3000 },
-    { block: 6, conflict: 0.6, responseMs: 2800 }, { block: 4, conflict: 0.6, responseMs: 2700 },
-    { block: 0, p: 0.3, conflict: 0.6, responseMs: 2700 }, { block: 0, p: 0.4, conflict: 0.7, responseMs: 2500 },
-    { block: 0, p: 0.5, conflict: 0.7, responseMs: 2400 }, { block: 0, p: 0.5, conflict: 0.8, responseMs: 2200 },
-    { block: 0, p: 0.5, conflict: 0.8, responseMs: 2000 }, { block: 0, p: 0.5, conflict: 0.9, responseMs: 1800 },
+    { block: 8, conflict: 0.5, responseMs: 2800 }, { block: 6, conflict: 0.6, responseMs: 2700 },
+    { block: 4, conflict: 0.6, responseMs: 2500 }, { block: 0, p: 0.3, conflict: 0.6, responseMs: 2500 },
+    { block: 0, p: 0.4, conflict: 0.7, responseMs: 2400 }, { block: 0, p: 0.5, conflict: 0.7, responseMs: 2200 },
+    { block: 0, p: 0.5, conflict: 0.8, responseMs: 2000 }, { block: 0, p: 0.5, conflict: 0.85, responseMs: 1800 },
+    { block: 0, p: 0.5, conflict: 0.9, responseMs: 1650 }, { block: 0, p: 0.5, conflict: 0.95, responseMs: 1500 },
   ],
 
   init(s) { s.rule = 'way'; s.count = 0; },

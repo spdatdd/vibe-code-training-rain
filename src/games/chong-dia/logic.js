@@ -37,7 +37,7 @@ export const plateGame = {
     tr('Tap a post to lift its <b>top</b> plate, then tap another post to drop it. Posts hold 3, 2 and 1 plates.', 'Chạm một cọc để nhấc đĩa <b>trên cùng</b>, rồi chạm cọc khác để đặt xuống. Các cọc chứa được 3, 2 và 1 đĩa.'),
     tr('Plan ahead: finishing in the <b>fewest moves</b> scores best. ↩ undoes a move.', 'Tính trước: xong với <b>ít bước nhất</b> được nhiều điểm nhất. ↩ để hoàn tác.'),
   ],
-  levels: [1, 2, 2, 3, 3, 4, 4, 5, 6, 7].map((opt) => ({ opt })),
+  levels: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7].map((opt) => ({ opt })),
   config: { durationSec: 150, upAfter: 2, downAfter: 2, practice: 1 },
 
   makeTrial(s) {

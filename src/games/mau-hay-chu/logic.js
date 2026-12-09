@@ -44,16 +44,16 @@ export const colorWordGame = {
   ],
   // số màu, tỉ lệ lượt xung đột, thời gian trả lời, có xáo vị trí nút không
   levels: [
-    { colors: 2, conflict: 0.2, responseMs: 4000, neutral: 0.25, shuffle: false },
-    { colors: 2, conflict: 0.28, responseMs: 3700, neutral: 0.25, shuffle: false },
+    { colors: 2, conflict: 0.3, responseMs: 3700, neutral: 0.25, shuffle: false },
     { colors: 3, conflict: 0.35, responseMs: 3500, neutral: 0, shuffle: false },
     { colors: 3, conflict: 0.42, responseMs: 3200, neutral: 0, shuffle: false },
     { colors: 4, conflict: 0.5, responseMs: 3000, neutral: 0, shuffle: false },
     { colors: 4, conflict: 0.55, responseMs: 2800, neutral: 0, shuffle: false },
-    { colors: 4, conflict: 0.6, responseMs: 2700, neutral: 0, shuffle: false },
-    { colors: 4, conflict: 0.65, responseMs: 2500, neutral: 0, shuffle: false },
+    { colors: 4, conflict: 0.6, responseMs: 2600, neutral: 0, shuffle: false },
+    { colors: 4, conflict: 0.65, responseMs: 2400, neutral: 0, shuffle: false },
     { colors: 4, conflict: 0.7, responseMs: 2200, neutral: 0, shuffle: false },
     { colors: 4, conflict: 0.75, responseMs: 2000, neutral: 0, shuffle: true },
+    { colors: 4, conflict: 0.8, responseMs: 1800, neutral: 0, shuffle: true },
   ],
 
   init(s) {

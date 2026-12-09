@@ -15,11 +15,11 @@ export const oppositeGame = {
     tr('<b>Orange</b> frame 🟧: press the <b>opposite</b> way. Later the arrow can point up or down too.', 'Khung <b>cam</b> 🟧: bấm hướng <b>ngược lại</b>. Về sau mũi tên còn chỉ lên hoặc xuống.'),
   ],
   levels: [
-    { opp: 0.25, four: false, responseMs: 3000 }, { opp: 0.35, four: false, responseMs: 2700 },
-    { opp: 0.45, four: false, responseMs: 2400 }, { opp: 0.5, four: false, responseMs: 2100 },
-    { opp: 0.5, four: false, responseMs: 1800 }, { opp: 0.35, four: true, responseMs: 3000 },
-    { opp: 0.45, four: true, responseMs: 2700 }, { opp: 0.5, four: true, responseMs: 2400 },
-    { opp: 0.5, four: true, responseMs: 2100 }, { opp: 0.5, four: true, responseMs: 1800 },
+    { opp: 0.35, four: false, responseMs: 2700 }, { opp: 0.45, four: false, responseMs: 2400 },
+    { opp: 0.5, four: false, responseMs: 2100 }, { opp: 0.5, four: false, responseMs: 1800 },
+    { opp: 0.35, four: true, responseMs: 2800 }, { opp: 0.45, four: true, responseMs: 2500 },
+    { opp: 0.5, four: true, responseMs: 2200 }, { opp: 0.5, four: true, responseMs: 1900 },
+    { opp: 0.55, four: true, responseMs: 1700 }, { opp: 0.6, four: true, responseMs: 1500 },
   ],
 
   makeTrial(s) {
