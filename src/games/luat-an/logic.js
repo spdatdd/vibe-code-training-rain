@@ -23,12 +23,14 @@ export const ruleGame = {
   levels: [8, 7, 6, 6, 5, 5, 4, 4, 3, 3].map((run) => ({ run, responseMs: 9000 })),
   config: { durationSec: 90 },
 
-  init(s) { s.rule = 'color'; s.run = 0; },
+  init(s) { s.rule = 'color'; s.run = 0; s.firstP = null; },
 
   makeTrial(s) {
     const cfg = this.levels[s.level - 1];
     const last = s.trials.at(-1);
     if (last) s.run = last.result === 'correct' ? s.run + 1 : 0;
+    // Thẻ đầu tiên chưa có gợi ý nào → luật lấy theo cách người chơi vừa xếp
+    if (s.firstP && last && last.answer !== null) { s.rule = DIMS[s.firstP.indexOf(last.answer)]; s.firstP = null; }
     let switched = false;
     if (s.run >= cfg.run) {
       s.rule = shuffle(s.rnd, DIMS.filter((d) => d !== s.rule))[0];
@@ -39,12 +41,22 @@ export const ruleGame = {
     const p = shuffle(s.rnd, [0, 1, 2]);
     const card = { color: REFS[p[0]].color, shape: REFS[p[1]].shape, count: REFS[p[2]].count };
     const answer = p[DIMS.indexOf(s.rule)];
-    return { card, rule: s.rule, answer, type: switched ? 'switch' : 'stay', needsAnswer: true, prompt: tr('🃏 Which pile? 1 · 2 · 3', '🃏 Xếp vào chồng nào? 1 · 2 · 3') };
+    const first = !s.trials.some((t) => t.answer !== null);
+    s.firstP = first ? p : null;
+    return { card, p, rule: s.rule, answer, first, type: switched ? 'switch' : 'stay', needsAnswer: true, prompt: tr('🃏 Which pile? 1 · 2 · 3', '🃏 Xếp vào chồng nào? 1 · 2 · 3') };
   },
   buttons: () => [0, 1, 2].map((i) => ({ value: i, html: String(i + 1), key: String(i + 1), cls: 'swatch' })),
-  check: (t, a) => a === t.answer,
+  check(t, a) {
+    // Thẻ đầu: xếp chồng nào cũng đúng, luật = thuộc tính khớp với chồng đó
+    if (t.first) { t.rule = DIMS[t.p.indexOf(a)]; return true; }
+    if (a === t.answer) return true;
+    // Thẻ đầu sau khi luật đổi ngầm: chưa thể biết → không tính sai, chỉ báo luật đã đổi
+    return t.type === 'switch' ? 'free' : false;
+  },
   hint: (t) => tr(`The rule was ${DIM_NAME[t.rule]}.`, `Luật là ${DIM_NAME[t.rule]}.`),
-  resultText: (r) => (r.result === 'correct' ? `✓ +${r.points}` : tr('✗ Try another rule', '✗ Thử luật khác')),
+  resultText: (r) => (r.result === 'correct' ? `✓ +${r.points}`
+    : r.result === 'free' ? tr('🔀 The rule changed! Try another rule', '🔀 Luật vừa đổi! Thử luật khác')
+      : tr('✗ Try another rule', '✗ Thử luật khác')),
   extraStat(s) {
     const n = s.trials.filter((t) => t.type === 'switch').length;
     return { icon: '🔀', label: tr('Rule changes found', 'Lần đổi luật'), value: n };
