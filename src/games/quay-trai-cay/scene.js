@@ -112,10 +112,14 @@ const BUILDERS = {
 
 // Trái cây: ưu tiên model Meshy, thiếu model thì dùng hình dựng sẵn ở trên
 const MODEL_OPTS = { cam: { tint: 0xffc080 }, thanhlong: { name: 'thanh-long' } };
+// Đáy trái (toạ độ trong nhóm, trước khi phóng 1,25): ở y = 0,2 và nhún xuống 0,12 vẫn chạm vừa mặt đĩa (y = -0,98)
+const FRUIT_BOTTOM = -0.85;
 function buildFruit(id) {
   const o = MODEL_OPTS[id] || {};
-  const m = getModel(o.name || id, 2.3, o);
-  if (!m) return BUILDERS[id]();
+  const m = getModel(o.name || id, 2.3, o) || BUILDERS[id]();
+  // Đặt đáy trái lên mặt đĩa: trái cao (dứa, thanh long...) không còn xuyên qua đĩa
+  const box = new THREE.Box3().setFromObject(m);
+  m.position.y += FRUIT_BOTTOM - box.min.y;
   const g = new THREE.Group();
   g.add(m);
   return g;
