@@ -197,6 +197,7 @@ const starCount = (acc) => (acc >= 85 ? 3 : acc >= 60 ? 2 : 1);
 async function runPractice(game, scene) {
   const total = game.config?.practice ?? 3;
   const s = createState(game, 1);
+  s.warmup = false; // phần chơi thử giữ cấp 1
   game.init?.(s);
   show('screen-game');
   $('screen-game').classList.add('practice');

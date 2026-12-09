@@ -11,6 +11,7 @@ export function createState(game, startLevel = 1, rnd = Math.random) {
   return {
     rnd, level, maxLevel: level,
     upStreak: 0, downStreak: 0, combo: 0,
+    warmup: true, // khởi động: chưa sai lần nào thì mỗi lần đúng lên 1 cấp
     score: 0, correct: 0, wrong: 0, skipped: 0, partial: 0,
     levelSum: 0, trials: [],
   };
@@ -21,6 +22,8 @@ export const levelCfg = (game, s) => game.levels[s.level - 1];
 // Điểm một lượt đúng: 10 × cấp × hệ số chuỗi (tối đa 1,5)
 export const pointsFor = (level, combo) => Math.round(10 * level * Math.min(1 + 0.1 * combo, 1.5));
 
+// Khởi động: đầu ván, khi chưa sai/bỏ lượt nào, mỗi lần đúng lên ngay 1 cấp (để người chơi giỏi
+// không phải qua nhiều câu quá dễ); sai, gần đúng hoặc hết giờ một lần là về nhịp lên cấp bình thường.
 // Chấm một lượt. answer = null nghĩa là hết giờ (bỏ qua, không tính sai).
 // game.check trả về true / false / 'partial' (gần đúng: nửa điểm, không lên/xuống cấp).
 // game.points (tuỳ chọn) thay cách tính điểm mặc định.
@@ -32,7 +35,7 @@ export function judge(game, s, trial, answer, rtMs) {
   if (answer === null) {
     result = 'skip';
     s.skipped++;
-    s.upStreak = 0; s.combo = 0;
+    s.upStreak = 0; s.combo = 0; s.warmup = false;
   } else {
     const verdict = game.check(trial, answer);
     result = verdict === 'partial' ? 'partial' : verdict ? 'correct' : 'wrong';
@@ -41,15 +44,16 @@ export function judge(game, s, trial, answer, rtMs) {
     s.correct++;
     points = game.points ? game.points(trial, answer, s, result) : pointsFor(s.level, s.combo);
     s.combo++; s.upStreak++; s.downStreak = 0;
-    if (s.upStreak >= cfg.upAfter) { s.level = clampLevel(s.level + 1, game.levels.length); s.upStreak = 0; }
+    if (s.warmup || s.upStreak >= cfg.upAfter) { s.level = clampLevel(s.level + 1, game.levels.length); s.upStreak = 0; }
   } else if (result === 'partial') {
     s.partial++;
+    s.warmup = false;
     points = game.points ? game.points(trial, answer, s, result) : Math.round(pointsFor(s.level, 0) / 2);
     s.combo = 0; s.upStreak = 0;
   } else if (result === 'wrong') {
     result = 'wrong';
     s.wrong++;
-    s.combo = 0; s.upStreak = 0; s.downStreak++;
+    s.combo = 0; s.upStreak = 0; s.downStreak++; s.warmup = false;
     if (s.downStreak >= cfg.downAfter) { s.level = clampLevel(s.level - 1, game.levels.length); s.downStreak = 0; }
   }
   s.score += points;
