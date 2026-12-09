@@ -307,6 +307,15 @@ html.fs-lg .tabbar, html.fs-lg #practice-badge, html.fs-lg #rt-wrap { zoom: 1.15
 html.fs-xl .home, html.fs-xl .panel, html.fs-xl .hud, html.fs-xl #prompt, html.fs-xl .controls,
 html.fs-xl .tabbar, html.fs-xl #practice-badge, html.fs-xl #rt-wrap { zoom: 1.3; }
 html.fs-lg .float-pts, html.fs-xl .float-pts { font-size: 60px; }
+/* Phần tử bị zoom tính vw/vh theo cỡ đã phóng → chia lại cho hệ số zoom để không tràn màn hình điện thoại */
+html.fs-lg { --z: 1.15; }
+html.fs-xl { --z: 1.3; }
+html.fs-lg .panel, html.fs-xl .panel { width: min(calc(92vw / var(--z)), 640px); max-height: calc(94vh / var(--z)); }
+html.fs-lg #prompt, html.fs-xl #prompt { max-width: calc(92vw / var(--z)); }
+html.fs-lg .hud, html.fs-xl .hud { max-width: calc((100vw - 20px) / var(--z)); }
+html.fs-lg #rt-wrap, html.fs-xl #rt-wrap { width: min(calc(70vw / var(--z)), 480px); }
+html.fs-lg .tabbar, html.fs-xl .tabbar { max-width: calc((100vw - 16px) / var(--z)); }
+html.fs-lg .tabbar a, html.fs-xl .tabbar a { min-width: 0; flex: 1 1 0; padding-left: 10px; padding-right: 10px; }
 
 /* Tương phản cao: bỏ kính mờ, nền trắng, chữ đen, viền đậm */
 html.hc body { background: #fff; color: #000; }
