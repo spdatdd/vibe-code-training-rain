@@ -35,8 +35,7 @@ export function judge(game, s, trial, answer, rtMs) {
     s.upStreak = 0; s.combo = 0;
   } else {
     const verdict = game.check(trial, answer);
-    // 'free': người chơi chưa thể biết đáp án (vd. luật vừa đổi ngầm) → không tính đúng/sai
-    result = verdict === 'partial' || verdict === 'free' ? verdict : verdict ? 'correct' : 'wrong';
+    result = verdict === 'partial' ? 'partial' : verdict ? 'correct' : 'wrong';
   }
   if (result === 'correct') {
     s.correct++;
@@ -46,8 +45,6 @@ export function judge(game, s, trial, answer, rtMs) {
   } else if (result === 'partial') {
     s.partial++;
     points = game.points ? game.points(trial, answer, s, result) : Math.round(pointsFor(s.level, 0) / 2);
-    s.combo = 0; s.upStreak = 0;
-  } else if (result === 'free') {
     s.combo = 0; s.upStreak = 0;
   } else if (result === 'wrong') {
     result = 'wrong';

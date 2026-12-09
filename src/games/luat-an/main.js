@@ -2,7 +2,8 @@
 import { bootGame } from '../../core/runner.js';
 import { boardGame } from '../../core/board.js';
 import { rr, shape, txt } from '../../core/draw2d.js';
-import { ruleGame, REFS } from './logic.js';
+import { ruleGame, REFS, DIM_NAME } from './logic.js';
+import { tr } from '../../core/i18n.js';
 
 // Thẻ: count hình giống nhau xếp dọc trong khung
 function card(g, x, y, w, h, c, border = '#6b5a48') {
@@ -22,7 +23,14 @@ function draw(g, W, H, t, value, ok) {
     card(g, x, H * 0.03, w, h, c, border);
     txt(g, i + 1, x + w / 2, H * 0.53, H * 0.07, '#6b5a48');
   });
-  if (t) card(g, W / 2 - w / 2, H * 0.58, w, H * 0.4, t.card, '#8a5a2b');
+  if (t) {
+    card(g, W / 2 - w / 2, H * 0.58, w, H * 0.4, t.card, '#8a5a2b');
+    // Luật hiện tại, bên trái thẻ mới; vừa đổi luật thì tô cam và ghi "Luật mới"
+    const fresh = t.type === 'switch';
+    const lx = W * 0.2, maxW = W * 0.34;
+    txt(g, fresh ? tr('🔀 New rule', '🔀 Luật mới') : tr('Rule', 'Luật'), lx, H * 0.7, H * 0.055, fresh ? '#c2410c' : '#6b5a48', { maxW });
+    txt(g, DIM_NAME[t.rule], lx, H * 0.8, H * 0.09, fresh ? '#c2410c' : '#2b2118', { maxW });
+  }
 }
 
 bootGame(boardGame({ ...ruleGame, draw, drawResult: draw }));
