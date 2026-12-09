@@ -1,7 +1,16 @@
 // Logic Chợ Phiên (nhớ liên kết + nhớ trì hoãn): làm quen vài khách, sau đó nhận ra tên và món quen của họ.
 import { tr } from '../../core/i18n.js';
 
-export const NAMES = [tr('Mrs. Lane', 'Cô Lan'), tr('Mr. Hall', 'Chú Hùng'), tr('Grandma Ruth', 'Bà Tư'), tr('Tom', 'Anh Nam'), tr('Mary', 'Chị Mai'), tr('Grandpa Joe', 'Ông Ba'), tr('Mrs. Rose', 'Cô Hoa'), tr('Mr. Ted', 'Chú Tâm'), tr('Grandma Sue', 'Bà Sáu'), tr('Paul', 'Anh Phúc')];
+// Mỗi khách: tên + các kiểu người hợp giới tính/tuổi (model: nonla = bà cụ, toc-den = phụ nữ trẻ, mu = đàn ông, toc-bac = ông cụ)
+const F = ['nonla', 'toc-den'], M = ['mu', 'toc-bac'];
+export const CUSTOMERS = [
+  { name: tr('Mrs. Lane', 'Cô Lan'), hats: F }, { name: tr('Mr. Hall', 'Chú Hùng'), hats: M },
+  { name: tr('Grandma Ruth', 'Bà Tư'), hats: ['nonla'] }, { name: tr('Tom', 'Anh Nam'), hats: ['mu'] },
+  { name: tr('Mary', 'Chị Mai'), hats: ['toc-den'] }, { name: tr('Grandpa Joe', 'Ông Ba'), hats: ['toc-bac'] },
+  { name: tr('Mrs. Rose', 'Cô Hoa'), hats: F }, { name: tr('Mr. Ted', 'Chú Tâm'), hats: M },
+  { name: tr('Grandma Sue', 'Bà Sáu'), hats: ['nonla'] }, { name: tr('Paul', 'Anh Phúc'), hats: ['mu'] },
+];
+export const NAMES = CUSTOMERS.map((c) => c.name);
 export const ITEMS = [
   { id: 'ca', name: tr('Fish', 'Cá'), icon: '🐟' }, { id: 'rau', name: tr('Greens', 'Rau muống'), icon: '🥬' },
   { id: 'xoai', name: tr('Mango', 'Xoài'), icon: '🥭' }, { id: 'banh', name: tr('Bread', 'Bánh mì'), icon: '🥖' },
@@ -59,10 +68,10 @@ export const marketGame = {
   newRound(s) {
     const cfg = this.levels[s.level - 1];
     const k = cfg.customers;
-    const names = shuffle(NAMES, s.rnd).slice(0, k);
+    const custs = shuffle(CUSTOMERS, s.rnd).slice(0, k);
     const items = shuffle(ITEMS.map((i) => i.id), s.rnd).slice(0, k);
     const shirts = shuffle(SHIRTS.map((_, i) => i), s.rnd).slice(0, k);
-    const people = names.map((name, i) => ({ name, item: items[i], shirt: shirts[i], hat: HATS[Math.floor(s.rnd() * HATS.length)] }));
+    const people = custs.map((c, i) => ({ name: c.name, item: items[i], shirt: shirts[i], hat: c.hats[Math.floor(s.rnd() * c.hats.length)] }));
     const meets = people.map((p) => ({ kind: 'meet', person: p }));
     const asks = shuffle(people.flatMap((p) => cfg.ask.map((q) => ({ kind: q, person: p }))), s.rnd);
     s.queue = [...meets, ...asks];
