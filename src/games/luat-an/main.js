@@ -33,4 +33,11 @@ function draw(g, W, H, t, value, ok) {
   }
 }
 
-bootGame(boardGame({ ...ruleGame, draw, drawResult: draw }));
+// Chạm thẳng vào một trong 3 thẻ mẫu ở hàng trên
+function tapValue(t, x, y, W, H) {
+  if (y > H * 0.58) return null;
+  const i = [0, 1, 2].find((i) => x >= W * (0.12 + i * 0.27) - W * 0.03 && x <= W * (0.32 + i * 0.27) + W * 0.03);
+  return i ?? null;
+}
+
+bootGame(boardGame({ ...ruleGame, draw, drawResult: draw, tapValue }));

@@ -1,4 +1,5 @@
 // Logic Soát Chính Tả: một từ hiện ra — viết đúng hay sai chính tả?
+import { levelCfg } from '../../core/engine.js';
 import { pick } from '../../core/draw2d.js';
 import { VI, tr } from '../../core/i18n.js';
 
@@ -35,7 +36,7 @@ export const spellGame = {
   init(s) { s.used = []; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const list = PAIRS.filter((p) => p[2] === cfg.diff || (s.level >= 9 && p[2] >= 2));
     const fresh = list.filter((p) => !s.used.includes(p[0]));
     const [right, wrong] = pick(s.rnd, fresh.length ? fresh : list);

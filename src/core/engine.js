@@ -11,13 +11,33 @@ export function createState(game, startLevel = 1, rnd = Math.random) {
   return {
     rnd, level, maxLevel: level,
     upStreak: 0, downStreak: 0, combo: 0,
+    prog: 0, // tiến độ trong cấp hiện tại (0..1); mỗi lần đúng thêm 1/upAfter
     warmup: true, // khởi động: chưa sai lần nào thì mỗi lần đúng lên 1 cấp
     score: 0, correct: 0, wrong: 0, skipped: 0, partial: 0,
     levelSum: 0, trials: [],
   };
 }
 
-export const levelCfg = (game, s) => game.levels[s.level - 1];
+// Nấc phụ trong mỗi cấp (kiểu Lumosity: độ khó tăng từng chút). Mỗi cấp có SUB_STEPS nấc;
+// nấc 0 là đúng cấu hình của cấp, mỗi nấc sau rút các thời gian xem/trả lời đi STEP_CUT.
+export const SUB_STEPS = 3;
+export const STEP_CUT = 0.08;
+// Các khoá thời gian mà ngắn hơn = khó hơn (game có thể đặt game.stepKeys để đổi)
+export const STEP_KEYS = ['responseMs', 'showMs', 'ms', 'view', 'peek'];
+
+export const subStep = (s) => Math.min(SUB_STEPS - 1, Math.floor((s.prog ?? 0) * SUB_STEPS + 1e-9));
+
+export function levelCfg(game, s) {
+  const base = game.levels[s.level - 1];
+  const sub = subStep(s);
+  if (!sub || !base || typeof base !== 'object') return base;
+  const k = 1 - STEP_CUT * sub;
+  const out = { ...base };
+  for (const key of game.stepKeys ?? STEP_KEYS) {
+    if (typeof out[key] === 'number' && out[key] > 0) out[key] = Math.round(out[key] * k);
+  }
+  return out;
+}
 
 // Điểm một lượt đúng: 10 × cấp × hệ số chuỗi (tối đa 1,5)
 export const pointsFor = (level, combo) => Math.round(10 * level * Math.min(1 + 0.1 * combo, 1.5));
@@ -32,6 +52,7 @@ export function judge(game, s, trial, answer, rtMs) {
   const cfg = { ...DEFAULTS, ...game.config };
   const before = s.level;
   let result, points = 0;
+  const step = 1 / cfg.upAfter;
   if (answer === null) {
     result = 'skip';
     s.skipped++;
@@ -44,7 +65,12 @@ export function judge(game, s, trial, answer, rtMs) {
     s.correct++;
     points = game.points ? game.points(trial, answer, s, result) : pointsFor(s.level, s.combo);
     s.combo++; s.upStreak++; s.downStreak = 0;
-    if (s.warmup || s.upStreak >= cfg.upAfter) { s.level = clampLevel(s.level + 1, game.levels.length); s.upStreak = 0; }
+    s.prog += step;
+    if (s.warmup || s.prog >= 1 - 1e-9) {
+      s.level = clampLevel(s.level + 1, game.levels.length); s.upStreak = 0;
+      // Lên cấp thì về nấc đầu; ở cấp cao nhất thì dừng ở nấc cuối
+      s.prog = s.level === before ? Math.min(s.prog, 1 - 1e-6) : 0;
+    }
   } else if (result === 'partial') {
     s.partial++;
     s.warmup = false;
@@ -54,7 +80,8 @@ export function judge(game, s, trial, answer, rtMs) {
     result = 'wrong';
     s.wrong++;
     s.combo = 0; s.upStreak = 0; s.downStreak++; s.warmup = false;
-    if (s.downStreak >= cfg.downAfter) { s.level = clampLevel(s.level - 1, game.levels.length); s.downStreak = 0; }
+    s.prog = Math.max(0, s.prog - step); // sai: lùi 1 nấc tiến độ
+    if (s.downStreak >= cfg.downAfter) { s.level = clampLevel(s.level - 1, game.levels.length); s.downStreak = 0; s.prog = 0; }
   }
   s.score += points;
   s.maxLevel = Math.max(s.maxLevel, s.level);

@@ -1,4 +1,5 @@
 // Logic Thối Tiền Ở Chợ (tính nhẩm): khách mua hàng, đưa tờ tiền — chọn số tiền thối lại đúng.
+import { levelCfg } from '../../core/engine.js';
 // Không phụ thuộc DOM / Three.js để test được bằng Node.
 import { VI, tr } from '../../core/i18n.js';
 
@@ -76,7 +77,7 @@ export const changeGame = {
   config: { durationSec: 90 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const goods = shuffle(ITEMS, s.rnd).slice(0, cfg.items).map((it) => ({
       ...it,
       price: price(s.rnd, cfg.min, cfg.items > 1 ? Math.min(cfg.max, cfg.paid / 2 - cfg.step) : cfg.max, cfg.step),

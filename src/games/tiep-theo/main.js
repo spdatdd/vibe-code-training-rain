@@ -1,7 +1,7 @@
 // Điểm vào Tiếp Theo Là Gì: dãy ở hàng trên, 4 lựa chọn A–D ở hàng dưới.
 import { bootGame } from '../../core/runner.js';
 import { boardGame } from '../../core/board.js';
-import { row, rr, shape, txt, arrow } from '../../core/draw2d.js';
+import { row, rr, shape, txt, arrow, hit } from '../../core/draw2d.js';
 import { nextGame } from './logic.js';
 
 function item(g, it, c) {
@@ -36,4 +36,10 @@ function draw(g, W, H, t, value, ok) {
   });
 }
 
-bootGame(boardGame({ ...nextGame, draw, drawResult: draw, wrongWait: 1600 }));
+// Chạm thẳng vào lựa chọn A–D ở hàng dưới
+function tapValue(t, x, y, W, H) {
+  const c = hit(row(4, { y: H * 0.55, w: W * 0.8, h: H * 0.42, W, gap: 0.3 }), x, y);
+  return c ? c.i : null;
+}
+
+bootGame(boardGame({ ...nextGame, draw, drawResult: draw, wrongWait: 1600, tapValue }));

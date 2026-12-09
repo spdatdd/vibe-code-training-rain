@@ -1,4 +1,5 @@
 // Logic Đom Đóm Đêm (go/no-go): đom đóm phát sáng → bấm Bắt; bướm đêm → để yên cho bay qua.
+import { levelCfg } from '../../core/engine.js';
 import { rint } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -20,7 +21,7 @@ export const fireflyGame = {
   config: { durationSec: 60 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const go = s.rnd() >= cfg.nogo;
     return {
       go, lure: !go && s.rnd() < cfg.lure, ms: cfg.ms,

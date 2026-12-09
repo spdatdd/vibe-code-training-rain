@@ -1,4 +1,5 @@
 // Logic Điền Dấu (tìm phép tính): "12 ? 4 = 3" — chọn dấu + − × ÷ cho đúng. Luôn chỉ một dấu đúng.
+import { levelCfg } from '../../core/engine.js';
 import { rint, pick } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -21,7 +22,7 @@ export const signGame = {
   ].map((l, i) => ({ ...l, responseMs: 5000 + i * 500 })),
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     for (let tries = 0; tries < 200; tries++) {
       const op = pick(s.rnd, cfg.ops);
       let a = rint(s.rnd, 1, cfg.max), b = rint(s.rnd, 1, cfg.max);
@@ -36,7 +37,7 @@ export const signGame = {
     return { a: 5, b: 3, c: 8, op: '+', ops: cfg.ops, answer: '+', needsAnswer: true, prompt: tr('➕ Which sign?', '➕ Dấu nào?') };
   },
   buttons(s, t) {
-    const ops = t?.ops ?? this.levels[s.level - 1].ops;
+    const ops = t?.ops ?? levelCfg(this, s).ops;
     return ops.map((o, i) => ({ value: o, html: o, key: String(i + 1), cls: 'swatch' }));
   },
   check: (t, a) => a === t.answer,

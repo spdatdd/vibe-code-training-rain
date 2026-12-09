@@ -1,4 +1,5 @@
 // Logic Cặp Đôi (so khớp nhanh kiểu Posner): hai hình/chữ hiện cạnh nhau — Giống hay Khác?
+import { levelCfg } from '../../core/engine.js';
 // Cấp 8+: so theo TÊN chữ cái, "A" và "a" tính là Giống.
 import { pick, COLORS } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -25,7 +26,7 @@ export const pairGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const same = s.rnd() < 0.5;
     let a, b;
     if (cfg.kind === 'shape' || cfg.kind === 'color') {

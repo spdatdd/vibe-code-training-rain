@@ -1,4 +1,5 @@
 // Logic Đá Qua Suối (Corsi): các hòn đá sáng lần lượt; chạm lại đúng thứ tự.
+import { levelCfg } from '../../core/engine.js';
 import { rint } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -20,7 +21,7 @@ export const stoneGame = {
   config: { maxTrials: 10, upAfter: 1, downAfter: 2, practice: 1 },
 
   makeTrial(s) {
-    const { len, ms } = this.levels[s.level - 1];
+    const { len, ms } = levelCfg(this, s);
     const seq = [];
     while (seq.length < len) {
       const i = rint(s.rnd, 0, STONES.length - 1);

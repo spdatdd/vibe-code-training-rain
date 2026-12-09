@@ -1,4 +1,5 @@
 // Logic Từ Sinh Đôi (đồng nghĩa / trái nghĩa): chọn từ cùng nghĩa (🟰) hoặc trái nghĩa (↔️) với từ trên bảng.
+import { levelCfg } from '../../core/engine.js';
 import { pick, shuffle, sample } from '../../core/draw2d.js';
 import { VI, tr } from '../../core/i18n.js';
 
@@ -61,7 +62,7 @@ export const synGame = {
   init(s) { s.used = []; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const mode = s.rnd() < cfg.ant ? 'ant' : 'syn';
     const list = (mode === 'ant' ? ANT : SYN).filter((x) => x[2] <= cfg.diff && x[2] >= cfg.diff - 1);
     const fresh = list.filter((x) => !s.used.includes(x[0]));

@@ -1,4 +1,5 @@
 // Logic Hướng Hay Chỗ (Stroop không gian + đổi luật): mũi tên nằm ở nửa trái/phải và chỉ trái/phải.
+import { levelCfg } from '../../core/engine.js';
 // 🧭 = trả lời theo HƯỚNG mũi tên; 📍 = trả lời theo CHỖ mũi tên đứng.
 import { rint } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -25,7 +26,7 @@ export const wayGame = {
   init(s) { s.rule = 'way'; s.count = 0; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const swap = s.count > 0 && (cfg.block ? s.count >= cfg.block : s.rnd() < cfg.p);
     if (swap) { s.rule = s.rule === 'way' ? 'place' : 'way'; s.count = 0; }
     s.count++;

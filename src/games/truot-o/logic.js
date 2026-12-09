@@ -1,4 +1,5 @@
 // Logic Trượt Ô (8-puzzle 3×3): trượt các ô số về đúng thứ tự 1–8, ô trống ở góc dưới phải.
+import { levelCfg } from '../../core/engine.js';
 // Đề tạo bằng cách xáo từ lời giải k bước; số bước tối ưu tính bằng BFS.
 import { pick } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -50,7 +51,7 @@ export const slideGame = {
   config: { durationSec: 150, upAfter: 2, downAfter: 2, practice: 1 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     let state, opt;
     for (let tries = 0; tries < 30; tries++) {
       state = GOAL;

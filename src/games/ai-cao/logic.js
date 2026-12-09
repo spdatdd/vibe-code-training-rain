@@ -1,4 +1,5 @@
 // Logic Ai Cao Nhất (suy luận bắc cầu): đọc các gợi ý "A cao hơn B", rồi trả lời ai cao nhất / thấp nhất / đứng thứ hai.
+import { levelCfg } from '../../core/engine.js';
 import { shuffle, sample } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -23,7 +24,7 @@ export const tallGame = {
   config: { durationSec: 120 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const order = sample(s.rnd, ANIMALS.map((_, i) => i), cfg.n); // order[0] cao nhất
     const clues = [];
     for (let k = 0; k < cfg.n - 1; k++) {

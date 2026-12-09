@@ -1,4 +1,5 @@
 // Logic Từ Lạc Loài (phân loại ngữ nghĩa): 4 từ, 3 từ cùng nhóm — chọn từ KHÔNG thuộc nhóm.
+import { levelCfg } from '../../core/engine.js';
 // Cấp cao: từ lạc lấy từ nhóm GẦN (rau ↔ trái cây) nên khó nhận ra hơn.
 import { pick, shuffle, sample } from '../../core/draw2d.js';
 import { VI, tr } from '../../core/i18n.js';
@@ -48,7 +49,7 @@ export const oddWordGame = {
   levels: [0, 0.2, 0.35, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1].map((near, i) => ({ near, responseMs: 9000 - i * 400 })),
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const keys = Object.keys(CATS);
     let cat, oddCat, three, odd;
     for (let tries = 0; tries < 20; tries++) {

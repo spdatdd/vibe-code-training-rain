@@ -17,4 +17,7 @@ function draw(g, W, H, t) {
   });
 }
 
-bootGame(boardGame({ ...bigGame, draw }));
+// Chạm thẳng vào thẻ số bên trái / phải
+const tapValue = (t, x, y, W, H) => (y > H * 0.22 ? (x < W / 2 ? 'left' : 'right') : null);
+
+bootGame(boardGame({ ...bigGame, draw, tapValue }));

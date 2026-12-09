@@ -16,5 +16,6 @@ bootGame({
   },
   present: (scene, trial) => scene.present(trial),
   feedback: (scene, ok, trial) => scene.feedback(ok, trial),
+  pickAt: (scene, trial, x, y) => scene.sideAt(x, y), // chạm thẳng vào đĩa cân
   clear: (scene) => scene.clear(),
 });

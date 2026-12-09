@@ -1,4 +1,5 @@
 // Logic Đàn Chim Sẻ (subitizing): hai cành lóe lên có chim, chọn cành NHIỀU chim hơn.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 
 export const birdGame = {
@@ -7,7 +8,7 @@ export const birdGame = {
   subtitle: tr('Trains processing speed · 60 seconds', 'Rèn luyện tốc độ xử lý · 60 giây'),
   howto: [
     tr('Sparrows perch on two branches for a moment, then fly away.', 'Chim sẻ đậu trên hai cành cây trong chốc lát rồi bay đi.'),
-    tr('Which branch has <b>more birds</b>? Press <b>◀ Left</b> (← key) or <b>Right ▶</b> (→ key).', 'Cành nào <b>nhiều chim hơn</b>? Bấm <b>◀ Trái</b> (phím ←) hoặc <b>Phải ▶</b> (phím →).'),
+    tr('Which branch has <b>more birds</b>? Tap that branch, or press <b>◀ Left</b> / <b>Right ▶</b> (← → keys).', 'Cành nào <b>nhiều chim hơn</b>? Chạm vào cành đó, hoặc bấm <b>◀ Trái</b> / <b>Phải ▶</b> (phím ← →).'),
     tr('No need to count each bird; a quick look is enough.', 'Không cần đếm từng con, nhìn nhanh là đủ.'),
   ],
   // số chim ít nhất–nhiều nhất trên cành ít hơn, chênh lệch, thời gian chim đậu, thời gian trả lời
@@ -27,7 +28,7 @@ export const birdGame = {
   init(s) { s.answers = []; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const few = cfg.min + Math.floor(s.rnd() * (cfg.max - cfg.min + 1));
     let answer = s.rnd() < 0.5 ? 'left' : 'right';
     const recent = s.answers.slice(-3);

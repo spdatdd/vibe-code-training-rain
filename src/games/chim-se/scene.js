@@ -251,6 +251,15 @@ export class BranchScene extends BaseScene {
   }
 
   // Đúng: tán lá cây được chọn rung lên, lá xanh + pháo giấy bay ra. Sai: tán lá cây đó lắc lư.
+  // Chạm vào màn hình → cành gần chỗ chạm nhất ('left' | 'right')
+  sideAt(x, y) {
+    const d = this.branches.map((b) => {
+      const p = this.toScreen(b.br.getWorldPosition(new THREE.Vector3()));
+      return Math.hypot(p.x - x, p.y - y);
+    });
+    return d[0] <= d[1] ? 'left' : 'right';
+  }
+
   feedback(ok, value) {
     const b = this.branches[value === 'right' ? 1 : 0];
     if (!b) return Promise.resolve();

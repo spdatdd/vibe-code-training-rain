@@ -1,4 +1,5 @@
 // Logic Ngày Ngược (đảo phản ứng): khung XANH → bấm ĐÚNG hướng mũi tên; khung CAM → bấm hướng NGƯỢC lại.
+import { levelCfg } from '../../core/engine.js';
 // Cấp 6+: có cả lên/xuống.
 import { pick } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -23,13 +24,13 @@ export const oppositeGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const dir = pick(s.rnd, cfg.four ? ['left', 'right', 'up', 'down'] : ['left', 'right']);
     const opp = s.rnd() < cfg.opp;
     return { dir, opp, four: cfg.four, answer: opp ? OPP[dir] : dir, type: opp ? 'opp' : 'same', needsAnswer: true, prompt: opp ? tr('🟧 Opposite!', '🟧 Ngược lại!') : tr('🟩 Same way', '🟩 Cùng hướng') };
   },
   buttons(s, t) {
-    const four = t?.four ?? this.levels[s.level - 1].four;
+    const four = t?.four ?? levelCfg(this, s).four;
     const b = (value, html, key, label) => ({ value, html, key, cls: 'swatch', label });
     return four
       ? [b('left', '←', 'ArrowLeft', tr('Left', 'Trái')), b('up', '↑', 'ArrowUp', tr('Up', 'Lên')), b('down', '↓', 'ArrowDown', tr('Down', 'Xuống')), b('right', '→', 'ArrowRight', tr('Right', 'Phải'))]

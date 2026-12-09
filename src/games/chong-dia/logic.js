@@ -1,4 +1,5 @@
 // Logic Chồng Đĩa (kiểu Tháp London): 3 cọc chứa được 3, 2, 1 đĩa. Dời từng đĩa trên cùng
+import { levelCfg } from '../../core/engine.js';
 // để giống hình mẫu, với ít bước nhất. Số bước tối ưu tính bằng BFS.
 import { pick } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -41,7 +42,7 @@ export const plateGame = {
   config: { durationSec: 150, upAfter: 2, downAfter: 2, practice: 1 },
 
   makeTrial(s) {
-    const want = this.levels[s.level - 1].opt;
+    const want = levelCfg(this, s).opt;
     // Trạng thái bắt đầu ngẫu nhiên, rồi chọn đích có đúng khoảng cách mong muốn
     for (let tries = 0; tries < 50; tries++) {
       const start = [[], [], []];

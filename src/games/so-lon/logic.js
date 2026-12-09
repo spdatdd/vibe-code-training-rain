@@ -1,4 +1,5 @@
 // Logic Số To Chữ To (Stroop số): hai số in cỡ khác nhau. Chọn số có GIÁ TRỊ lớn hơn;
+import { levelCfg } from '../../core/engine.js';
 // từ cấp 5 có lượt hỏi số IN TO hơn (biểu tượng 🔍) xen kẽ — cỡ chữ và giá trị thường trái ngược nhau.
 import { rint } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -8,7 +9,7 @@ export const bigGame = {
   title: tr('Big or Bold', 'Số Nào Lớn'),
   howto: [
     tr('Two numbers appear, printed in different sizes.', 'Hai số hiện ra, in với cỡ chữ khác nhau.'),
-    tr('🔢 <b>Bigger number</b>: pick the one with the larger <b>value</b>, even if it is printed small.', '🔢 <b>Số lớn hơn</b>: chọn số có <b>giá trị</b> lớn hơn, dù nó in nhỏ.'),
+    tr('🔢 <b>Bigger number</b>: tap the one with the larger <b>value</b> (or press ◀ ▶), even if it is printed small.', '🔢 <b>Số lớn hơn</b>: chạm vào số có <b>giá trị</b> lớn hơn (hoặc bấm nút ◀ ▶), dù nó in nhỏ.'),
     tr('From level 5, a 🔍 card asks for the number printed <b>larger</b> instead. Check the sign at the top!', 'Từ cấp 5, thẻ 🔍 lại hỏi số được <b>in to hơn</b>. Nhìn biển báo phía trên!'),
   ],
   // conflict: tỉ lệ lượt cỡ chữ trái với giá trị; size: tỉ lệ lượt hỏi theo cỡ
@@ -21,7 +22,7 @@ export const bigGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     let a, b;
     do { a = rint(s.rnd, 1, 9); b = rint(s.rnd, 1, 9); } while (a === b || (s.level >= 4 && Math.abs(a - b) > 4));
     const conflict = s.rnd() < cfg.conflict;

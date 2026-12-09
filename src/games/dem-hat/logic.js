@@ -1,4 +1,5 @@
 // Logic Đếm Hạt (chú ý duy trì + đếm): hạt cườm rơi từng hạt xuống sợi dây — đếm số hạt ĐỎ.
+import { levelCfg } from '../../core/engine.js';
 // Cấp cao: rơi nhanh hơn, dài hơn và có hạt CAM/HỒNG dễ nhầm với đỏ.
 import { rint, shuffle } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -22,7 +23,7 @@ export const beadGame = {
   config: { durationSec: 90 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const red = rint(s.rnd, cfg.red[0], cfg.red[1]);
     const others = cfg.lure ? ['#1e88e5', '#43a047', '#fb8c00', '#ec7fa9', '#fdd835'] : ['#1e88e5', '#43a047', '#fdd835'];
     const beads = shuffle(s.rnd, [...Array(red).fill('red'), ...Array.from({ length: cfg.n - red }, (_, i) => others[(i + rint(s.rnd, 0, 4)) % others.length])]);

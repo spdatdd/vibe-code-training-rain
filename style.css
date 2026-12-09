@@ -38,6 +38,9 @@ button:focus-visible { outline: 4px solid #1565c0; outline-offset: 3px; }
 }
 .hud > div { display: flex; flex-direction: column; align-items: center; min-width: 90px; }
 .hud span:last-child { font-size: 34px; font-weight: 700; }
+.lv-pips { display: inline-flex; flex-direction: column-reverse; gap: 2px; vertical-align: middle; margin-left: 5px; }
+.lv-pips b { width: 8px; height: 8px; border-radius: 50%; border: 2px solid #ffb300; box-sizing: border-box; }
+.lv-pips b.on { background: #ffb300; }
 .lbl { font-size: 18px; color: #6b5a48; }
 
 #prompt {

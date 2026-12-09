@@ -1,4 +1,5 @@
 // Logic Số Điện Thoại (digit span): các chữ số hiện lần lượt, rồi bấm lại đúng thứ tự.
+import { levelCfg } from '../../core/engine.js';
 // Cấp 9–10: bấm theo thứ tự NGƯỢC.
 import { rint } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -18,7 +19,7 @@ export const phoneGame = {
   config: { maxTrials: 10, upAfter: 1, downAfter: 2, practice: 1 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const digits = [];
     while (digits.length < cfg.len) {
       const d = rint(s.rnd, 0, 9);

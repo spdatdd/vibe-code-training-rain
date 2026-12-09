@@ -1,4 +1,5 @@
 // Logic Chợ Phiên (nhớ liên kết + nhớ trì hoãn): làm quen vài khách, sau đó nhận ra tên và món quen của họ.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 
 // Mỗi khách: tên + các kiểu người hợp giới tính/tuổi (model: nonla = bà cụ, toc-den = phụ nữ trẻ, mu = đàn ông, toc-bac = ông cụ)
@@ -66,7 +67,7 @@ export const marketGame = {
 
   // Tạo một lượt chợ: làm quen từng khách, rồi hỏi theo thứ tự xáo trộn
   newRound(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const k = cfg.customers;
     const custs = shuffle(CUSTOMERS, s.rnd).slice(0, k);
     const items = shuffle(ITEMS.map((i) => i.id), s.rnd).slice(0, k);

@@ -1,4 +1,5 @@
 // Logic Tầm Nhìn Rộng (useful field of view): giữa bảng hiện một con vật, cùng lúc một ngôi sao
+import { levelCfg } from '../../core/engine.js';
 // loé ở rìa. Trả lời con vật nào ở giữa, rồi chạm chỗ ngôi sao vừa loé.
 import { rint } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -15,6 +16,7 @@ export const viewGame = {
     tr('Then <b>tap the spot</b> where the star was. Later, grey decoys flash too.', 'Rồi <b>chạm vào chỗ</b> ngôi sao vừa hiện. Về sau có thêm hình xám đánh lạc hướng.'),
   ],
   // flash: ms hiện; ring: bán kính vòng (tỉ lệ); decoys: có vật nhiễu
+  stepKeys: ['flash', 'responseMs'], // nấc phụ: chớp nhanh hơn
   levels: [
     { flash: 550, ring: 0.65, decoys: false }, { flash: 450, ring: 0.75, decoys: false }, { flash: 350, ring: 0.8, decoys: false },
     { flash: 300, ring: 0.9, decoys: false }, { flash: 450, ring: 0.8, decoys: true }, { flash: 350, ring: 0.85, decoys: true },
@@ -24,7 +26,7 @@ export const viewGame = {
   config: { durationSec: 90 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     return {
       center: rint(s.rnd, 0, 1), spot: rint(s.rnd, 0, SPOTS - 1), ...cfg,
       answer: null, needsAnswer: true, prompt: tr('👁 Eyes on the middle', '👁 Nhìn vào giữa'),

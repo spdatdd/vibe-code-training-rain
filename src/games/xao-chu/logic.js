@@ -1,4 +1,5 @@
 // Logic Xếp Lại Chữ (giải chữ đảo): các chữ cái bị xáo trộn — chạm theo thứ tự để ghép thành từ.
+import { levelCfg } from '../../core/engine.js';
 import { pick, shuffle } from '../../core/draw2d.js';
 import { VI, tr } from '../../core/i18n.js';
 
@@ -32,7 +33,7 @@ export const scrambleGame = {
   init(s) { s.used = []; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const pool = WORDS[cfg.len].filter((w) => !s.used.includes(w));
     const word = pick(s.rnd, pool.length ? pool : WORDS[cfg.len]);
     s.used.push(word);

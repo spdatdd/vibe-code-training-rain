@@ -1,6 +1,6 @@
 // Logic Thẻ Bài Hai Luật (task switching): nền TRỜI đoán chẵn/lẻ, nền ĐẤT đoán lớn/nhỏ hơn 5.
 import { tr } from '../../core/i18n.js';
-import { median } from '../../core/engine.js';
+import { median, levelCfg } from '../../core/engine.js';
 
 const NUMS = [1, 2, 3, 4, 6, 7, 8, 9];
 
@@ -30,7 +30,7 @@ export const cardGame = {
   init(s) { s.rule = 'sky'; s.runCount = 0; s.lastNum = 0; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const swap = s.runCount > 0 && (cfg.run ? s.runCount >= cfg.run : s.rnd() < cfg.p);
     if (swap) { s.rule = s.rule === 'sky' ? 'ground' : 'sky'; s.runCount = 0; }
     s.runCount++;

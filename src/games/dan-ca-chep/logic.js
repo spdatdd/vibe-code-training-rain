@@ -1,6 +1,6 @@
 // Logic Đàn Cá Chép (flanker): trả lời hướng con cá ở giữa, bỏ qua các con xung quanh.
 // Từ cấp 8: cá giữa màu ĐỎ thì bấm theo hướng CẢ ĐÀN (luật đảo).
-import { median } from '../../core/engine.js';
+import { median, levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 
 const MAX_RUN = 3; // không quá 3 lượt cùng đáp án liên tiếp
@@ -35,13 +35,13 @@ export const fishGame = {
 
   // Báo luật mới lần đầu gặp cấp có luật đảo
   notice(s) {
-    if (s.flipTold || !this.levels[s.level - 1].flip) return null;
+    if (s.flipTold || !levelCfg(this, s).flip) return null;
     s.flipTold = true;
     return tr('🔴🐟 Red fish → follow the whole school', '🔴🐟 Cá đỏ → nhìn hướng cả đàn');
   },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     // Chọn đáp án đúng trước, tránh chuỗi quá dài
     let answer = s.rnd() < 0.5 ? 'left' : 'right';
     const recent = s.answers.slice(-MAX_RUN);

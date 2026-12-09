@@ -1,4 +1,5 @@
 // Logic Tìm Hình Lạ (oddball search): cả lưới giống nhau, chỉ một hình khác — chạm vào nó thật nhanh.
+import { levelCfg } from '../../core/engine.js';
 import { rint, pick, SHAPES } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -20,7 +21,7 @@ export const oddGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     let diff = cfg.diff;
     if (diff === 'mix') diff = pick(s.rnd, ['hue', 'size', 'rot']);
     const n = cfg.cols * cfg.rows;

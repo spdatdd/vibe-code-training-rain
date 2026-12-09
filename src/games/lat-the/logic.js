@@ -1,4 +1,5 @@
 // Logic Lật Thẻ Tìm Cặp: lật hai thẻ một lần, tìm hết các cặp giống nhau với ít lượt lật nhất.
+import { levelCfg } from '../../core/engine.js';
 import { shuffle, sample } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -23,7 +24,7 @@ export const pairsGame = {
   config: { maxTrials: 6, upAfter: 1, downAfter: 1, practice: 1 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const faces = sample(s.rnd, FACES, cfg.pairs);
     const cards = shuffle(s.rnd, [...faces, ...faces]);
     // số lượt "tốt": số cặp + 60% (cộng thêm cho phần phải dò)

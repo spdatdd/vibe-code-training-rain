@@ -1,4 +1,5 @@
 // Logic Ghép Gạch Hoa (xếp hình / form-board): chia khung sàn thành các mảnh gạch, người chơi xếp lại cho kín.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 // Ô = [x, y]. Mảnh lưu dạng ô đã chuẩn hoá (góc trên trái = 0,0).
 
@@ -64,7 +65,7 @@ export const tileGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const parts = partition(cfg.w, cfg.h, cfg.k, s.rnd);
     const pieces = parts.map((cells, id) => {
       const shape = normalize(cells);

@@ -1,4 +1,5 @@
 // Logic Tìm Tổng (cộng nhẩm có mục tiêu): chạm 2 (cấp cao: 3) đồng xu cộng lại đúng bằng số mục tiêu.
+import { levelCfg } from '../../core/engine.js';
 import { rint, shuffle } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -19,7 +20,7 @@ export const sumGame = {
   config: { durationSec: 90 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const coins = [];
     while (coins.length < cfg.n) { const v = rint(s.rnd, 1, cfg.max); if (!coins.includes(v)) coins.push(v); }
     const pickIdx = shuffle(s.rnd, coins.map((_, i) => i)).slice(0, cfg.k);

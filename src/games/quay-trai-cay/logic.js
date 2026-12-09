@@ -1,4 +1,5 @@
 // Logic Quầy Trái Cây (n-back): danh sách trái, 10 cấp, sinh đề, chấm.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 // Staircase và điểm nằm ở core/engine.js.
 
@@ -50,7 +51,7 @@ export const fruitGame = {
 
   // Báo trước khi đổi giữa 1-back và 2-back
   notice(s) {
-    const n = this.levels[s.level - 1].n;
+    const n = levelCfg(this, s).n;
     if (n === s.lastN) return null;
     s.lastN = n;
     return n === 2
@@ -59,7 +60,7 @@ export const fruitGame = {
   },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const pool = FRUITS.slice(0, cfg.kinds);
     if (s.history.length < cfg.n) {
       return { fruit: pick(pool, s.rnd), needsAnswer: false, isSame: null, n: cfg.n, prompt: tr('👀 Remember this fruit', '👀 Nhớ quả này') };
@@ -97,6 +98,6 @@ export const fruitGame = {
 
   // Đổi n-back thì xoá lịch sử để người chơi nhớ lại từ đầu
   onLevelChange(s, before) {
-    if (this.levels[s.level - 1].n !== this.levels[before - 1].n) s.history = [];
+    if (levelCfg(this, s).n !== this.levels[before - 1].n) s.history = [];
   },
 };

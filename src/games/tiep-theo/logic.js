@@ -81,7 +81,7 @@ export const nextGame = {
   title: tr('What Comes Next?', 'Tiếp Theo Là Gì?'),
   howto: [
     tr('Look at the row of shapes or numbers and find the <b>pattern</b>.', 'Nhìn dãy hình hoặc dãy số và tìm ra <b>quy luật</b>.'),
-    tr('Pick what comes next: <b>A, B, C or D</b> (or keys 1–4).', 'Chọn món tiếp theo: <b>A, B, C hoặc D</b> (hoặc phím 1–4).'),
+    tr('Tap what comes next: <b>A, B, C or D</b> (or the buttons, keys 1–4).', 'Chạm vào món tiếp theo: <b>A, B, C hoặc D</b> (hoặc bấm nút, phím 1–4).'),
     tr('Patterns can be colors taking turns, shapes repeating, numbers growing, arrows turning…', 'Quy luật có thể là màu thay phiên, hình lặp lại, số tăng dần, mũi tên xoay…'),
   ],
   levels: Array.from({ length: 10 }, (_, i) => ({ max: i + 1, responseMs: 15000 + i * 1500 })),

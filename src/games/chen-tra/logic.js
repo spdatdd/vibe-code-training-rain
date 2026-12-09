@@ -1,4 +1,5 @@
 // Logic Chén Trà (self-ordered pointing): mỗi lượt chọn một chén CHƯA chọn trong vòng này;
+import { levelCfg } from '../../core/engine.js';
 // sau mỗi lần chọn các chén đổi chỗ. Chọn đủ hết = xong vòng; chọn trùng = vòng mới.
 import { shuffle, COLORS } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -23,7 +24,7 @@ export const cupGame = {
   init(s) { s.round = { n: 0, picked: [] }; },
 
   makeTrial(s) {
-    const n = this.levels[s.level - 1].n;
+    const n = levelCfg(this, s).n;
     const last = s.trials.at(-1);
     // Cập nhật vòng theo lượt trước (cần biết người chơi đã chọn gì)
     if (last && s.round.lastTrial) {

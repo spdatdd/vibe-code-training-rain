@@ -1,4 +1,5 @@
 // Logic Ngã Tư Xe Máy (theo dõi nhiều vật): gạt hướng ở ngã rẽ để mỗi xe về đúng hẻm cùng màu.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 // Mỗi lượt là một đợt xe; xe chạy theo cây đường, tới ngã rẽ thì đi theo hướng đang gạt.
 
@@ -75,7 +76,7 @@ export const trafficGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     let colors;
     do colors = Array.from({ length: cfg.bikes }, () => Math.floor(s.rnd() * cfg.dests));
     while (new Set(colors).size < Math.min(2, cfg.dests));

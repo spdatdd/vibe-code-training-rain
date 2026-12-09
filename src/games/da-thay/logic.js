@@ -1,4 +1,5 @@
 // Logic Đã Thấy Chưa (nhận diện liên tục): đồ vật hiện từng cái — Mới hay Đã thấy?
+import { levelCfg } from '../../core/engine.js';
 // Cấp cao: khoảng cách lặp lại xa hơn và có "song sinh" (🍎/🍏) để đánh lừa — song sinh tính là Mới.
 import { rint, pick } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -27,7 +28,7 @@ export const seenGame = {
   init(s) { s.shown = []; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const k = s.shown.length;
     let item = null, type = 'new';
     if (k > cfg.lag[0] && s.rnd() < 0.45) {

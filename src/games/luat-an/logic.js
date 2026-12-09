@@ -1,4 +1,5 @@
 // Logic Xếp Thẻ Theo Luật (kiểu phân loại thẻ Wisconsin): xếp thẻ mới vào 1 trong 3 thẻ mẫu theo một luật
+import { levelCfg } from '../../core/engine.js';
 // (màu, hình hoặc số lượng). Luật hiện trên bảng; sau vài lần đúng liên tiếp luật đổi (chữ luật đổi theo).
 import { shuffle, COLORS } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -15,7 +16,7 @@ export const ruleGame = {
   key: 'luat-an',
   title: tr('Sort by Rule', 'Xếp Thẻ Theo Luật'),
   howto: [
-    tr('Put each new card under one of the <b>three cards</b> on top: press 1, 2 or 3.', 'Xếp mỗi thẻ mới vào dưới một trong <b>ba thẻ</b> phía trên: bấm 1, 2 hoặc 3.'),
+    tr('Put each new card under one of the <b>three cards</b> on top: tap that card or press 1, 2 or 3.', 'Xếp mỗi thẻ mới vào dưới một trong <b>ba thẻ</b> phía trên: chạm vào thẻ đó hoặc bấm 1, 2, 3.'),
     tr('Follow the <b>rule</b> shown on the board: match by color, by shape, or by how many.', 'Làm theo <b>luật</b> ghi trên bảng: ghép theo màu, theo hình, hoặc theo số lượng.'),
     tr('After a few right answers the rule <b>changes</b>. Keep an eye on it!', 'Sau vài lần đúng, luật sẽ <b>đổi</b>. Nhớ để ý luật mới!'),
   ],  // run: số lần đúng liên tiếp trước khi đổi luật
@@ -25,7 +26,7 @@ export const ruleGame = {
   init(s) { s.rule = 'color'; s.run = 0; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const last = s.trials.at(-1);
     if (last) s.run = last.result === 'correct' ? s.run + 1 : 0;
     let switched = false;

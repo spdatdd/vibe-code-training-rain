@@ -1,4 +1,5 @@
 // Logic Cái Gì Đổi (change detection): xem bảng đồ vật, bảng tắt thoáng chốc, hiện lại với MỘT món đã đổi.
+import { levelCfg } from '../../core/engine.js';
 // Chạm vào món đã đổi (đổi màu, đổi hình, hoặc biến mất / xuất hiện).
 import { pick, shuffle, sample, COLORS } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -23,7 +24,7 @@ export const changeGame = {
   config: { durationSec: 90 },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const slots = sample(s.rnd, Array.from({ length: 20 }, (_, i) => i), cfg.n + 1); // 5×4 chỗ
     const before = slots.slice(0, cfg.n).map((slot) => ({ slot, shape: pick(s.rnd, SH), color: pick(s.rnd, COLORS).hex }));
     const after = before.map((x) => ({ ...x }));

@@ -1,4 +1,5 @@
 // Logic Đèn Lồng Phố Cổ (visual pattern span): nhớ các đèn sáng rồi thắp lại.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 // Cấp cao: lưới xoay sau khi tắt, phải thắp theo vị trí MỚI.
 
@@ -27,7 +28,7 @@ export const lanternGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const targets = pickPattern(cfg.size, cfg.n, s.rnd);
     const rot = cfg.rots[Math.floor(s.rnd() * cfg.rots.length)];
     return {

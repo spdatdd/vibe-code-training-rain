@@ -1,6 +1,6 @@
 // Logic Màu hay Chữ (Stroop): chọn MÀU MỰC của chữ, không theo nghĩa chữ.
 import { tr } from '../../core/i18n.js';
-import { median } from '../../core/engine.js';
+import { median, levelCfg } from '../../core/engine.js';
 
 // Thứ tự = thứ tự mở khoá theo cấp. Tránh xanh lá/tím (người lớn tuổi dễ nhầm).
 export const COLORS = [
@@ -61,7 +61,7 @@ export const colorWordGame = {
   },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const pool = COLORS.slice(0, cfg.colors);
     const ink = pick(pool, s.rnd);
     const r = s.rnd();
@@ -77,7 +77,7 @@ export const colorWordGame = {
   },
 
   buttons(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     let list = COLORS.slice(0, cfg.colors);
     if (cfg.shuffle) {
       if (!s.order) s.order = shuffle(list.map((c) => c.id), s.rnd);

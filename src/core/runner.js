@@ -1,5 +1,5 @@
 // Khung chạy game dùng chung: dựng giao diện, vòng lượt, tạm dừng, màn kết quả.
-import { createState, judge, summary, levelCfg, DEFAULTS } from './engine.js';
+import { createState, judge, summary, levelCfg, subStep, SUB_STEPS, DEFAULTS } from './engine.js';
 import { clock, startClock, wait, waitInput, input } from './clock.js';
 import { loadStore, saveStore, hasWebGL } from './store.js';
 import { sfx } from './sound.js';
@@ -123,7 +123,30 @@ function updateHud(game, s) {
     $('hud-time').textContent = Math.max(0, Math.ceil(dur - clock.game / 1000));
   }
   $('hud-score').textContent = s.score;
-  $('hud-level').textContent = s.level;
+  // Chấm nhỏ dưới số cấp: đang ở nấc mấy trong cấp (game lên cấp mỗi lần đúng thì không cần)
+  const upAfter = game.config?.upAfter ?? DEFAULTS.upAfter;
+  const sub = subStep(s);
+  $('hud-level').innerHTML = upAfter > 1
+    ? `${s.level}<i class="lv-pips" aria-label="${tr('Step', 'Nấc')} ${sub + 1}/${SUB_STEPS}">${Array.from({ length: SUB_STEPS }, (_, i) => `<b${i <= sub ? ' class="on"' : ''}></b>`).join('')}</i>`
+    : String(s.level);
+}
+
+// Chạm thẳng vào vật trên cảnh cũng là trả lời (ngoài hàng nút bên dưới).
+// Game bảng vẽ khai báo tapValue(trial, x, y, W, H) theo pixel mặt bảng;
+// game 3D khai báo pickAt(scene, trial, clientX, clientY). Trả về giá trị đáp án hoặc null.
+function armDirectTap(game, scene, trial) {
+  const pick = (v) => { if (v !== null && v !== undefined) { scene.tick?.(); input('answer', v); } };
+  if (game.tapValue && 'onTap' in scene) {
+    scene.onTap = (x, y) => pick(game.tapValue(trial, x, y, scene.W, scene.H));
+    return () => { scene.onTap = null; };
+  }
+  if (game.pickAt && scene.renderer) {
+    const el = scene.renderer.domElement;
+    const h = (e) => pick(game.pickAt(scene, trial, e.clientX, e.clientY));
+    el.addEventListener('pointerdown', h);
+    return () => el.removeEventListener('pointerdown', h);
+  }
+  return () => {};
 }
 
 // Các hàm giao diện cho game tự điều khiển (collect)
@@ -217,7 +240,9 @@ async function runPractice(game, scene) {
     else {
       setButtons(game.buttons(s, trial));
       setMode('free');
+      const offTap = armDirectTap(game, scene, trial);
       ({ value } = await waitInput('answer'));
+      offTap();
     }
     setMode('none');
     const r = judge(game, s, trial, value, 0);
@@ -292,7 +317,9 @@ async function runSession(game, scene) {
     } else {
       setButtons(game.buttons(s, trial));
       setMode('answer');
+      const offTap = armDirectTap(game, scene, trial);
       ({ value, rt } = await waitInput('answer', levelCfg(game, s).responseMs * timeScale(), $('rt-bar')));
+      offTap();
     }
     setMode('none');
     const lvBefore = s.level;

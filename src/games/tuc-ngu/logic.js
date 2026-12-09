@@ -1,4 +1,5 @@
 // Logic Tục Ngữ Khuyết Chữ: câu tục ngữ, ca dao quen thuộc bị thiếu một chữ — chọn chữ đúng.
+import { levelCfg } from '../../core/engine.js';
 // {_} là chỗ trống; \n xuống dòng (câu lục bát). Chữ sai chọn tay, tránh các dị bản hay gặp.
 import { VI, tr } from '../../core/i18n.js';
 
@@ -129,7 +130,7 @@ export const proverbGame = {
   init(s) { s.used = new Set(); },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     s.used ??= new Set();
     let pool = PROVERBS.map((p, i) => i).filter((i) => cfg.tiers.includes(PROVERBS[i][3]));
     let fresh = pool.filter((i) => !s.used.has(i));

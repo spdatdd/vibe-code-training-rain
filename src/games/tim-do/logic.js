@@ -1,4 +1,5 @@
 // Logic Tìm Đồ (tìm kiếm thị giác có/không): xem mẫu cần tìm, rồi trả lời trong bãi hình có nó hay không.
+import { levelCfg } from '../../core/engine.js';
 // Cấp thấp: vật nhiễu khác cả màu lẫn hình (nhìn là thấy). Cấp cao: vật nhiễu trùng màu HOẶC trùng hình.
 import { pick, shuffle, COLORS } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -20,7 +21,7 @@ export const findGame = {
   ].map((l, i) => ({ ...l, responseMs: 2600 + l.n * 170 - (i >= 8 ? 800 : 0) })),
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const target = { shape: pick(s.rnd, SH), color: pick(s.rnd, COLS).hex };
     const present = s.rnd() < 0.5;
     const items = [];

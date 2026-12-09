@@ -1,4 +1,5 @@
 // Logic Ghép Tiếng Thành Từ: cho một tiếng, chọn tiếng ghép vào để thành từ có nghĩa.
+import { levelCfg } from '../../core/engine.js';
 // Mỗi mục có 3 tiếng sai chọn tay sẵn (ghép vào không thành từ) để tránh trường hợp "sai mà vẫn đúng".
 import { VI, tr } from '../../core/i18n.js';
 
@@ -146,7 +147,7 @@ export const syllableGame = {
   init(s) { s.deck = []; },
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     // Rút lần lượt từ bộ đã xáo để không lặp lại từ trong một ván
     if (!s.deck?.length) s.deck = shuffle(WORDS.map((_, i) => i), s.rnd);
     const [first, answer, wrong] = WORDS[s.deck.pop()];

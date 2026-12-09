@@ -1,4 +1,5 @@
 // Logic Shipper Phố Cổ (bài toán lấy–giao hàng): sinh màn, luật di chuyển, giải tối ưu.
+import { levelCfg } from '../../core/engine.js';
 import { tr } from '../../core/i18n.js';
 // Luật: mỗi đoạn đường tốn 1 xăng. Đi qua quán thì tự lấy hàng (nếu thùng còn chỗ),
 // đi qua đúng nhà thì tự giao. Hàm arrive() dùng chung cho cả game lẫn bộ giải.
@@ -29,7 +30,7 @@ export const shipperGame = {
   ],
 
   makeTrial(s) {
-    const cfg = this.levels[s.level - 1];
+    const cfg = levelCfg(this, s);
     const puzzle = generatePuzzle(cfg, s.rnd, s.level >= 5);
     return { puzzle, needsAnswer: true, prompt: tr('🛵 Pick up 📦, deliver 🏠', '🛵 Lấy 📦 rồi giao 🏠') };
   },

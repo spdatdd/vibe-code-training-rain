@@ -175,6 +175,17 @@ export class ScaleScene extends BaseScene {
     await new Promise((r) => setTimeout(r, ok ? 250 : 700));
   }
 
+  // Chạm gần đĩa cân nào → 'left' | 'right'; chạm xa cả hai (giữa, nền) thì bỏ qua
+  sideAt(x, y) {
+    const w = this.renderer.domElement.getBoundingClientRect().width;
+    const d = this.pans.map((p) => {
+      const s = this.toScreen(p.getWorldPosition(new THREE.Vector3()));
+      return Math.hypot(s.x - x, s.y - y);
+    });
+    const i = d[0] <= d[1] ? 0 : 1;
+    return d[i] < w * 0.3 ? (i ? 'right' : 'left') : null;
+  }
+
   clear() {
     for (const pan of this.pans) pan.userData.load.clear();
     this.sums.forEach((p) => { p.visible = false; });

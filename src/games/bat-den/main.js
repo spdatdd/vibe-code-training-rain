@@ -31,4 +31,11 @@ function draw(g, W, H, t) {
   }
 }
 
-bootGame(boardGame({ ...lampGame, draw }));
+// Chạm thẳng vào bóng đèn (cả cột của bóng, kể cả số bên dưới)
+function tapValue(t, x, y, W, H) {
+  const cells = row(t.n, { y: H * 0.12, w: W * 0.9, h: H * 0.62, W, gap: 0.3 });
+  const c = cells.find((c) => Math.abs(x - c.cx) <= c.w * 0.65);
+  return c && y > H * 0.08 ? c.i : null;
+}
+
+bootGame(boardGame({ ...lampGame, draw, tapValue }));
