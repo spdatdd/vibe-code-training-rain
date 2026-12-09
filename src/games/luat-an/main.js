@@ -1,4 +1,4 @@
-// Điểm vào Luật Bí Mật.
+// Điểm vào Xếp Thẻ Theo Luật.
 import { bootGame } from '../../core/runner.js';
 import { boardGame } from '../../core/board.js';
 import { rr, shape, txt } from '../../core/draw2d.js';

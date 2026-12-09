@@ -1,4 +1,4 @@
-// Logic Luật Bí Mật (kiểu phân loại thẻ Wisconsin): xếp thẻ mới vào 1 trong 3 thẻ mẫu theo một luật ẩn
+// Logic Xếp Thẻ Theo Luật (kiểu phân loại thẻ Wisconsin): xếp thẻ mới vào 1 trong 3 thẻ mẫu theo một luật
 // (màu, hình hoặc số lượng). Luật hiện trên bảng; sau vài lần đúng liên tiếp luật đổi (chữ luật đổi theo).
 import { shuffle, COLORS } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
@@ -13,7 +13,7 @@ export const DIM_NAME = { color: tr('COLOR', 'MÀU'), shape: tr('SHAPE', 'HÌNH'
 
 export const ruleGame = {
   key: 'luat-an',
-  title: tr('Secret Rule', 'Luật Ẩn'),
+  title: tr('Sort by Rule', 'Xếp Thẻ Theo Luật'),
   howto: [
     tr('Put each new card under one of the <b>three cards</b> on top: press 1, 2 or 3.', 'Xếp mỗi thẻ mới vào dưới một trong <b>ba thẻ</b> phía trên: bấm 1, 2 hoặc 3.'),
     tr('Follow the <b>rule</b> shown on the board: match by color, by shape, or by how many.', 'Làm theo <b>luật</b> ghi trên bảng: ghép theo màu, theo hình, hoặc theo số lượng.'),

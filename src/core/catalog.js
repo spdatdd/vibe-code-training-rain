@@ -152,9 +152,9 @@ const GAMES_EN = [
     tips: ['Read the sign at the top before looking at the numbers.', 'For "Bigger number", say the two numbers in your head.', 'Big print is a trap when the sign says 🔢.'],
   },
   {
-    key: 'luat-an', short: 'Secret', title: 'Secret Rule', skill: 'Flexibility', color: '#455a64', levels: 10,
+    key: 'luat-an', short: 'Sort', title: 'Sort by Rule', skill: 'Flexibility', color: '#455a64', levels: 10,
     icon: svg('<rect x="6" y="8" width="16" height="22" rx="3" fill="#fff"/><rect x="24" y="8" width="16" height="22" rx="3" fill="#fff"/><rect x="42" y="8" width="16" height="22" rx="3" fill="#fff"/><circle cx="14" cy="19" r="4" fill="#e53935"/><path d="M32 13l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4Z" fill="#1e88e5"/><path d="M50 14l5 9h-10Z" fill="#43a047"/><text x="32" y="56" font-size="22" font-weight="700" text-anchor="middle" fill="#ffd54f" font-family="Arial">?</text>'),
-    tips: ['Stick with a rule while you keep getting ✓.', 'After a ✗, switch to a different rule: color, shape or number.', 'Remember which rules you already tried.'],
+    tips: ['Read the rule on the board before each card.', 'When it turns orange, the rule has just changed.', 'Look only at the part the rule asks for: color, shape or number.'],
   },
   {
     key: 'chi-huong', short: 'Point', title: 'Point or Place', skill: 'Flexibility', color: '#1565c0', levels: 10,
@@ -256,7 +256,7 @@ const VI_TEXT = {
   'dem-hat': ['Đếm Hạt', 'Đếm Hạt Cườm', ['Chỉ đếm hạt đỏ, đếm thầm: "một… hai…".', 'Bỏ qua hạt cam và hạt hồng: chúng không phải màu đỏ.', 'Gõ nhẹ chân mỗi khi thấy hạt đỏ để khỏi quên.']],
   'doi-khac': ['Đổi Khác', 'Cái Gì Đã Đổi?', ['"Chụp ảnh" cả bảng trong đầu.', 'Đếm số hình: nếu số lượng đổi là có hình mất hoặc thêm.', 'Nhớ màu theo nhóm: "hai hình đỏ ở trên".']],
   'so-lon': ['Số Lớn', 'Số Lớn hay Chữ To', ['Đọc dấu hiệu ở trên trước khi nhìn số.', 'Khi hỏi "số lớn hơn", đọc thầm hai số.', 'Chữ in to là cái bẫy khi dấu hiệu là 🔢.']],
-  'luat-an': ['Luật Ẩn', 'Đoán Luật Ẩn', ['Còn được ✓ thì cứ giữ luật đang dùng.', 'Bị ✗ thì đổi sang luật khác: màu, hình hoặc số lượng.', 'Nhớ những luật đã thử rồi.']],
+  'luat-an': ['Xếp Thẻ', 'Xếp Thẻ Theo Luật', ['Nhìn luật trên bảng trước mỗi thẻ.', 'Chữ luật chuyển màu cam là luật vừa đổi.', 'Chỉ để ý phần luật hỏi: màu, hình hoặc số lượng.']],
   'chi-huong': ['Chỉ Hướng', 'Hướng hay Vị Trí', ['Xem dấu hiệu trước: 🧭 là hướng, 📍 là bên nào.', 'Khi bên và hướng trùng nhau, hai luật cho cùng đáp án.', 'Chậm lại một chút khi dấu hiệu đổi.']],
   'nguoc-chieu': ['Ngược', 'Ngày Ngược Chiều', ['Xanh lá là "giống", cam là "ngược lại".', 'Gặp khung cam, nghĩ "lật ngược" trước khi bấm.', 'Để tay sẵn trên tất cả các nút mũi tên.']],
   'truot-o': ['Trượt Ô', 'Trượt Ô Số', ['Xếp hàng trên cùng trước, rồi tới phần còn lại.', 'Ô có viền xanh là đã đúng chỗ.', 'Đưa ô trống vòng quanh một ô để dời nó tới chỗ muốn.']],
