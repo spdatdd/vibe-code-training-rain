@@ -123,7 +123,7 @@ App có 14 game và 7 kỹ năng: thêm 🔢 Toán và 📖 Ngôn ngữ (catalog
 
 ## Chuyển sang tiếng Anh (07/12/2026)
 - Toàn bộ chữ người chơi nhìn thấy (trang chủ, Tiến bộ, Cài đặt, khung game, 14 game) đã chuyển sang tiếng Anh; `lang="en"`.
-- Bản tiếng Việt trước khi chuyển được sao lưu ở `backup-vi/` (src, games, *.html, style.css, note.md).
+- Bản tiếng Việt trước khi chuyển (thư mục `backup-vi/`) đã xoá khỏi repo; xem lại bằng `git show 5c7b0ab:backup-vi/<file>`.
 - Chú thích trong code vẫn là tiếng Việt. Tên file / key game / khoá localStorage giữ nguyên nên điểm cũ không mất.
 - Thối Tiền → "Making Change": tính bằng cent (đô la Mỹ), fmt 1550 → "$15.50"; tờ $10/$20/$50/$100; cấp 8 lẻ 25 cent.
 - Cân Đĩa → "Balance Scale": "ký" → "kg".
@@ -136,7 +136,7 @@ App có 14 game và 7 kỹ năng: thêm 🔢 Toán và 📖 Ngôn ngữ (catalog
 
 ## Model Meshy đợt 2 (07/12/2026)
 - 4 model mới (tools/models.json, tạo bằng `node tools\meshy-gen.mjs <ten>`, tốn 60 credit, còn 161): bao-gao (bao tải), ban-go (bàn gỗ), may-tinh-tien (máy tính tiền), chau-cay (chậu cây).
-- Nén: `npx @gltf-transform/cli resize assets/models/raw/<ten>.glb assets/models/<ten>.glb --width 512 --height 512`.
+- Nén: `npx @gltf-transform/cli resize assets/models/raw/<ten>.glb assets/models/<ten>.glb --width 512 --height 512`. (Thư mục `assets/models/raw/` đã xoá khỏi repo 2026-12-10 và nằm trong .gitignore; lấy lại file gốc bằng `git checkout 5c7b0ab -- assets/models/raw`. Thiếu raw thì meshy-gen/meshy-rig sẽ tải lại và tốn credit.)
 - src/core/models.js thêm `fitModel(name, { w|h, top|bottom, x, z })`: thay khối dựng sẵn bằng model mà giữ đúng chỗ; null nếu thiếu model → cảnh dùng khối cũ.
 - Cân Đĩa: bàn gỗ + bao tải cao 1.2 có nhãn số kg. Thẻ Bài: bàn gỗ + 2 chậu cây. Ghép Từ: bàn gỗ. Thối Tiền: máy tính tiền góc phải quầy.
 - Không thay: thẻ bài, cuốn thư, biển chữ, gạch hoa, miếng gỗ chữ (chữ/hình thay đổi khi chơi). Màu hay Chữ không thêm cây/vật màu để không gây nhiễu màu.
