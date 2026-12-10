@@ -13,7 +13,8 @@ android {
     defaultConfig {
         applicationId "com.renluyennao.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        // Google Play cần versionCode tăng dần mỗi lần tải lên: Colab truyền VERSION_CODE (yyMMddHH)
+        versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -31,15 +32,25 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // Khoá tải lên Google Play (KHÔNG để trong repo; Colab giữ trên Drive). Chỉ dùng khi có biến môi trường.
+        if (System.getenv('UPLOAD_KEYSTORE')) {
+            upload {
+                storeFile file(System.getenv('UPLOAD_KEYSTORE'))
+                storePassword System.getenv('UPLOAD_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('UPLOAD_KEY_ALIAS') ?: 'upload'
+                keyPassword System.getenv('UPLOAD_KEYSTORE_PASSWORD')
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         // Bản phát hành: R8 thu gọn code + bỏ tài nguyên không dùng (APK nhỏ hơn bản debug nhiều).
-        // Ký bằng debug.keystore để SHA-1 giống bản debug → Đăng nhập Google (Firebase) vẫn chạy.
+        // Có UPLOAD_KEYSTORE → ký bằng khoá tải lên (tệp AAB gửi Google Play).
+        // Không có → ký bằng debug.keystore để SHA-1 giống bản debug (APK cài thử, Đăng nhập Google vẫn chạy).
         release {
-            signingConfig signingConfigs.debug
+            signingConfig System.getenv('UPLOAD_KEYSTORE') ? signingConfigs.upload : signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
