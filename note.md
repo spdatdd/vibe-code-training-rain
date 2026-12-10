@@ -141,7 +141,7 @@ App có 14 game và 7 kỹ năng: thêm 🔢 Toán và 📖 Ngôn ngữ (catalog
 - Cân Đĩa: bàn gỗ + bao tải cao 1.2 có nhãn số kg. Thẻ Bài: bàn gỗ + 2 chậu cây. Ghép Từ: bàn gỗ. Thối Tiền: máy tính tiền góc phải quầy.
 - Không thay: thẻ bài, cuốn thư, biển chữ, gạch hoa, miếng gỗ chữ (chữ/hình thay đổi khi chơi). Màu hay Chữ không thêm cây/vật màu để không gây nhiễu màu.
 
-## Người Meshy cho Chợ Phiên (Market Faces)
+## Người Meshy cho Chợ Phiên (Market Regulars, trước là Market Faces)
 - 4 model: nguoi-nonla, nguoi-mu, nguoi-toc-den, nguoi-toc-bac (mỗi kiểu mũ/tóc một model), 60 credit, còn 101.
 - Áo được tạo màu vàng chanh; `recolorShirt` trong cho-phien/scene.js dùng shader thay vùng vàng-xanh bằng màu áo của người (6 màu SHIRTS).
 - Thiếu model thì makePerson tự dựng khối như cũ. Lời nói đổi thành "Buys: ...". Có `#debug` → window.__scene.

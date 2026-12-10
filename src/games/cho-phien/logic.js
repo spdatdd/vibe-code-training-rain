@@ -41,7 +41,7 @@ function options(correct, inRound, pool, rnd) {
 
 export const marketGame = {
   key: 'cho-phien',
-  title: tr('Market Faces', 'Chợ Phiên'),
+  title: tr('Market Regulars', 'Chợ Phiên'),
   subtitle: tr('Trains memory · 12 questions, no timer', 'Rèn luyện trí nhớ · 12 câu hỏi, không tính giờ'),
   howto: [
     tr('A few regular customers stop by; each tells you their name and what they usually buy.', 'Vài người khách quen ghé quầy, mỗi người nói tên và món hay mua.'),

@@ -36,7 +36,7 @@ const GAMES_EN = [
     tips: ["Don't count each bird; see which branch looks fuller.", "Look at the space between the branches to see both at once.", "At high levels they differ by just 1 bird: trust your first feeling."],
   },
   {
-    key: 'cho-phien', short: 'Market', title: 'Market Faces', skill: 'Memory', color: '#ad1457', levels: 10,
+    key: 'cho-phien', short: 'Market', title: 'Market Regulars', skill: 'Memory', color: '#ad1457', levels: 10,
     icon: svg('<path d="M8 22h48l-4-10H12Z" fill="#2e7d32"/><rect x="12" y="22" width="40" height="26" fill="#f3e9d6"/><circle cx="32" cy="34" r="7" fill="#f1c27d"/><path d="M22 52c0-8 20-8 20 0Z" fill="#d32f2f"/>'),
     tips: ["Link the name with the shirt color: \"Mary in red\".", "Picture the person holding what they usually buy.", "Repeat the name and item once before pressing Next."],
   },

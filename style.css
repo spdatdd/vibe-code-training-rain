@@ -575,3 +575,12 @@ html.fs-xl .home, html.fs-lg .home {
   padding-left: calc(10px + var(--sa-left));
   padding-right: calc(10px + var(--sa-right));
 }
+
+/* Giấy phép & ghi công (Cài đặt) */
+.credits summary { cursor: pointer; font-size: 20px; font-weight: 600; min-height: 48px; display: flex; align-items: center; gap: 8px; }
+.credits h3 { font-size: 18px; margin: 16px 0 6px; }
+.credits p, .credits li { color: var(--ink2); font-size: 16px; line-height: 1.5; }
+.credits ul { padding-left: 20px; margin: 0; }
+.credits .lic-text { margin-top: 10px; }
+.credits .lic-text summary { font-size: 16px; font-weight: 500; min-height: 40px; }
+.credits .lic-text p { font-size: 13px; }
