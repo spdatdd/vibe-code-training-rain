@@ -1,5 +1,4 @@
 .env
-tools/meshy-tasks.json
 .claude/settings.local.json
 node_modules/
 www/

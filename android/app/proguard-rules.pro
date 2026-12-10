@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Capacitor gọi plugin qua tên lớp/phản chiếu: giữ nguyên lõi Capacitor và plugin Firebase
+-keep class com.getcapacitor.** { *; }
+-keep class io.capawesome.capacitorjs.plugins.** { *; }
+-dontwarn com.getcapacitor.**
+-dontwarn io.capawesome.capacitorjs.plugins.**

@@ -36,8 +36,12 @@ android {
         debug {
             signingConfig signingConfigs.debug
         }
+        // Bản phát hành: R8 thu gọn code + bỏ tài nguyên không dùng (APK nhỏ hơn bản debug nhiều).
+        // Ký bằng debug.keystore để SHA-1 giống bản debug → Đăng nhập Google (Firebase) vẫn chạy.
         release {
+            signingConfig signingConfigs.debug
             minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

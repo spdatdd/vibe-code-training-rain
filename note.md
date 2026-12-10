@@ -145,7 +145,7 @@ App có 14 game và 7 kỹ năng: thêm 🔢 Toán và 📖 Ngôn ngữ (catalog
 - 4 model: nguoi-nonla, nguoi-mu, nguoi-toc-den, nguoi-toc-bac (mỗi kiểu mũ/tóc một model), 60 credit, còn 101.
 - Áo được tạo màu vàng chanh; `recolorShirt` trong cho-phien/scene.js dùng shader thay vùng vàng-xanh bằng màu áo của người (6 màu SHIRTS).
 - Thiếu model thì makePerson tự dựng khối như cũ. Lời nói đổi thành "Buys: ...". Có `#debug` → window.__scene.
-- Đi bộ: 4 người đã gắn xương bằng `node tools/meshy-rig.mjs <ten...>` (5 credit/model, cần "taskId" trong tools/models.json; còn 81 credit). File gốc raw/<ten>-walk.glb, nén thành assets/models/<ten>.glb.
+- Đi bộ: 4 người đã gắn xương bằng `node tools/meshy-rig.mjs <ten...>` (5 credit/model, cần "taskId" trong tools/models.json; còn 81 credit). File gốc raw/<ten>-walk.glb, nén thành assets/models/<ten>.glb. (Đã xoá tools meshy-gen/meshy-rig/models.json 2026-12-10; lấy lại bằng `git checkout 5d7a28e -- tools/meshy-gen.mjs tools/meshy-rig.mjs tools/models.json`.)
 - models.js: model có xương được sao bằng SkeletonUtils; `getClips(ten)` trả clip hoạt ảnh. Chợ Phiên dùng AnimationMixer: khách bước vào (1,5 giây), chậm dần, quay mặt ra; lúc đi thì quay trái bước ra. Đứng yên = trọng số clip 0 (tư thế gốc).
 - Sửa lỗi trượt chân: vị trí đi theo `walkPath` (tăng tốc → đi đều 5 đơn vị/giây → giảm tốc), tốc độ phát clip = vận tốc / tốc độ bước. Tốc độ bước đo tự động cho từng model (`measureStride`, mũi chân lúc chạm đất). Đo lại: chân trụ trượt ~0.15 đv/s so với 0.5–18 trước đó.
 
@@ -189,7 +189,8 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
   - Vào nền: bấm Dừng ván đang chơi + `webView.onPause()/pauseTimers()` (dừng vẽ, hẹn giờ, âm thanh); quay lại vẫn ở màn Tạm dừng.
   - Nút Back: đang chơi → tạm dừng; trang chủ → hộp thoại "Thoát ứng dụng?" (theo ngôn ngữ trong Cài đặt); trang khác → quay lại.
 - Icon: nguồn ở `assets/icon/` (art.svg.part). `python assets/icon/build-icon.py` vẽ lại PNG bằng Chrome rồi tạo mipmap + splash; `--android-only` chỉ tạo mipmap + splash từ PNG có sẵn (notebook Colab chạy bước này trước khi build). Web dùng `icon.svg`/`icon-512.png` (favicon, tiêu đề trang chủ, màn chờ game).
-- Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android\app\build\outputs\apk\debug\app-debug.apk`. Hoặc `npm run open` rồi Build > Build APK.
+- Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android/app/build/outputs/apk/release/app-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký bằng debug.keystore nên SHA-1 không đổi). Hoặc `npm run open` rồi Build > Build APK.
+eleasepp-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký bằng debug.keystore nên SHA-1 không đổi). Hoặc `npm run open` rồi Build > Build APK.
 
 ## Đăng nhập Google + đồng bộ tiến trình (08/12/2026)
 - Plugin `@capacitor-firebase/authentication` + `firestore` 8.7 (dùng được với Capacitor 9). `android/variables.gradle`: `rgcfaIncludeGoogle = true`.
@@ -201,5 +202,6 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
 - Cài đặt: thẻ "☁️ Tài khoản Google & đồng bộ" (đăng nhập, avatar/tên/email, lần đồng bộ cuối, Đồng bộ ngay, Đăng xuất).
 - `firestore.rules` + `firebase.json`: chỉ chủ tài khoản đọc/ghi. Dùng chung project với app khác → chỉ chép khối `match /brainTraining`.
 - Build: `tools/build.mjs` (esbuild, danh sách game lấy từ games/*.html) thay vòng for trong build.cmd; `npm run build`. `package.json` có `"type": "module"`.
+- 2026-12-10: Three.js đóng riêng một lần vào `dist/three.js` (gán `window.__three`), gói game trỏ tới đó thay vì nhúng lại (plugin `shared-three` trong tools/build.mjs). `dist/` từ 44 MB còn 14 MB. Mỗi `games/<key>.html` phải có `<script src="../dist/three.js">` trước gói game; game mới import thêm module trong `lib/` thì thêm vào `SHARED`.
 - `build_apk_colab.ipynb`: clone repo `spdatdd/vibe-code-training-rain`, cài SDK theo variables.gradle, giữ `debug.keystore` trên Drive (`MyDrive/ren-luyen-nao/`) để SHA-1 cố định, lấy `google-services.json` từ repo/Drive/tải lên.
 - Cần làm trên Firebase Console: app Android `com.renluyennao.app`, bật Google sign-in, thêm SHA-1, tải `google-services.json`, tạo Firestore + publish rules.

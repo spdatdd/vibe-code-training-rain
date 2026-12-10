@@ -8,7 +8,7 @@
     "build": "node tools/build.mjs",
     "www": "node tools/copy-www.mjs",
     "sync": "npm run build && node tools/copy-www.mjs && npx cap sync android",
-    "apk": "npm run sync && cd android && gradlew.bat assembleDebug",
+    "apk": "npm run sync && cd android && gradlew.bat assembleRelease",
     "open": "npx cap open android",
     "test:merge": "node tools/test-merge.mjs"
   },
