@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "456599899916-s335u8746re5e3jkrk27l25a53h29gkb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.renluyennao.app",
+            "certificate_hash": "aaa1eac65dee322300b176c497ece01430c4ca53"
+          }
+        },
+        {
           "client_id": "456599899916-hm55g986eofqb74fjso09rhgfjev4rcu.apps.googleusercontent.com",
           "client_type": 3
         }
