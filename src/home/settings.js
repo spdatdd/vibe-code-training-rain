@@ -2,7 +2,7 @@
 import { tr, LANG, localizeDom } from '../core/i18n.js';
 import { loadSettings, saveSettings, applySettings, DEFAULT_SETTINGS } from '../core/settings.js';
 import { sfx } from '../core/sound.js';
-import { cloud, cloudAvailable, initCloud, onCloudChange, signIn, signOut, syncNow } from '../core/cloud.js';
+import { cloud, cloudAvailable, deleteAccount, initCloud, onCloudChange, signIn, signOut, syncNow } from '../core/cloud.js';
 
 const GROUPS = [
   { key: 'lang', icon: '🌐', title: tr('Language', 'Ngôn ngữ'), opts: [['vi', '<b>VI</b>', 'Tiếng Việt'], ['en', '<b>EN</b>', 'English']] },
@@ -65,10 +65,16 @@ function renderAccount(c) {
     <div class="acc-btns">
       <button id="acc-sync" class="primary" ${c.status === 'syncing' || c.busy ? 'disabled' : ''}>🔄 ${tr('Sync now', 'Đồng bộ ngay')}</button>
       <button id="acc-out" class="ghost" ${c.busy ? 'disabled' : ''}>↩ ${tr('Sign out', 'Đăng xuất')}</button>
-    </div>` + err;
+    </div>
+    <button id="acc-del" class="acc-del" ${c.busy ? 'disabled' : ''}>🗑 ${tr('Delete account & cloud data', 'Xoá tài khoản và dữ liệu trên mạng')}</button>` + err;
   document.getElementById('acc-sync').onclick = () => syncNow();
   document.getElementById('acc-out').onclick = () => {
     if (confirm(tr('Sign out? Your progress stays on this phone.', 'Đăng xuất? Tiến trình vẫn được giữ trên máy này.'))) signOut();
+  };
+  document.getElementById('acc-del').onclick = async () => {
+    if (!confirm(tr('Delete your account and the progress saved online? This cannot be undone. Progress on this phone is kept.',
+      'Xoá tài khoản và tiến trình đã lưu trên mạng? Không thể hoàn tác. Tiến trình trên máy này vẫn được giữ.'))) return;
+    if (await deleteAccount()) alert(tr('Your account and online data have been deleted.', 'Đã xoá tài khoản và dữ liệu trên mạng.'));
   };
 }
 onCloudChange(renderAccount);

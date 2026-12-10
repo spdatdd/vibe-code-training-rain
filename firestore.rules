@@ -27,7 +27,7 @@ service cloud.firestore {
     match /brainTraining/{userId} {
       allow read: if isOwner(userId);
       allow create, update: if isOwner(userId) && isValidDoc(request.resource.data);
-      allow delete: if false;
+      allow delete: if isOwner(userId); // người dùng tự xoá tài khoản trong app
     }
 
     match /{document=**} {

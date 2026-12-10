@@ -177,6 +177,39 @@ export async function signOut() {
   }
 }
 
+// Xoá tài khoản (Google Play yêu cầu): xoá document trên Firestore rồi xoá tài khoản Firebase.
+// Tiến trình trên máy này vẫn giữ (người dùng có thể đặt lại riêng). Firebase đòi đăng nhập gần đây
+// → nếu bị từ chối thì mở lại hộp đăng nhập Google rồi thử lại một lần.
+export async function deleteAccount() {
+  if (cloud.busy || !cloud.user?.uid) return false;
+  clearTimeout(timer);
+  cloud.busy = true;
+  cloud.error = '';
+  notify();
+  try {
+    await running?.catch(() => {});
+    await Store.deleteDocument({ reference: `${COLLECTION}/${cloud.user.uid}` });
+    try {
+      await Auth.deleteUser();
+    } catch (e) {
+      if (!String(e?.message || e).toLowerCase().includes('recent')) throw e;
+      await Auth.signInWithGoogle({ useCredentialManager: false });
+      await Auth.deleteUser();
+    }
+    cloud.user = null;
+    cloud.status = 'idle';
+    cloud.lastSyncAt = 0;
+    saveStore(META_KEY, {});
+    return true;
+  } catch (err) {
+    cloud.error = errText(err);
+    return false;
+  } finally {
+    cloud.busy = false;
+    notify();
+  }
+}
+
 // Gọi 1 lần mỗi trang. sync: đồng bộ ngay nếu đã đăng nhập. merged: chạy khi dữ liệu máy vừa được cập nhật từ cloud.
 export async function initCloud({ sync = false, merged = null } = {}) {
   onMerged = merged;
