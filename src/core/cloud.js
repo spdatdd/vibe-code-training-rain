@@ -38,6 +38,8 @@ export function onCloudChange(fn) {
 const notify = () => listeners.forEach((fn) => fn(cloud));
 
 const syncKeys = () => [...GAMES.map((g) => g.key), 'daily', 'days'];
+const stableJson = (v) => JSON.stringify(v, (_, x) => (x && typeof x === 'object' && !Array.isArray(x)
+  ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
 
 function localProgress() {
   const out = {};
@@ -102,9 +104,10 @@ export function syncNow() {
       const merged = remote ? mergeProgress(local, remote) : local;
       let changed = false;
       for (const [k, v] of Object.entries(merged)) {
-        if (JSON.stringify(v) !== JSON.stringify(local[k])) { saveStore(k, v); changed = true; }
+        if (stableJson(v) !== stableJson(local[k])) { saveStore(k, v); changed = true; }
       }
-      await writeRemote(uid, merged);
+      const needsWrite = remote ? stableJson(merged) !== stableJson(remote) : Object.keys(merged).length > 0;
+      if (needsWrite) await writeRemote(uid, merged);
       cloud.status = 'synced';
       cloud.lastSyncAt = Date.now();
       saveStore(META_KEY, { lastSyncAt: cloud.lastSyncAt });
@@ -177,25 +180,26 @@ export async function signOut() {
   }
 }
 
-// Xoá tài khoản (Google Play yêu cầu): xoá document trên Firestore rồi xoá tài khoản Firebase.
-// Tiến trình trên máy này vẫn giữ (người dùng có thể đặt lại riêng). Firebase đòi đăng nhập gần đây
-// → nếu bị từ chối thì mở lại hộp đăng nhập Google rồi thử lại một lần.
+// Xoá tài khoản (Google Play yêu cầu): xác nhận lại đăng nhập Google đúng tài khoản đang dùng
+// (tránh mất dữ liệu Firestore khi huỷ re-auth hoặc xoá nhầm tài khoản khác), rồi xoá Firestore và Firebase Auth.
+// Tiến trình trên máy này vẫn giữ (người dùng có thể đặt lại riêng).
 export async function deleteAccount() {
   if (cloud.busy || !cloud.user?.uid) return false;
+  const uid = cloud.user.uid;
   clearTimeout(timer);
   cloud.busy = true;
   cloud.error = '';
   notify();
   try {
     await running?.catch(() => {});
-    await Store.deleteDocument({ reference: `${COLLECTION}/${cloud.user.uid}` });
-    try {
-      await Auth.deleteUser();
-    } catch (e) {
-      if (!String(e?.message || e).toLowerCase().includes('recent')) throw e;
-      await Auth.signInWithGoogle({ useCredentialManager: false });
-      await Auth.deleteUser();
+    const res = await Auth.signInWithGoogle({ useCredentialManager: false });
+    const reauthUser = normUser(res?.user);
+    if (!reauthUser || reauthUser.uid !== uid) {
+      if (reauthUser) cloud.user = reauthUser;
+      throw new Error(tr('Please sign in with the same Google account to delete it.', 'Hãy đăng nhập đúng tài khoản Google cần xoá.'));
     }
+    await Store.deleteDocument({ reference: `${COLLECTION}/${uid}` });
+    await Auth.deleteUser();
     cloud.user = null;
     cloud.status = 'idle';
     cloud.lastSyncAt = 0;
