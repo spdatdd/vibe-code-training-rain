@@ -14,6 +14,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "456599899916-19ejbhc9vpo6kuf28ja051r4qndg8r16.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.renluyennao.app",
+            "certificate_hash": "d2e7c1dccb167a4e409dd9339e9b25e17d2cec65"
+          }
+        },
+        {
+          "client_id": "456599899916-2i19r726ea4vh80b8g5aursk726r00dg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.renluyennao.app",
+            "certificate_hash": "9ee7ebd76d82f816032fa2da5b812026aa52e192"
+          }
+        },
+        {
+          "client_id": "456599899916-p5mo1voaf7fgtquegs48vpu3vaaa3h3m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.renluyennao.app",
+            "certificate_hash": "0bb7302ec1a25e55fa9745d70d025fa4423b5685"
+          }
+        },
+        {
           "client_id": "456599899916-s335u8746re5e3jkrk27l25a53h29gkb.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
