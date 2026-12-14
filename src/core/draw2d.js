@@ -1,6 +1,6 @@
 // Hàm vẽ 2D dùng chung cho mặt bảng (canvas): giấy, ô bo góc, chữ, hình cơ bản, lưới ô, kiểm tra chạm.
 
-export const FONT = '"Segoe UI", Roboto, Arial, sans-serif';
+export const FONT = 'system-ui, -apple-system, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif';
 export const EMOJI_FONT = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
 
 // Màu dễ phân biệt (kèm tên tiếng Anh để hiện gợi ý)

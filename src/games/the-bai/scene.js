@@ -21,7 +21,7 @@ function drawCard(c, num, rule) {
     g.fillStyle = '#4caf50';
     for (let x = 0; x < W; x += 36) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x + 18, 0); g.lineTo(x + 36, 60); g.fill(); }
   }
-  g.font = 'bold 380px "Segoe UI", Arial';
+  g.font = 'bold 380px system-ui, -apple-system, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 18; g.strokeStyle = '#2b2118'; g.fillStyle = '#fff';
   g.strokeText(String(num), W / 2, H / 2 + 40);

@@ -136,7 +136,7 @@ export class BaseScene {
   }
 }
 
-export const UI_FONT = '"Segoe UI", Roboto, Arial, sans-serif';
+export const UI_FONT = 'system-ui, -apple-system, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif';
 
 // Mặt phẳng vẽ bằng canvas (chữ, thẻ giá, tờ tiền, cuộn thư...). Kích thước w×h trong cảnh.
 // mesh.userData.draw((g, W, H) => {...}) để vẽ lại. Mặc định không chịu ánh sáng để chữ giữ đúng màu.

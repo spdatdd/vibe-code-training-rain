@@ -30,7 +30,7 @@ function makeLabel(text, bg, fg = '#fff') {
     g.strokeStyle = '#ffffff';
     g.stroke();
     g.fillStyle = f;
-    g.font = 'bold 56px "Segoe UI", Roboto, Arial, sans-serif';
+    g.font = 'bold 56px system-ui, -apple-system, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(t, 128, 60);

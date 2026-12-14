@@ -17,7 +17,7 @@ function drawText(canvas, word, color) {
   g.fillStyle = SIGN_BG;
   g.fillRect(0, 0, canvas.width, canvas.height);
   if (!word) return;
-  g.font = 'bold 230px "Segoe UI", Roboto, Arial, sans-serif';
+  g.font = 'bold 230px system-ui, -apple-system, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   // Bóng mờ trung tính giúp chữ vàng dễ đọc, áp dụng như nhau cho mọi màu
