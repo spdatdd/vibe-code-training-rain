@@ -6,6 +6,7 @@ import { loadStore } from '../core/store.js';
 
 import { applySettings } from '../core/settings.js';
 import { initCloud } from '../core/cloud.js';
+import { setupBanner } from '../core/ads.js';
 
 const $ = (id) => document.getElementById(id);
 applySettings();
@@ -49,3 +50,4 @@ function renderWeeks() {
 renderSkills();
 renderWeeks();
 initCloud({ sync: true, merged: () => { renderSkills(); renderWeeks(); } });
+setupBanner(); // banner AdMob dưới thanh tab (chỉ trong app Android)

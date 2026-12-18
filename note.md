@@ -1,4 +1,4 @@
-# App rèn luyện não – bản web (Three.js)
+﻿# App rèn luyện não – bản web (Three.js)
 
 Người dùng: người lớn tuổi. Mở `index.html` (nhấp đúp) để chọn game; chạy offline.
 
@@ -192,7 +192,12 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
 - Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android/app/build/outputs/apk/release/app-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký bằng debug.keystore nên SHA-1 không đổi). Hoặc `npm run open` rồi Build > Build APK.
 eleasepp-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký bằng debug.keystore nên SHA-1 không đổi). Hoặc `npm run open` rồi Build > Build APK.
 
-## Đăng nhập Google + đồng bộ tiến trình (08/12/2026)
+## Khoá game trả phí + Google web (17/12/2026)
+- `src/core/premium.js`: mỗi kỹ năng mở 2 trò đầu (FREE), còn lại `isLocked()` → thẻ có 🔒 (nút `button.tile.locked`), chạm mở `showPaywall()` (bảng 99.000đ/tháng + nền tối `.paywall-back`). Trạng thái mua lưu `store('premium').active`; nút Đăng ký chưa nối Google Play Billing nên mới báo "chưa kết nối". Bài tập hôm nay/`daily` vẫn dùng mọi game.
+- Trang chủ tiêu đề nhóm ghi "· mở 2/N"; CSS thẻ khoá + bảng thanh toán ở cuối `style.css`.
+- `src/core/googleWeb.js` + `google-web-client.json` (clientId Web, để trống = chỉ hiện hướng dẫn): trang Cài đặt bản web có thẻ "Tài khoản Google" (Google Identity Services, lưu `store('google-user')` trên máy); app Android vẫn dùng thẻ Firebase cũ.
+
+
 - Plugin `@capacitor-firebase/authentication` + `firestore` 8.7 (dùng được với Capacitor 9). `android/variables.gradle`: `rgcfaIncludeGoogle = true`.
 - `src/core/cloud.js`: gọi plugin native bằng `registerPlugin` (không kéo Firebase Web SDK vào bundle). Chỉ chạy trong app Android; trên trình duyệt thẻ tài khoản ẩn, app vẫn offline như cũ.
   - Document `brainTraining/{uid}` = { email, displayName, progress, updatedAt }; progress = mọi khoá game + `daily` + `days` (bỏ tiền tố `ren-luyen-nao:`). Cài đặt không đồng bộ (mỗi máy một kiểu).
@@ -206,3 +211,6 @@ eleasepp-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký b�
 - `build_apk_colab.ipynb`: clone repo `spdatdd/vibe-code-training-rain`, cài SDK theo variables.gradle, giữ `debug.keystore` trên Drive (`MyDrive/ren-luyen-nao/`) để SHA-1 cố định, lấy `google-services.json` từ repo/Drive/tải lên.
 - 2026-12-10: Google Play: đã tạo ứng dụng "Rèn luyện não" (com.renluyennao.app, Trò chơi, miễn phí) trên Play Console. Colab bước 3b tạo/lấy khoá tải lên `MyDrive/ren-luyen-nao/upload.jks` (alias `upload`, mật khẩu nhập bằng getpass, không lưu ở đâu) rồi bước 4 build thêm `RenLuyenNao.aab` (`bundleRelease`, ký bằng khoá tải lên qua biến UPLOAD_KEYSTORE/UPLOAD_KEYSTORE_PASSWORD). APK vẫn ký bằng debug.keystore để cài thử. `versionCode` lấy từ VERSION_CODE (yyMMddHH lúc build). Sau khi bật Play App Signing: thêm SHA-1 của khoá ký ứng dụng (Play Console → Kiểm tra tính toàn vẹn) vào Firebase, nếu không Đăng nhập Google lỗi trên bản tải từ Play.
 - Cần làm trên Firebase Console: app Android `com.renluyennao.app`, bật Google sign-in, thêm SHA-1, tải `google-services.json`, tạo Firestore + publish rules.
+cách
+
+- 2026-12-17: AdMob: `src/core/ads.js` (banner thích ứng dưới thanh tab ở index/tien-bo/cai-dat; interstitial sau khi xong ván, cách nhau ít nhất 90 giây; chỉ chạy app Android, web không làm gì). Plugin `@capacitor-community/admob` 9.1 + SDK `ads-mobile-sdk` 1.7. App ID tạm dùng mã TEST trong `android/app/src/main/AndroidManifest.xml` (meta-data com.google.android.gms.ads.APPLICATION_ID) - thay mã thật rồi đổi `initializeForTesting:false` trong `src/core/ads.js`. CSS: `body.has-banner` nâng thanh tab bằng biến `--ad-offset`. Trang chơi game ẩn banner (`setupBanner(true)`).

@@ -23,5 +23,7 @@
 # Capacitor gọi plugin qua tên lớp/phản chiếu: giữ nguyên lõi Capacitor và plugin Firebase
 -keep class com.getcapacitor.** { *; }
 -keep class io.capawesome.capacitorjs.plugins.** { *; }
+-keep class com.getcapacitor.community.admob.** { *; }
 -dontwarn com.getcapacitor.**
 -dontwarn io.capawesome.capacitorjs.plugins.**
+-dontwarn com.getcapacitor.community.admob.**

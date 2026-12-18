@@ -276,6 +276,14 @@ a.tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; bord
 .tabbar a .ti { font-size: 28px; line-height: 1; }
 .tabbar a.active { background: rgba(10,108,255,.14); color: var(--blue-d); }
 
+/* AdMob: banner dính đáy màn hình (chỉ trong app Android). sizeChanged đặt --ad-offset
+   bằng chiều cao banner để thanh tab và nội dung không bị che. */
+body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px)); }
+@media (max-width: 560px) {
+  body.has-banner .tabbar a { min-width: 76px; padding: 8px 10px; }
+  body.has-banner .tabbar a span:not(.ti) { font-size: 13px; }
+}
+
 /* Tiến bộ */
 .skill-row { border-bottom: 1px solid rgba(0,0,0,.06); }
 .skill-row .app-icon { width: 56px; height: 56px; }
@@ -534,6 +542,25 @@ html.hc .group { background: #fff; border: 2px solid #000; border-left-width: 6p
 .account .acc-btns button { flex: 1 1 160px; min-height: 56px; font-size: 20px; }
 .account #acc-in { width: 100%; }
 .account .acc-del { width: 100%; margin-top: 12px; min-height: 52px; font-size: 18px; background: transparent; color: #b3261e; border: 1px solid rgba(179,38,30,.35); }
+
+/* Thẻ trò chơi thuộc gói trả phí: ổ khoá góc phải, hình hơi mờ, chạm mở bảng thanh toán */
+button.tile { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+button.tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; border-radius: 24px; }
+.tile.locked .app-icon { filter: grayscale(.55) drop-shadow(0 8px 14px rgba(0,0,0,.14)); opacity: .8; }
+.tile .lock { position: absolute; top: -4px; right: calc(50% - 52px); width: 34px; height: 34px;
+  border-radius: 50%; display: grid; place-items: center; font-size: 18px;
+  background: rgba(20,16,40,.82); color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.28); }
+button.tile:active .app-icon { transform: scale(.9); }
+
+/* Bảng thanh toán 99.000đ/tháng (premium.js) */
+.paywall { text-align: center; z-index: 60; }
+.paywall-back { position: fixed; inset: 0; background: rgba(20,16,40,.45); z-index: 55; backdrop-filter: blur(2px); }
+.paywall .sub { margin: 6px 0 14px; }
+.paywall .pay-price { font-size: 46px; font-weight: 800; color: var(--blue-d); margin: 4px 0 12px; line-height: 1.1; }
+.paywall .pay-price small { font-size: 20px; font-weight: 600; color: var(--ink2); }
+.paywall .pay-list { text-align: left; margin: 0 auto 14px; padding-left: 1.2em; font-size: 19px; line-height: 1.5; }
+.paywall .row { display: flex; gap: 12px; }
+.paywall .row button { flex: 1; }
 
 /* Icon app cạnh tiêu đề trang chủ */
 .brand-icon { width: 1.25em; height: 1.25em; vertical-align: -.22em; border-radius: 22%; box-shadow: 0 6px 16px rgba(40, 30, 120, .25); }

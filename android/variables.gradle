@@ -15,4 +15,8 @@ ext {
     cordovaAndroidVersion = '15.1.0'
     // Google Sign-In cho @capacitor-firebase/authentication (cả đường dự phòng không dùng Credential Manager)
     rgcfaIncludeGoogle = true
+    // Phiên bản SDK Google Mobile Ads mới (plugin @capacitor-community/admob 9.x tự thêm dependency,
+    // khai báo ở đây để ghim bản và cho Colab cài đúng)
+    mobileAdsNextGenVersion = '1.7.0'
+    userMessagingPlatformVersion = '4.0.0'
 }

@@ -3,6 +3,8 @@ import { tr, LANG, localizeDom } from '../core/i18n.js';
 import { loadSettings, saveSettings, applySettings, DEFAULT_SETTINGS } from '../core/settings.js';
 import { sfx } from '../core/sound.js';
 import { cloud, cloudAvailable, deleteAccount, initCloud, onCloudChange, signIn, signOut, syncNow } from '../core/cloud.js';
+import { clientId, googleUser, renderGoogleButton, signOutGoogle } from '../core/googleWeb.js';
+import { setupBanner } from '../core/ads.js';
 
 const GROUPS = [
   { key: 'lang', icon: '🌐', title: tr('Language', 'Ngôn ngữ'), opts: [['vi', '<b>VI</b>', 'Tiếng Việt'], ['en', '<b>EN</b>', 'English']] },
@@ -80,3 +82,38 @@ function renderAccount(c) {
 onCloudChange(renderAccount);
 renderAccount(cloud);
 initCloud({ sync: true });
+setupBanner(); // banner AdMob dưới thanh tab (chỉ trong app Android)
+
+// Bản web (không có plugin Firebase): thẻ đăng nhập Google theo Google Identity Services
+const titleG = `<div class="set-title"><span class="set-ico" role="img" aria-hidden="true">☁️</span><span class="set-name">${tr('Google account', 'Tài khoản Google')}</span></div>`;
+function renderGoogleWeb(u) {
+  const box = document.getElementById('account');
+  if (cloudAvailable()) return; // app Android đã có thẻ ở trên
+  box.hidden = false;
+  if (u) {
+    box.innerHTML = titleG + `
+      <div class="acc-user">${u.photoUrl ? `<img src="${esc(u.photoUrl)}" alt="" referrerpolicy="no-referrer">` : '<span class="acc-ava">👤</span>'}
+        <div><b>${esc(u.displayName)}</b><small>${esc(u.email)}</small></div></div>
+      <p class="acc-note">${tr('Signed in on this device.', 'Đã đăng nhập trên máy này.')}</p>
+      <div class="acc-btns"><button id="g-out" class="ghost">↩ ${tr('Sign out', 'Đăng xuất')}</button></div>`;
+    document.getElementById('g-out').onclick = () => {
+      if (confirm(tr('Sign out?', 'Đăng xuất?'))) { signOutGoogle(); renderGoogleWeb(null); }
+    };
+    return;
+  }
+  // Chưa đăng nhập: có mã khách hàng thì nút Google thật, chưa có thì hướng dẫn
+  box.innerHTML = titleG + `<p class="acc-note">${tr('Sign in with Google to keep your progress with your account.',
+    'Đăng nhập Google để gắn tiến trình với tài khoản của bạn.')}</p><div id="gsi-btn"></div>`;
+  clientId().then((id) => {
+    if (!id) {
+      document.getElementById('gsi-btn').innerHTML =
+        `<p class="acc-note">${tr('Google sign-in needs a Web client ID in google-web-client.json (served over http/https).',
+          'Cần điền mã khách hàng OAuth loại Web vào google-web-client.json (mở qua http/https).')}</p>`;
+      return;
+    }
+    renderGoogleButton(document.getElementById('gsi-btn'), id, (u) => renderGoogleWeb(u)).catch(() => {
+      document.getElementById('gsi-btn').innerHTML = `<p class="acc-err">⚠️ ${tr('Could not load Google sign-in.', 'Không tải được đăng nhập Google.')}</p>`;
+    });
+  });
+}
+renderGoogleWeb(googleUser());

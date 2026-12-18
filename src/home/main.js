@@ -6,6 +6,8 @@ import { loadDaily, nextDailyGame, lastDays } from '../core/daily.js';
 
 import { applySettings } from '../core/settings.js';
 import { initCloud } from '../core/cloud.js';
+import { setupBanner } from '../core/ads.js';
+import { isLocked, showPaywall, skillFreeCount } from '../core/premium.js';
 
 const $ = (id) => document.getElementById(id);
 applySettings();
@@ -45,16 +47,27 @@ function renderDaily() {
 function renderCards() {
   const tile = (g) => {
     const best = loadStore(g.key).best || 0;
+    // Trò thuộc gói trả phí: có ổ khoá, chạm vào mở bảng thanh toán thay vì vào trò
+    if (isLocked(g.key)) {
+      return `<button class="tile locked" data-lock="${g.key}" aria-label="${g.title} – ${tr('locked', 'đang khoá')}">
+        ${appIcon(g)}<span class="name">${g.short}</span>
+        <span class="lock" role="img" aria-hidden="true">🔒</span></button>`;
+    }
     return `<a class="tile" href="games/${g.key}.html" aria-label="${g.title}">${appIcon(g)}
       ${best ? `<span class="badge">★ ${best}</span>` : ''}<span class="name">${g.short}</span></a>`;
   };
   const skills = [...new Set(GAMES.map((g) => g.skill))];
   $('cards').innerHTML = skills.map((skill) => {
     const games = GAMES.filter((g) => g.skill === skill);
+    const [free, all] = skillFreeCount(skill);
+    // Nhóm còn trò khoá: tiêu đề ghi "mở 2/6" để người dùng hiểu vì sao có ổ khoá
+    const lockN = free < all ? ` · ${tr('unlocked', 'mở')} ${free}/${all}` : '';
     return `<section class="group" style="--c:${games[0].color}">
-      <h3 class="group-title"><span class="group-ico" aria-hidden="true">${skillIcon(skill)}</span>${skillName(skill)}<span class="group-n" title="${games.length} ${tr('games', 'trò chơi')}">${games.length}</span></h3>
+      <h3 class="group-title"><span class="group-ico" aria-hidden="true">${skillIcon(skill)}</span>${skillName(skill)}${lockN}<span class="group-n" title="${games.length} ${tr('games', 'trò chơi')}">${games.length}</span></h3>
       <div class="grid">${games.map(tile).join('')}</div></section>`;
   }).join('');
+  // Chạm thẻ đang khoá: mở bảng thanh toán
+  $('cards').querySelectorAll('[data-lock]').forEach((b) => { b.onclick = () => showPaywall(b.dataset.lock); });
 }
 
 // Màn chúc mừng khi vừa xong cả bài tập (?xong=1)
@@ -73,3 +86,4 @@ renderCards();
 maybeCongrats();
 // Đã đăng nhập Google: đồng bộ khi mở trang chủ, có dữ liệu mới từ máy khác thì vẽ lại
 initCloud({ sync: true, merged: () => { renderDaily(); renderCards(); } });
+setupBanner(); // banner AdMob dưới thanh tab (chỉ trong app Android)

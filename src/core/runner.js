@@ -2,6 +2,7 @@
 import { createState, judge, summary, levelCfg, subStep, SUB_STEPS, DEFAULTS } from './engine.js';
 import { clock, startClock, wait, waitInput, input } from './clock.js';
 import { loadStore, saveStore, hasWebGL } from './store.js';
+import { preloadInterstitial, setupBanner, showInterstitial } from './ads.js';
 import { sfx } from './sound.js';
 import { gameInfo, appIcon, skillIcon, skillName } from './catalog.js';
 // Tên game theo ngôn ngữ lấy từ catalog
@@ -370,6 +371,7 @@ function finish(game, s, store) {
   $('res-note').innerHTML = note;
   const tips = gameInfo(game.key)?.tips || [];
   $('res-tip').textContent = tips.length ? `💡 ${tips[Math.floor(Math.random() * tips.length)]}` : '';
+  preloadInterstitial(); // nạp sẵn quảng cáo xen giữa cho lần sau
 
   const stats = [
     ['📶⬆', tr('Highest level', 'Cấp cao nhất'), sum.maxLevel, tr('Top level', 'Cấp cao')],
@@ -413,6 +415,15 @@ function bind(game, scene) {
     start();
   };
   $('btn-next').onclick = () => input('next', true);
+  // Rời màn kết quả sang trang khác / chơi lại: hiện quảng cáo xen giữa nếu đã đủ giãn cách
+  $('btn-next-game').addEventListener('click', (e) => {
+    if (!e.currentTarget.href || e.currentTarget.hidden) return; // để trình duyệt xử lý như thường
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    showInterstitial(true).finally(() => { location.href = href; });
+  });
+  $('btn-again').addEventListener('click', () => showInterstitial(), true);
+  setupBanner(true); // trang chơi game: ẩn banner cho đỡ phân tâm
   $('btn-pause').onclick = () => { clock.paused = true; $('screen-pause').hidden = false; sfx.pause(); };
   $('btn-resume').onclick = () => { clock.paused = false; $('screen-pause').hidden = true; sfx.resume(); };
   // Rời tab, khoá màn hình, nghe điện thoại... giữa ván: tự tạm dừng, quay lại bấm "Chơi tiếp"
