@@ -60,13 +60,15 @@ export class SignScene {
     face.position.z = 0.21;
     this.sign.add(frame, face);
     this.sign.position.y = 0.8;
+    // Hai cột đứng hẳn phía sau tầm quét của biển: biển cao 4,6 nên khi lật, mép dưới lùi tới z = -2,3;
+    // cột đứng gần hơn thì sẽ hiện chắn ngang mặt chữ
     for (const x of [-3.6, 3.6]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.35, 5, 0.35), mat(0x6e4524));
-      post.position.set(x, -2.2, -0.3);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.35, 5.5, 0.35), mat(0x6e4524));
+      post.position.set(x, -1.95, -2.8);
       this.scene.add(post);
     }
-    const ground = new THREE.Mesh(new THREE.BoxGeometry(12, 0.3, 3), mat(0xcfc6b5));
-    ground.position.set(0, -4.6, -0.5);
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(14, 0.3, 5), mat(0xcfc6b5));
+    ground.position.set(0, -4.6, -1.5);
     this.scene.add(this.sign, ground);
     drawText(this.canvas, '', '#000');
 
