@@ -2,7 +2,6 @@
 // Không bao giờ làm mất ván đã chơi: lịch sử gộp theo thời điểm, kỷ lục lấy cao nhất.
 
 const HISTORY_MAX = 30; // giống runner.js
-const DAYS_MAX = 400; // giống daily.js
 
 const lastDate = (g) => g?.history?.at(-1)?.date || '';
 
@@ -23,29 +22,12 @@ export function mergeGame(a = {}, b = {}) {
   return out;
 }
 
-// Ngày đã xong bài tập: hợp 2 danh sách
-export function mergeDays(a = {}, b = {}) {
-  const list = [...new Set([...(a.list || []), ...(b.list || [])])].sort().slice(-DAYS_MAX);
-  return { ...a, ...b, list };
-}
-
-// Bài tập hôm nay: lấy ngày mới hơn; cùng ngày thì giữ danh sách game và gộp các game đã xong
-export function mergeDaily(a = {}, b = {}) {
-  if (!a.date) return b;
-  if (!b.date) return a;
-  if (a.date !== b.date) return a.date > b.date ? a : b;
-  // Hai máy có thể đã chọn bộ game khác nhau: giữ bộ đã chơi được nhiều hơn
-  const games = (b.done?.length || 0) > (a.done?.length || 0) || !a.games?.length ? b.games || [] : a.games;
-  const done = games.filter((k) => a.done?.includes(k) || b.done?.includes(k));
-  return { ...b, ...a, games, done };
-}
-
 export function mergeProgress(local = {}, remote = {}) {
   const out = {};
   for (const k of new Set([...Object.keys(local), ...Object.keys(remote)])) {
     const a = local[k], b = remote[k];
     if (!a || !b) { out[k] = a || b; continue; }
-    out[k] = k === 'days' ? mergeDays(a, b) : k === 'daily' ? mergeDaily(a, b) : mergeGame(a, b);
+    out[k] = mergeGame(a, b);
   }
   return out;
 }

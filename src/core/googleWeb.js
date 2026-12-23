@@ -1,5 +1,5 @@
 // Đăng nhập Google trên trình duyệt (Google Identity Services) – chỉ dùng cho trang Cài đặt web.
-// Cần mã khách hàng OAuth loại Web: điền vào google-web-client.json (để trống thì thẻ chỉ hiện hướng dẫn).
+// Cần mã khách hàng OAuth loại Web: điền vào google-web-client.json (để trống thì thẻ ẩn).
 // Tài khoản được lưu trên máy này; đồng bộ tiến trình chỉ có trong app Android (src/core/cloud.js).
 import { loadStore, saveStore } from './store.js';
 

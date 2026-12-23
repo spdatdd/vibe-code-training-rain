@@ -34,6 +34,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // Không nhân thêm cỡ chữ của hệ thống (chữ bị to thêm, tràn màn hình): app có mục Cỡ chữ riêng.
+        bridge.getWebView().getSettings().setTextZoom(100);
         hideSystemBars();
         // Plugin SystemBars của Capacitor áp cấu hình thanh hệ thống bằng tác vụ đẩy vào luồng chính
         // sau onCreate; ẩn lại sau đó để không bị hiện lại.
@@ -117,14 +119,15 @@ public class MainActivity extends BridgeActivity {
         if (hasFocus) hideSystemBars();
     }
 
-    // Vào nền: dừng ván, dừng vẽ/hẹn giờ/âm thanh của WebView. Quay lại: chạy tiếp (ván vẫn ở màn Tạm dừng).
+    // Vào nền: dừng ván, dừng vẽ/âm thanh của WebView. Quay lại: chạy tiếp (ván vẫn ở màn Tạm dừng).
     @Override
     public void onPause() {
         WebView web = bridge != null ? bridge.getWebView() : null;
         if (web != null) {
             web.evaluateJavascript(JS_PAUSE, null);
+            // KHÔNG gọi pauseTimers(): lệnh đó dừng JS của mọi WebView trong app, kể cả quảng cáo toàn màn hình
+            // (nút đóng không hiện, người dùng bị kẹt).
             web.onPause();
-            web.pauseTimers();
         }
         super.onPause();
     }
@@ -134,7 +137,6 @@ public class MainActivity extends BridgeActivity {
         super.onResume();
         WebView web = bridge != null ? bridge.getWebView() : null;
         if (web != null) {
-            web.resumeTimers();
             web.onResume();
         }
         hideSystemBars();

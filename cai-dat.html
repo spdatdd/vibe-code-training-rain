@@ -16,13 +16,17 @@
       <div id="settings"></div>
       <button id="reset" class="ghost small center-btn" aria-label="Reset to defaults" data-vi-label="Về mặc định" title="Reset to defaults">↺ <span data-vi="Mặc định">Defaults</span></button>
     </section>
+    <section id="plan" class="daily glass account"></section>
     <section id="account" class="daily glass account" hidden></section>
     <section class="daily glass credits">
       <details>
         <summary><span class="set-ico" role="img" aria-hidden="true">🔒</span> <span class="set-name" data-vi="Chính sách quyền riêng tư">Privacy policy</span></summary>
         <p data-vi="Khi không đăng nhập, mọi tiến trình và cài đặt chỉ lưu trên điện thoại của bạn.">Without signing in, all progress and settings stay only on your phone.</p>
         <p data-vi="Nếu chọn Đăng nhập Google để đồng bộ, ứng dụng lưu mã người dùng, email, tên hiển thị và tiến trình chơi trên Firebase (Google) qua kết nối mã hoá HTTPS. Chỉ bạn mới đọc và ghi được dữ liệu của mình.">If you choose Google sign-in to sync, the app stores your Firebase user ID, email, display name and game progress on Google Firebase over HTTPS. Only you can read or write your data.</p>
-        <p data-vi="Ứng dụng không quảng cáo, không theo dõi hành vi, không bán hay chia sẻ dữ liệu và không xin quyền vị trí, danh bạ, ảnh, micro hay camera.">The app shows no ads, uses no tracking, does not sell or share your data, and requests no location, contacts, photos, mic or camera permissions.</p>
+        <p data-vi="Ứng dụng Android hiển thị quảng cáo của Google AdMob, trừ khi bạn mua gói mở khoá toàn bộ. Để hiện và đo lường quảng cáo, Google có thể thu thập mã quảng cáo, địa chỉ IP, thông tin thiết bị và tương tác với quảng cáo. Bạn có thể xoá hoặc đặt lại mã quảng cáo trong Cài đặt của điện thoại.">The Android app shows ads from Google AdMob unless you have the unlock-all plan. To show and measure ads, Google may collect the advertising ID, IP address, device information and ad interactions. You can delete or reset the advertising ID in your phone's settings.</p>
+        <p data-vi="Chúng tôi không bán dữ liệu, không gửi tiến trình chơi cho bên quảng cáo và không xin quyền vị trí, danh bạ, ảnh, micro hay camera.">We do not sell your data, do not send game progress to advertisers, and request no location, contacts, photos, mic or camera permissions.</p>
+        <p data-vi="Gói mở khoá toàn bộ do Google Play thu tiền. Ứng dụng chỉ nhận trạng thái gói, không nhận thông tin thẻ của bạn.">The unlock-all plan is billed by Google Play. The app only receives the plan status, never your card details.</p>
+        <button id="ad-privacy" class="ghost small" hidden data-vi="Lựa chọn quyền riêng tư quảng cáo">Ad privacy choices</button>
         <p data-vi="Bạn có thể xoá tài khoản và dữ liệu trên mạng ngay trong mục Tài khoản Google ở trên, hoặc gửi email tới ngod2810@gmail.com (xoá trong vòng 30 ngày). Gỡ ứng dụng sẽ xoá dữ liệu trên điện thoại.">You can delete your account and cloud data in the Google account section above, or email ngod2810@gmail.com (deleted within 30 days). Uninstalling removes local data.</p>
       </details>
     </section>
@@ -37,6 +41,7 @@
           <li><b>three.js</b> · MIT License · Copyright © 2010-2026 three.js authors</li>
           <li><b>Capacitor</b> · MIT License · Copyright © 2017-present Drifty Co.</li>
           <li><b>Capacitor Firebase</b> · Apache License 2.0 · Copyright © Robin Genz</li>
+          <li><b>@capgo/native-purchases</b> · Mozilla Public License 2.0 · github.com/Cap-go/capacitor-native-purchases</li>
           <li><b>Firebase SDK</b> · Apache License 2.0 · Copyright © Google LLC</li>
         </ul>
         <details class="lic-text">
@@ -54,7 +59,7 @@
     </section>
   </main>
   <nav class="tabbar glass">
-    <a href="index.html" aria-label="Today" data-vi-label="Hôm nay" title="Today"><span class="ti">🏠</span><small class="tl"><span data-vi="Hôm nay">Today</span></small></a>
+    <a href="index.html" aria-label="Home" data-vi-label="Trang chủ" title="Home"><span class="ti">🏠</span><small class="tl"><span data-vi="Trang chủ">Home</span></small></a>
     <a href="tien-bo.html" aria-label="Progress" data-vi-label="Tiến bộ" title="Progress"><span class="ti">📈</span><small class="tl"><span data-vi="Tiến bộ">Progress</span></small></a>
     <a href="cai-dat.html" class="active" aria-label="Settings" data-vi-label="Cài đặt" title="Settings"><span class="ti">⚙️</span><small class="tl"><span data-vi="Cài đặt">Settings</span></small></a>
   </nav>

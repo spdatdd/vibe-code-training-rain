@@ -2,19 +2,17 @@
 import { createState, judge, summary, levelCfg, subStep, SUB_STEPS, DEFAULTS } from './engine.js';
 import { clock, startClock, wait, waitInput, input } from './clock.js';
 import { loadStore, saveStore, hasWebGL } from './store.js';
-import { preloadInterstitial, setupBanner, showInterstitial } from './ads.js';
+import { setupBanner } from './ads.js';
 import { sfx } from './sound.js';
 import { gameInfo, appIcon, skillIcon, skillName } from './catalog.js';
 // Tên game theo ngôn ngữ lấy từ catalog
 const titleOf = (game) => gameInfo(game.key)?.title ?? game.title;
 import { applySettings, timeScale, lessMotion } from './settings.js';
-import { loadDaily, markDailyDone, nextDailyGame } from './daily.js';
 import { preloadModels } from './models.js';
 import { tr } from './i18n.js';
+import { briefOf } from './brief.js';
+import { isLocked } from './premium.js';
 import { initCloud, scheduleSync } from './cloud.js';
-
-// Mở từ bài tập hôm nay (trang chủ thêm ?bai-tap=1)
-const isDaily = () => new URLSearchParams(location.search).has('bai-tap');
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -41,10 +39,12 @@ function mountUI(game) {
     ${gameInfo(game.key) ? `<div class="start-icon">${appIcon(gameInfo(game.key))}</div>` : ''}
     <h1>${esc(titleOf(game))}</h1>
     <p class="sub">${subLine(game)}</p>
-    <ol id="howto">${game.howto.map((h) => `<li>${h}</li>`).join('')}</ol>
+    <p id="howto-brief">${briefOf(game.key) || game.howto[0]}</p>
     <p id="start-best" class="sub"></p>
     <button id="btn-start" class="big primary icon-btn" aria-label="${tr("Start", "Bắt đầu")}" title="${tr("Start", "Bắt đầu")}">▶${cap(tr('Start', 'Bắt đầu'))}</button>
     <button id="btn-practice" class="ghost small center-btn" aria-label="${tr("Try an example first", "Xem ví dụ trước")}" title="${tr("Try an example first", "Xem ví dụ trước")}">👀 ${tr("Try it", "Xem thử")}</button>
+    <details class="howto-more"><summary>${tr('How to play', 'Cách chơi')}</summary>
+      <ol id="howto">${game.howto.map((h) => `<li>${h}</li>`).join('')}</ol></details>
   </section>
   <section id="screen-game" hidden>
     <header class="hud glass">
@@ -72,7 +72,6 @@ function mountUI(game) {
     <p id="res-compare" class="sub"></p>
     <p id="res-note" class="note big-emoji"></p>
     <div class="row">
-      <a id="btn-next-game" class="big primary btn-link icon-btn" hidden></a>
       <button id="btn-again" class="big primary icon-btn" aria-label="${tr("Play again", "Chơi lại")}" title="${tr("Play again", "Chơi lại")}">↻${cap(tr('Again', 'Chơi lại'))}</button>
     </div>
     <details class="more"><summary aria-label="${tr("More stats", "Xem thêm chỉ số")}" title="${tr("More stats", "Xem thêm chỉ số")}">📊 ${tr("Details", "Chi tiết")}</summary>
@@ -353,7 +352,7 @@ function finish(game, s, store) {
   const best = Math.max(prevBest, sum.score);
   const history = [...(store.history || []), { date: new Date().toISOString(), ...sum }].slice(-30);
   saveStore(game.key, { ...store, best, nextStartLevel: sum.nextStartLevel, history });
-  scheduleSync(); // đã đăng nhập Google thì gửi kết quả lên cloud (gom sau 1 giây, kể cả bài tập hôm nay)
+  scheduleSync(); // đã đăng nhập Google thì gửi kết quả lên cloud (gom sau 1 giây)
 
   const prev = (store.history || []).at(-1);
   countUp($('res-score'), sum.score);
@@ -371,7 +370,6 @@ function finish(game, s, store) {
   $('res-note').innerHTML = note;
   const tips = gameInfo(game.key)?.tips || [];
   $('res-tip').textContent = tips.length ? `💡 ${tips[Math.floor(Math.random() * tips.length)]}` : '';
-  preloadInterstitial(); // nạp sẵn quảng cáo xen giữa cho lần sau
 
   const stats = [
     ['📶⬆', tr('Highest level', 'Cấp cao nhất'), sum.maxLevel, tr('Top level', 'Cấp cao')],
@@ -381,49 +379,20 @@ function finish(game, s, store) {
   ];
   if (sum.extra) stats.push([sum.extra.icon || '➕', sum.extra.label, sum.extra.value]);
   $('res-stats').innerHTML = stats.map(([i, l, v, c]) => `<div><span class="lbl">${ico(i, l)}${cap(c || l)}</span><b>${esc(v)}</b></div>`).join('');
-  showNextGame(game);
   show('screen-result');
-}
-
-// Nút sang game kế tiếp của bài tập hôm nay
-function showNextGame(game) {
-  const link = $('btn-next-game');
-  const again = $('btn-again');
-  if (!isDaily()) { link.hidden = true; again.className = 'big primary'; return; }
-  const next = nextDailyGame(markDailyDone(game.key));
-  link.hidden = false;
-  again.className = 'big ghost';
-  if (next) {
-    link.href = `${next}.html?bai-tap=1`;
-    link.innerHTML = `<span class="next-ico">${appIcon(gameInfo(next))}</span> ▶${cap(tr('Next game', 'Trò tiếp'))}`;
-    link.setAttribute('aria-label', `${tr("Next game", "Game tiếp theo")}: ${gameInfo(next).title}`);
-    link.title = `${tr("Next game", "Game tiếp theo")}: ${gameInfo(next).title}`;
-  } else {
-    link.href = '../index.html?xong=1';
-    link.innerHTML = `🎉 ▶${cap(tr('Done', 'Xong'))}`;
-    link.setAttribute('aria-label', tr('Workout complete', 'Hoàn thành bài tập'));
-    link.title = tr('Workout complete', 'Hoàn thành bài tập');
-  }
 }
 
 // ---- Gắn sự kiện chung ----
 function bind(game, scene) {
   const start = () => runSession(game, scene);
-  $('btn-start').onclick = $('btn-again').onclick = start;
+  $('btn-start').onclick = start;
+  $('btn-again').onclick = start;
   $('btn-practice').onclick = () => {
     saveStore(game.key, { ...loadStore(game.key), practiced: false });
     start();
   };
   $('btn-next').onclick = () => input('next', true);
-  // Rời màn kết quả sang trang khác / chơi lại: hiện quảng cáo xen giữa nếu đã đủ giãn cách
-  $('btn-next-game').addEventListener('click', (e) => {
-    if (!e.currentTarget.href || e.currentTarget.hidden) return; // để trình duyệt xử lý như thường
-    e.preventDefault();
-    const href = e.currentTarget.href;
-    showInterstitial(true).finally(() => { location.href = href; });
-  });
-  $('btn-again').addEventListener('click', () => showInterstitial(), true);
-  setupBanner(true); // trang chơi game: ẩn banner cho đỡ phân tâm
+  setupBanner(true); // trang chơi game: gỡ banner cho đỡ phân tâm
   $('btn-pause').onclick = () => { clock.paused = true; $('screen-pause').hidden = false; sfx.pause(); };
   $('btn-resume').onclick = () => { clock.paused = false; $('screen-pause').hidden = true; sfx.resume(); };
   // Rời tab, khoá màn hình, nghe điện thoại... giữa ván: tự tạm dừng, quay lại bấm "Chơi tiếp"
@@ -474,6 +443,8 @@ function loaderHide() {
 
 // Điểm vào của mỗi game
 export async function bootGame(game) {
+  // Trò đang khoá mà mở thẳng trang: về trang chủ kèm bảng mở khoá
+  if (isLocked(game.key)) { location.replace(`../index.html?khoa=${game.key}`); return; }
   if (!hasWebGL()) {
     $('loader')?.remove();
     document.body.innerHTML = tr('<div class="nogl">This browser does not support 3D graphics (WebGL).<br>Please try a recent version of Chrome, Edge or Firefox.</div>', '<div class="nogl">Trình duyệt này chưa hỗ trợ đồ hoạ 3D (WebGL).<br>Hãy thử mở bằng Chrome, Edge hoặc Firefox bản mới.</div>');
@@ -493,11 +464,6 @@ export async function bootGame(game) {
   bind(game, scene);
   const best = loadStore(game.key).best;
   if (best) $('start-best').innerHTML = `${ico('🏆', tr('Your best', 'Kỷ lục của bạn'))} ${tr("Best", "Kỷ lục")} ${best}`;
-  if (isDaily()) {
-    const d = loadDaily();
-    const i = d.games.indexOf(game.key);
-    if (i >= 0) document.querySelector('#screen-start .sub').innerHTML = `${ico('📅', tr("Today's workout", 'Bài tập hôm nay'))} ${i + 1}/${d.games.length} · ${subLine(game)}`;
-  }
   show('screen-start');
   prog(1);
   loaderHide();

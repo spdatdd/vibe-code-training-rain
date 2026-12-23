@@ -1,7 +1,7 @@
 // Màn "Tiến bộ": 5 thanh ngang cho 5 kỹ năng + đường điểm 4 tuần (SVG tự vẽ).
 import { tr, localizeDom } from '../core/i18n.js';
 import { GAMES, skillIcon, skillName } from '../core/catalog.js';
-import { skillGroupPct, weeklyPct, lastDays } from '../core/daily.js';
+import { skillGroupPct, weeklyPct, daysPlayed } from '../core/stats.js';
 import { loadStore } from '../core/store.js';
 
 import { applySettings } from '../core/settings.js';
@@ -43,8 +43,8 @@ function renderWeeks() {
   const xl = labels.map((t, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${t}</text>`).join('');
   $('weeks').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr("Average score, last", "Điểm trung bình")} 4 ${tr("weeks", "tuần")}: ${vals.map((v) => v ?? tr('not played', 'chưa chơi')).join(', ')}">${grid}${line}${dots}${xl}</svg>`;
   $('weeks-empty').hidden = pts.length > 0;
-  const days = lastDays(28).filter((d) => d.done).length;
-  $('days-count').innerHTML = `<span role="img" aria-label="${tr("Workout days completed in", "Số ngày hoàn thành bài tập trong")} 4 ${tr("weeks", "tuần")}" title="${tr("Workout days completed in", "Số ngày hoàn thành bài tập trong")} 4 ${tr("weeks", "tuần")}">✅ 📅</span> ${days}/28`;
+  const label = tr('Days played in the last 4 weeks', 'Số ngày có chơi trong 4 tuần qua');
+  $('days-count').innerHTML = `<span role="img" aria-label="${label}" title="${label}">✅ 📅</span> ${daysPlayed(28)}/28`;
 }
 
 renderSkills();

@@ -1,85 +1,89 @@
-// Khoá trò chơi theo gói trả phí: mỗi kỹ năng mở 2 game miễn phí, các game còn lại có ổ khoá
-// (chạm vào thì hiện bảng thanh toán 99.000đ/tháng). Bài tập hôm nay luôn chơi được.
+// Khoá trò chơi theo gói trả phí: mỗi kỹ năng mở 2 trò miễn phí, các trò còn lại có ổ khoá
+// (chạm vào thì hiện bảng "Mở khoá toàn bộ"). Mua và kiểm tra gói: billing.js.
 import { GAMES, gameInfo } from './catalog.js';
-import { loadStore, saveStore } from './store.js';
+import { buyPremium, canBuy, isPremium, loadOffer, refreshPremium } from './billing.js';
 import { tr } from './i18n.js';
 
-export const PREMIUM_KEY = 'premium';
-export const PREMIUM_PRICE = 99000; // đồng/tháng
-export const FREE_PER_SKILL = 2;
+export { canBuy, isPremium, refreshPremium };
 
-// Đã mua gói? (giá trị do cửa hàng ứng dụng xác nhận ghi vào đây)
-export const isPremium = () => loadStore(PREMIUM_KEY).active === true;
+const PRICE_TEXT = '49.000đ'; // hiện khi chưa lấy được giá thật từ Google Play
+const FREE_PER_SKILL = 2;
+const STORE_URL = 'https://play.google.com/store/apps/details?id=com.renluyennao.app';
 
-// Mở tạm gói (dùng khi thanh toán xong; chưa nối cửa hàng nên chỉ lưu trên máy)
-export function unlockPremium() {
-  saveStore(PREMIUM_KEY, { active: true, since: new Date().toISOString() });
-}
-
-// 2 game miễn phí đầu tiên của mỗi kỹ năng (bài tập và Tiến bộ vẫn giữ mọi game)
-const FREE = new Set(GAMES.filter((g, i, arr) =>
-  arr.filter((x) => x.skill === g.skill).indexOf(g) < FREE_PER_SKILL).map((g) => g.key));
+// 2 trò đầu tiên của mỗi kỹ năng trong catalog
+const FREE = new Set(GAMES.filter((g) =>
+  GAMES.filter((x) => x.skill === g.skill).indexOf(g) < FREE_PER_SKILL).map((g) => g.key));
 
 export const isFreeGame = (key) => FREE.has(key);
 export const isLocked = (key) => !isPremium() && !isFreeGame(key);
 
-// Số game mở khoá / tổng của một kỹ năng
+// Số trò đang mở / tổng của một kỹ năng
 export const skillFreeCount = (skill) =>
-  [GAMES.filter((g) => g.skill === skill && isFreeGame(g.key)).length, GAMES.filter((g) => g.skill === skill).length];
+  [GAMES.filter((g) => g.skill === skill && !isLocked(g.key)).length, GAMES.filter((g) => g.skill === skill).length];
 
-export const priceText = () => `${PREMIUM_PRICE.toLocaleString('vi-VN')}đ`;
-
-// Đóng bảng thanh toán (nút Đóng hoặc chạm nền tối)
 function closePaywall() {
-  const box = document.getElementById('paywall');
-  const back = document.getElementById('paywall-back');
-  if (box) box.hidden = true;
-  if (back) back.hidden = true;
+  for (const id of ['paywall', 'paywall-back']) document.getElementById(id)?.remove();
 }
 
-// Bảng thanh toán: mở từ thẻ có ổ khoá; bấm "Đóng" hoặc chạm nền để tắt
-export function showPaywall(key) {
-  const g = gameInfo(key);
-  let back = document.getElementById('paywall-back');
-  if (!back) {
-    back = document.createElement('div');
-    back.id = 'paywall-back';
-    back.className = 'paywall-back';
-    back.onclick = () => closePaywall();
-    document.body.appendChild(back);
-  }
-  let box = document.getElementById('paywall');
-  if (!box) {
-    box = document.createElement('section');
-    box.id = 'paywall';
-    box.className = 'panel glass paywall';
-    box.hidden = true;
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-modal', 'true');
-    document.body.appendChild(box);
-  }
-  back.hidden = false;
-  const title = tr('Unlock the full game pack', 'Mở khoá trọn bộ trò chơi');
+const MESSAGES = {
+  pending: () => tr('Payment is being processed. The games unlock once Google Play confirms it.', 'Đang chờ thanh toán. Trò chơi sẽ mở khi Google Play xác nhận.'),
+  unavailable: () => tr('Google Play cannot sell this plan right now. Please try again later.', 'Google Play chưa bán được gói này. Vui lòng thử lại sau.'),
+  error: () => tr('Payment did not go through. Check your connection and try again.', 'Chưa thanh toán được. Kiểm tra mạng rồi thử lại.'),
+  none: () => tr('No active plan found on this Google Play account.', 'Không thấy gói nào còn hiệu lực trên tài khoản Google Play này.'),
+};
+
+// Bảng mở khoá. key: trò vừa chạm (có thể bỏ trống); onUnlock: gọi khi gói đã có hiệu lực
+export function showPaywall(key, onUnlock = () => {}) {
+  closePaywall();
+  const g = key && gameInfo(key);
+  const back = document.createElement('div');
+  back.id = 'paywall-back';
+  back.className = 'paywall-back';
+  back.onclick = closePaywall;
+  const box = document.createElement('section');
+  box.id = 'paywall';
+  box.className = 'panel glass paywall';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-labelledby', 'pay-title');
+  const native = canBuy();
+  const buyLabel = native ? tr('Unlock', 'Mở khoá') : tr('Get the app', 'Tải ứng dụng');
   box.innerHTML = `
-    <h2 class="big-ico" role="img" aria-label="Locked" title="Locked">🔒</h2>
-    <h1>${title}</h1>
-    <p class="sub">${g ? tr(`“${g.title}” is part of the paid pack.`, `“${g.title}” thuộc gói trả phí.`) : ''}
-      ${tr('Each skill keeps 2 free games.', 'Mỗi kỹ năng vẫn giữ 2 trò miễn phí.')}</p>
-    <p class="pay-price">${priceText()}<small>/ ${tr('month', 'tháng')}</small></p>
-    <ul class="pay-list">
-      <li>${tr('All locked games in every skill', 'Mở hết các trò đang khoá ở mọi kỹ năng')}</li>
-      <li>${tr('Cancel anytime', 'Huỷ gia hạn bất kỳ lúc nào')}</li>
-    </ul>
+    <h1 id="pay-title">🔓 ${tr('Unlock all games', 'Mở khoá toàn bộ')}</h1>
+    <p class="sub">${g ? tr(`“${g.title}” is in the paid plan. `, `“${g.title}” thuộc gói trả phí. `) : ''}${
+      tr(`All ${GAMES.length} games, instead of ${FREE.size} free ones, with no ads.`, `Chơi đủ ${GAMES.length} trò thay vì ${FREE.size}, không quảng cáo.`)}</p>
+    <p class="pay-price"><span id="pay-price">${PRICE_TEXT}</span><small>/${tr('month', 'tháng')}</small></p>
+    <p class="note">${native
+      ? tr('Renews every month until you cancel. Cancel anytime in Google Play.', 'Tự gia hạn mỗi tháng cho đến khi bạn huỷ. Huỷ bất cứ lúc nào trong Google Play.')
+      : tr('The plan is sold in the Android app and unlocks games there.', 'Gói được bán trong app Android và mở khoá trò chơi trên app đó.')}</p>
+    <p id="pay-msg" class="note" role="alert" hidden></p>
+    <button id="pay-buy" class="big primary">${buyLabel}</button>
     <div class="row">
-      <button id="pay-close" class="big ghost icon-btn" aria-label="${tr('Close', 'Đóng')}" title="${tr('Close', 'Đóng')}">✕<small class="cap">${tr('Close', 'Đóng')}</small></button>
-      <button id="pay-buy" class="big primary icon-btn" aria-label="${tr('Subscribe', 'Đăng ký')}" title="${tr('Subscribe', 'Đăng ký')}">💳<small class="cap">${tr('Subscribe', 'Đăng ký')}</small></button>
+      ${native ? `<button id="pay-restore" class="ghost small">${tr('Already bought', 'Đã mua rồi')}</button>` : ''}
+      <button id="pay-close" class="ghost small">${tr('Not now', 'Để sau')}</button>
     </div>`;
-  box.hidden = false;
-  box.querySelector('#pay-close').onclick = () => closePaywall();
-  box.onclick = (e) => { if (e.target === box) closePaywall(); };
-  box.querySelector('#pay-buy').onclick = () => {
-    // Chưa nối Google Play Billing: báo người dùng thay vì trừ tiền
-    alert(tr('Online payment is not connected yet. Please come back soon!',
-      'Cổng thanh toán chưa được kết nối. Vui lòng quay lại sau!'));
+  document.body.append(back, box);
+
+  const $ = (id) => box.querySelector(`#${id}`);
+  const say = (kind) => { $('pay-msg').textContent = MESSAGES[kind](); $('pay-msg').hidden = false; };
+  const run = async (btn, work) => {
+    const label = btn.textContent;
+    const buttons = [$('pay-buy'), $('pay-restore')];
+    buttons.forEach((b) => { b.disabled = true; });
+    btn.textContent = tr('Please wait…', 'Vui lòng chờ…');
+    $('pay-msg').hidden = true;
+    const result = await work();
+    btn.textContent = label;
+    buttons.forEach((b) => { b.disabled = false; });
+    if (result === 'ok') { closePaywall(); onUnlock(); } else if (result !== 'cancel') say(result);
   };
+
+  $('pay-close').onclick = closePaywall;
+  if (!native) {
+    $('pay-buy').onclick = () => window.open(STORE_URL, '_blank', 'noopener');
+    return;
+  }
+  $('pay-buy').onclick = (e) => run(e.currentTarget, buyPremium);
+  $('pay-restore').onclick = (e) => run(e.currentTarget, () => refreshPremium().then((ok) => (ok ? 'ok' : 'none'), () => 'error'));
+  loadOffer().then((o) => { if (o?.priceString) $('pay-price').textContent = o.priceString; }).catch(() => {});
 }

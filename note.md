@@ -3,7 +3,7 @@
 Người dùng: người lớn tuổi. Mở `index.html` (nhấp đúp) để chọn game; chạy offline.
 
 ## Cấu trúc
-- `index.html` + `src/home/main.js`: trang chủ: khối "Bài tập hôm nay" (3 game, chạy liền, `?bai-tap=1`), lịch 7 ngày, chúc mừng (`?xong=1`), 5 thẻ game có màu + hình.
+- `index.html` + `src/home/main.js`: trang chủ: lưới trò chơi theo thể loại, trò trả phí có ổ khoá.
 - `tien-bo.html` + `src/home/progress.js`: 5 thanh kỹ năng + đường điểm 4 tuần.
 - `<game>.html` + `dist/<game>.js`: bản đóng gói từng game (gồm Three.js).
 - `lib/`: Three.js r187 tải về (MIT, `lib/LICENSE`), không dùng CDN.
@@ -12,7 +12,7 @@ Người dùng: người lớn tuổi. Mở `index.html` (nhấp đúp) để ch
   - `clock.js`: đồng hồ có tạm dừng, chờ nút/phím/hết giờ lượt.
   - `runner.js`: dựng giao diện chung, vòng lượt, màn kết quả. Mỗi game chỉ khai báo levels, makeTrial, buttons, check, present... Game cần nhập liệu riêng (chạm trên cảnh 3D) dùng `collect`; game tính theo lượt dùng `config.maxTrials`.
   - `catalog.js`: màu, hình SVG, kỹ năng, mẹo của 5 game.
-  - `daily.js`: chọn bài tập hôm nay (kỹ năng yếu + lâu chưa chơi), chuỗi ngày, chỉ số kỹ năng = cấp cao nhất TB 5 ván ×10.
+  - `stats.js`: số liệu trang Tiến bộ (chỉ số kỹ năng = cấp cao nhất TB 5 ván ×10, điểm 4 tuần, số ngày có chơi).
   - `store.js`: lưu localStorage (khoá `ren-luyen-nao:<game>`), âm báo, kiểm tra WebGL.
 - `src/games/quay-trai-cay/`: n-back (1 → 2 từ cấp 7).
 - `src/games/mau-hay-chu/`: Stroop, chọn màu mực; nút là hình + số phím, không chữ; cấp 10 xáo nút.
@@ -186,23 +186,24 @@ Lumosity ghi "40+ games" → thêm 28 game, tổng 42. Mỗi game dựa trên m�
 - `package.json` + `capacitor.config.json` (appId `com.renluyennao.app`, webDir `www`). `tools/copy-www.mjs` chép *.html, style.css, games/, dist/ vào `www/` (không commit).
 - `android/app/src/main/java/com/renluyennao/app/MainActivity.java`:
   - Toàn màn hình: ẩn thanh trạng thái + điều hướng (vuốt mép hiện tạm), ẩn lại khi quay về app/đóng hộp thoại. Phần tai thỏ do SystemBars của Capacitor chừa ra (nền đen). Phải đặt `plugins.SystemBars.hidden: true` trong `capacitor.config.json`, nếu không plugin này sẽ hiện lại thanh trạng thái sau `onCreate`.
-  - Vào nền: bấm Dừng ván đang chơi + `webView.onPause()/pauseTimers()` (dừng vẽ, hẹn giờ, âm thanh); quay lại vẫn ở màn Tạm dừng.
+  - Vào nền: bấm Dừng ván đang chơi + `webView.onPause()` (dừng vẽ, âm thanh; KHÔNG dùng `pauseTimers()` vì nó dừng cả WebView quảng cáo, nút đóng không hiện); quay lại vẫn ở màn Tạm dừng.
   - Nút Back: đang chơi → tạm dừng; trang chủ → hộp thoại "Thoát ứng dụng?" (theo ngôn ngữ trong Cài đặt); trang khác → quay lại.
 - Icon: nguồn ở `assets/icon/` (art.svg.part). `python assets/icon/build-icon.py` vẽ lại PNG bằng Chrome rồi tạo mipmap + splash; `--android-only` chỉ tạo mipmap + splash từ PNG có sẵn (notebook Colab chạy bước này trước khi build). Web dùng `icon.svg`/`icon-512.png` (favicon, tiêu đề trang chủ, màn chờ game).
 - Build: cần Android Studio (JDK + SDK). `build.cmd` → `npm run apk` → `android/app/build/outputs/apk/release/app-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký bằng debug.keystore nên SHA-1 không đổi). Hoặc `npm run open` rồi Build > Build APK.
 eleasepp-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký bằng debug.keystore nên SHA-1 không đổi). Hoặc `npm run open` rồi Build > Build APK.
 
 ## Khoá game trả phí + Google web (17/12/2026)
-- `src/core/premium.js`: mỗi kỹ năng mở 2 trò đầu (FREE), còn lại `isLocked()` → thẻ có 🔒 (nút `button.tile.locked`), chạm mở `showPaywall()` (bảng 99.000đ/tháng + nền tối `.paywall-back`). Trạng thái mua lưu `store('premium').active`; nút Đăng ký chưa nối Google Play Billing nên mới báo "chưa kết nối". Bài tập hôm nay/`daily` vẫn dùng mọi game.
+- `src/core/premium.js`: mỗi kỹ năng mở 2 trò đầu trong catalog, còn lại `isLocked()` → thẻ có 🔒, chạm mở `showPaywall()`. Mở thẳng `games/<key>.html` của trò khoá thì runner đưa về `index.html?khoa=<key>`.
+- `src/core/billing.js`: gói tháng 49.000đ qua Google Play Billing (`@capgo/native-purchases`). Mã sản phẩm `premium_monthly`, gói cơ bản `monthly`, phải tạo trùng trên Play Console. Trạng thái lưu `store('premium')` = { active, checkedAt }, hỏi lại Google Play mỗi lần mở trang chủ/Cài đặt; quá 35 ngày không hỏi được thì khoá lại. Kiểm tra trên máy, chưa có máy chủ xác minh. Web không mua được, nút dẫn sang Google Play. Có gói thì `ads.js` không hiện quảng cáo nào.
 - Trang chủ tiêu đề nhóm ghi "· mở 2/N"; CSS thẻ khoá + bảng thanh toán ở cuối `style.css`.
-- `src/core/googleWeb.js` + `google-web-client.json` (clientId Web, để trống = chỉ hiện hướng dẫn): trang Cài đặt bản web có thẻ "Tài khoản Google" (Google Identity Services, lưu `store('google-user')` trên máy); app Android vẫn dùng thẻ Firebase cũ.
+- `src/core/googleWeb.js` + `google-web-client.json` (clientId Web, để trống = ẩn thẻ; chỉ hiện tên, không đồng bộ tiến trình): trang Cài đặt bản web có thẻ "Tài khoản Google" (Google Identity Services, lưu `store('google-user')` trên máy); app Android vẫn dùng thẻ Firebase cũ.
 
 
 - Plugin `@capacitor-firebase/authentication` + `firestore` 8.7 (dùng được với Capacitor 9). `android/variables.gradle`: `rgcfaIncludeGoogle = true`.
 - `src/core/cloud.js`: gọi plugin native bằng `registerPlugin` (không kéo Firebase Web SDK vào bundle). Chỉ chạy trong app Android; trên trình duyệt thẻ tài khoản ẩn, app vẫn offline như cũ.
-  - Document `brainTraining/{uid}` = { email, displayName, progress, updatedAt }; progress = mọi khoá game + `daily` + `days` (bỏ tiền tố `ren-luyen-nao:`). Cài đặt không đồng bộ (mỗi máy một kiểu).
+  - Document `brainTraining/{uid}` = { email, displayName, progress, updatedAt }; progress = mọi khoá game (bỏ tiền tố `ren-luyen-nao:`). Cài đặt không đồng bộ (mỗi máy một kiểu).
   - Đồng bộ = đọc cloud → gộp (`src/core/merge.js`) → lưu máy → ghi đè cloud. Khi: mở trang chủ / Tiến bộ / Cài đặt, 1 giây sau khi xong ván, bấm "Đồng bộ ngay", vừa đăng nhập.
-  - Gộp: lịch sử theo `date` (≤30), kỷ lục cao nhất, cấp bắt đầu theo bên có ván mới nhất; ngày tập hợp lại; bài tập hôm nay lấy ngày mới hơn, cùng ngày gộp game đã xong. Test: `npm run test:merge`.
+  - Gộp: lịch sử theo `date` (≤30), kỷ lục cao nhất, cấp bắt đầu theo bên có ván mới nhất. Test: `npm run test:merge`.
   - Lỗi Credential Manager "No credentials" → thử lại `useCredentialManager: false`.
 - Cài đặt: thẻ "☁️ Tài khoản Google & đồng bộ" (đăng nhập, avatar/tên/email, lần đồng bộ cuối, Đồng bộ ngay, Đăng xuất).
 - `firestore.rules` + `firebase.json`: chỉ chủ tài khoản đọc/ghi. Dùng chung project với app khác → chỉ chép khối `match /brainTraining`.
@@ -213,4 +214,6 @@ eleasepp-release.apk` (bản release: R8 thu gọn code + tài nguyên, ký b�
 - Cần làm trên Firebase Console: app Android `com.renluyennao.app`, bật Google sign-in, thêm SHA-1, tải `google-services.json`, tạo Firestore + publish rules.
 cách
 
-- 2026-12-17: AdMob: `src/core/ads.js` (banner thích ứng dưới thanh tab ở index/tien-bo/cai-dat; interstitial sau khi xong ván, cách nhau ít nhất 90 giây; chỉ chạy app Android, web không làm gì). Plugin `@capacitor-community/admob` 9.1 + SDK `ads-mobile-sdk` 1.7. App ID tạm dùng mã TEST trong `android/app/src/main/AndroidManifest.xml` (meta-data com.google.android.gms.ads.APPLICATION_ID) - thay mã thật rồi đổi `initializeForTesting:false` trong `src/core/ads.js`. CSS: `body.has-banner` nâng thanh tab bằng biến `--ad-offset`. Trang chơi game ẩn banner (`setupBanner(true)`).
+- 2026-12-17: AdMob: `src/core/ads.js` (banner thích ứng dưới thanh tab ở index/tien-bo/cai-dat; không có quảng cáo toàn màn hình hay video tự bật; chỉ chạy app Android, web không làm gì). Plugin `@capacitor-community/admob` 9.1 + SDK `ads-mobile-sdk` 1.7. App ID tạm dùng mã TEST trong `android/app/src/main/AndroidManifest.xml` (meta-data com.google.android.gms.ads.APPLICATION_ID) - thay mã thật rồi đổi `initializeForTesting:false` trong `src/core/ads.js`. CSS: `body.has-banner` nâng thanh tab bằng biến `--ad-offset`. Trang chơi game gỡ banner (`setupBanner(true)` → `removeBanner`; banner native sống qua các lần chuyển trang). Mở trang là chừa chỗ banner ngay theo chiều cao đã nhớ (`store('ad-height')`), banner còn từ trang trước thì dùng tiếp; đừng chờ `SizeChanged` rồi mới nâng thanh tab. Xin đồng ý UMP trước khi khởi tạo: cần tạo thông báo ở AdMob → Quyền riêng tư và thông báo trước khi đặt `TESTING = false`, nếu không quảng cáo thật sẽ không chạy.
+- 2026-12-23: Màn bắt đầu chỉ hiện một câu (`src/core/brief.js`, thêm trò mới thì thêm dòng ở đây); `howto` đầy đủ nằm trong mục gập "Cách chơi". Cỡ chữ Lớn/Rất lớn: phóng 1.1/1.2 (trước 1.15/1.3). App Android đặt `textZoom = 100`, không nhân cỡ chữ hệ thống.
+- 2026-12-23: Đã bỏ tính năng bài tập "Hôm nay" (khối trang chủ, `?bai-tap=1`, lịch 7 ngày, màn chúc mừng); tab đầu đổi tên thành Trang chủ. Các dòng cũ nhắc `daily` ở trên chỉ còn là lịch sử.

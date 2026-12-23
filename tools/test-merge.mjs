@@ -1,6 +1,6 @@
 // Test gộp tiến trình 2 máy: node tools/test-merge.mjs
 import assert from 'node:assert/strict';
-import { mergeProgress, mergeGame, mergeDaily } from '../src/core/merge.js';
+import { mergeProgress, mergeGame } from '../src/core/merge.js';
 
 const h = (d, score, maxLevel = 3) => ({ date: `2026-12-0${d}T10:00:00.000Z`, score, maxLevel });
 // Máy A chơi ngày 1, 3; máy B chơi ngày 2 (trùng ngày 1)
@@ -18,9 +18,6 @@ assert.deepEqual(mergeProgress(m, m), m);
 // Lịch sử tối đa 30
 const many = (n, off) => Array.from({ length: n }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 1 + i * 2 + off)).toISOString(), score: i }));
 assert.equal(mergeGame({ history: many(25, 0) }, { history: many(25, 1) }).history.length, 30);
-// Ngày tập + bài tập hôm nay
-assert.deepEqual(mergeProgress({ days: { list: ['2026-12-01', '2026-12-03'] } }, { days: { list: ['2026-12-02', '2026-12-03'] } }).days.list, ['2026-12-01', '2026-12-02', '2026-12-03']);
-const g = ['den-long', 'shipper', 'chim-se'];
-assert.deepEqual(mergeDaily({ date: '2026-12-08', games: g, done: ['den-long'] }, { date: '2026-12-08', games: g, done: ['shipper'] }).done, ['den-long', 'shipper']);
-assert.equal(mergeDaily({ date: '2026-12-07', games: g, done: [] }, { date: '2026-12-08', games: g, done: [] }).date, '2026-12-08');
+// Khoá lạ của bản app cũ (daily, days) không bị mất khi gộp
+assert.deepEqual(mergeProgress({}, { days: { list: ['2026-12-01'] } }).days.list, ['2026-12-01']);
 console.log('merge: OK');

@@ -18,7 +18,11 @@ h1 { font-size: 44px; margin: 0 0 4px; }
 h2 { font-size: 36px; margin: 0 0 16px; }
 .sub { color: #6b5a48; margin: 4px 0 16px; }
 #howto { text-align: left; line-height: 1.5; }
-#howto { padding-left: 1.4em; font-size: 24px; }
+#howto { padding-left: 1.4em; font-size: 20px; }
+/* Màn bắt đầu: một câu hướng dẫn, cách chơi đầy đủ gập lại bên dưới */
+#howto-brief { font-size: 24px; line-height: 1.45; margin: 12px 0 16px; text-wrap: balance; }
+.howto-more { margin-top: 10px; }
+.howto-more summary { cursor: pointer; font-size: 18px; color: var(--ink2); min-height: 44px; line-height: 44px; }
 #howto li { margin: 10px 0; }
 .row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
 
@@ -112,15 +116,13 @@ a.card:hover, a.card:focus-visible { border-color: #1565c0; outline: none; }
 .card.soon { opacity: .6; }
 .card.soon .play { background: #b8ab98; }
 
-/* ---- Bài tập hôm nay, thẻ có màu, tiến bộ ---- */
+/* ---- Khối nội dung (.daily), thẻ có màu, tiến bộ ---- */
 .home h2 { font-size: 30px; margin: 0; }
 .tabs { display: flex; gap: 12px; justify-content: center; margin: 16px 0 8px; }
 .tabs a { font-size: 24px; font-weight: 700; padding: 12px 28px; border-radius: 16px; border: 3px solid #2b2118;
   color: #2b2118; text-decoration: none; background: #fffaf0; }
 .tabs a.active { background: #2b2118; color: #fff; }
 .daily { background: #fffaf0; border-radius: 24px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.12); margin-bottom: 28px; }
-.daily-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.daily-head span { font-weight: 700; color: #0d47a1; }
 .minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
 .mini { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #f3e9d6; border-left: 10px solid var(--c); }
 .mini .txt { display: flex; flex-direction: column; }
@@ -131,13 +133,6 @@ a.card:hover, a.card:focus-visible { border-color: #1565c0; outline: none; }
 .ico svg { width: 48px; height: 48px; display: block; }
 .btn-link { display: block; text-align: center; text-decoration: none; border-radius: 16px; border: 3px solid #0d47a1; }
 .btn-link.ghost { color: #2b2118; border-color: #2b2118; }
-.done-msg { font-size: 26px; font-weight: 700; text-align: center; color: #1b5e20; margin: 8px 0; }
-.week { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
-.day { display: flex; flex-direction: column; align-items: center; width: 56px; padding: 6px 0; border-radius: 12px; background: #f3e9d6; }
-.day span { font-size: 18px; color: #6b5a48; }
-.day b { font-size: 26px; }
-.day.done { background: #c8e6c9; }
-.day.done b { color: #1b5e20; }
 .section-title { margin: 8px 0 16px; }
 .card { padding: 0 0 20px; overflow: hidden; }
 .card > :not(.band) { margin-left: 24px; margin-right: 24px; }
@@ -179,11 +174,9 @@ a.card:hover, a.card:focus-visible { border-color: var(--c); }
 @media (max-width: 600px) {
   .home h1 { font-size: 34px; }
   .tabs a { font-size: 20px; padding: 10px 16px; }
-  .day { width: 40px; }
   .score-big b { font-size: 64px; }
   #practice-badge { left: 12px; transform: none; font-size: 18px; top: 22px; }
 }
-#congrats { box-shadow: 0 0 0 100vmax rgba(0,0,0,.35); }
 
 /* ===== Giao diện kiểu iOS 26 (Liquid Glass) — ghi đè các kiểu ở trên ===== */
 :root {
@@ -210,7 +203,7 @@ body {
   box-shadow: 0 10px 40px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3);
 }
 .panel.glass { background: var(--glass-strong); border-radius: 36px; }
-.sub, .lbl, .day span, .skill-row small { color: var(--ink2); }
+.sub, .lbl, .skill-row small { color: var(--ink2); }
 
 /* Nút: viên thuốc bo tròn, không viền đen */
 button, .btn-link { border-radius: 999px; border: 1px solid rgba(0,0,0,.08); background: rgba(255,255,255,.75);
@@ -246,10 +239,7 @@ button:active, .btn-link:active { transform: scale(.97); }
 .home header { margin-bottom: 16px; }
 .home h1 { font-size: 40px; letter-spacing: -.5px; }
 .daily.glass { border-radius: 32px; padding: 22px; background: var(--glass); }
-.daily-head h2 { font-size: 30px; }
-.pill { background: rgba(10,108,255,.12); color: var(--blue-d); border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 22px 12px; }
-.grid.three { grid-template-columns: repeat(3, 1fr); margin-bottom: 20px; }
 .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
   text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
 .tile .app-icon { width: 96px; height: 96px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); transition: transform .15s; }
@@ -258,15 +248,7 @@ a.tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; bord
 .tile .name { font-size: 19px; font-weight: 600; text-align: center; line-height: 1.2; }
 .tile .badge { position: absolute; top: -8px; right: calc(50% - 60px); background: #ff3b30; color: #fff; font-size: 15px;
   font-weight: 700; border-radius: 999px; padding: 2px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.25); border: 2px solid #fff; }
-.tile .check { position: absolute; top: -8px; right: calc(50% - 58px); width: 36px; height: 36px; border-radius: 50%;
-  background: #34c759; color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center;
-  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-.tile.done .app-icon { opacity: .55; }
 .section-title { margin: 28px 4px 16px; font-size: 26px; }
-.week { gap: 6px; }
-.day { background: rgba(255,255,255,.55); border-radius: 16px; }
-.day.done { background: rgba(52,199,89,.22); }
-.done-msg { color: #1f8a3a; }
 
 /* Thanh tab nổi phía dưới */
 .tabbar { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px;
@@ -278,11 +260,17 @@ a.tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; bord
 
 /* AdMob: banner dính đáy màn hình (chỉ trong app Android). sizeChanged đặt --ad-offset
    bằng chiều cao banner để thanh tab và nội dung không bị che. */
-body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px)); }
+/* chia --z: thanh tab và .home bị zoom khi chọn cỡ chữ lớn, còn banner native thì không */
+body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px) / var(--z, 1)); }
+body.has-banner .home { padding-bottom: calc(140px + var(--ad-offset, 50px) / var(--z, 1)); }
 @media (max-width: 560px) {
   body.has-banner .tabbar a { min-width: 76px; padding: 8px 10px; }
   body.has-banner .tabbar a span:not(.ti) { font-size: 13px; }
 }
+
+/* Bảng nổi (thanh toán, chúc mừng): banner native luôn nằm trên trang web nên phải nhường chỗ */
+html body.has-banner .panel { bottom: calc(var(--ad-offset, 50px) / var(--z, 1));
+  max-height: calc((94vh - var(--ad-offset, 50px)) / var(--z, 1)); }
 
 /* Tiến bộ */
 .skill-row { border-bottom: 1px solid rgba(0,0,0,.06); }
@@ -290,7 +278,6 @@ body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px)); }
 .track { background: rgba(0,0,0,.07); }
 .chart .line, .chart .dot { stroke: var(--blue); }
 .chart .dot { fill: var(--blue); }
-#congrats { z-index: 30; }
 
 @media (max-width: 600px) {
   .hud { padding: 6px 8px 6px 16px; gap: 6px; }
@@ -300,7 +287,6 @@ body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px)); }
   .tile .app-icon { width: 78px; height: 78px; }
   .tile .name { font-size: 16px; }
   .tile .badge { right: calc(50% - 50px); font-size: 13px; }
-  .tile .check { right: calc(50% - 48px); width: 30px; height: 30px; font-size: 18px; }
   .tabbar a { min-width: 96px; padding: 6px 12px; white-space: nowrap; font-size: 16px; }
   .start-icon .app-icon { width: 88px; height: 88px; }
 }
@@ -317,13 +303,13 @@ body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px)); }
 
 /* Cỡ chữ: phóng to phần giao diện (không phóng canvas 3D để chạm vẫn đúng chỗ) */
 html.fs-lg .home, html.fs-lg .panel, html.fs-lg .hud, html.fs-lg #prompt, html.fs-lg .controls,
-html.fs-lg .tabbar, html.fs-lg #practice-badge, html.fs-lg #rt-wrap { zoom: 1.15; }
+html.fs-lg .tabbar, html.fs-lg #practice-badge, html.fs-lg #rt-wrap { zoom: 1.1; }
 html.fs-xl .home, html.fs-xl .panel, html.fs-xl .hud, html.fs-xl #prompt, html.fs-xl .controls,
-html.fs-xl .tabbar, html.fs-xl #practice-badge, html.fs-xl #rt-wrap { zoom: 1.3; }
+html.fs-xl .tabbar, html.fs-xl #practice-badge, html.fs-xl #rt-wrap { zoom: 1.2; }
 html.fs-lg .float-pts, html.fs-xl .float-pts { font-size: 60px; }
 /* Phần tử bị zoom tính vw/vh theo cỡ đã phóng → chia lại cho hệ số zoom để không tràn màn hình điện thoại */
-html.fs-lg { --z: 1.15; }
-html.fs-xl { --z: 1.3; }
+html.fs-lg { --z: 1.1; }
+html.fs-xl { --z: 1.2; }
 html.fs-lg .panel, html.fs-xl .panel { width: min(calc(92vw / var(--z)), 640px); max-height: calc(94vh / var(--z)); }
 html.fs-lg #prompt, html.fs-xl #prompt { max-width: calc(92vw / var(--z)); }
 html.fs-lg .hud, html.fs-xl .hud { max-width: calc((100vw - 20px) / var(--z)); }
@@ -335,7 +321,7 @@ html.fs-lg .tabbar a, html.fs-xl .tabbar a { min-width: 0; flex: 1 1 0; padding-
 html.hc body { background: #fff; color: #000; }
 html.hc .glass, html.hc .panel.glass, html.hc #prompt, html.hc .daily.glass {
   background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border: 3px solid #000; box-shadow: none; }
-html.hc .sub, html.hc .lbl, html.hc .day span, html.hc .skill-row small, html.hc .tabbar a { color: #000; }
+html.hc .sub, html.hc .lbl, html.hc .skill-row small, html.hc .tabbar a { color: #000; }
 html.hc button, html.hc .btn-link { border: 3px solid #000; box-shadow: none; background: #fff; color: #000; }
 html.hc .primary, html.hc .same, html.hc .btn-link.primary, html.hc .seg button.on, html.hc .tabbar a.active {
   background: #003a9e; color: #fff; border-color: #000; }
@@ -343,10 +329,7 @@ html.hc .diff { background: #fff; color: #8a2a00; border-color: #000; }
 html.hc .seg { background: #fff; border: 3px solid #000; }
 html.hc .seg button { border: none; }
 html.hc .tile .name { color: #000; font-weight: 800; }
-html.hc .day { background: #fff; border: 2px solid #000; }
-html.hc .day.done { background: #b9f6ca; }
 html.hc .tip { background: #fff8d6; border: 2px solid #000; }
-html.hc .pill { background: #fff; color: #000; border: 2px solid #000; }
 html.hc #rt-bar { background: #003a9e; }
 @media (max-width: 600px) {
   .seg button { font-size: 18px; min-height: 56px; }
@@ -357,9 +340,6 @@ html.hc #rt-bar { background: #003a9e; }
   html.fs-lg .tile .name, html.fs-xl .tile .name { font-size: 14px; }
   html.fs-xl .home, html.fs-lg .home { padding-left: 10px; padding-right: 10px; }
   html.fs-xl .daily.glass, html.fs-lg .daily.glass { padding: 16px 12px; }
-  html.fs-xl .day, html.fs-lg .day { width: 32px; }
-  html.fs-xl .day b, html.fs-lg .day b { font-size: 20px; }
-  html.fs-xl .day span, html.fs-lg .day span { font-size: 14px; }
 }
 
 /* ===== Hiệu ứng (animation) ===== */
@@ -441,8 +421,6 @@ html.hc .loader { background: #fff; }
 .home-link.icon-link.center { text-align: center; }
 .big-ico { font-size: 88px; line-height: 1; text-align: center; margin: 8px 0 20px; }
 .big-emoji { font-size: 44px; line-height: 1.2; text-align: center; }
-.next-ico .app-icon { width: 48px; height: 48px; vertical-align: middle; }
-#btn-next-game { display: inline-flex; align-items: center; gap: 10px; }
 .score-big span .ico-t { font-size: 44px; }
 #res-compare { font-size: 26px; }
 .stats .lbl .ico-t { font-size: 28px; }
@@ -552,14 +530,16 @@ button.tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px;
   background: rgba(20,16,40,.82); color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.28); }
 button.tile:active .app-icon { transform: scale(.9); }
 
-/* Bảng thanh toán 99.000đ/tháng (premium.js) */
+/* Bảng mở khoá toàn bộ (premium.js) */
 .paywall { text-align: center; z-index: 60; }
 .paywall-back { position: fixed; inset: 0; background: rgba(20,16,40,.45); z-index: 55; backdrop-filter: blur(2px); }
 .paywall .sub { margin: 6px 0 14px; }
 .paywall .pay-price { font-size: 46px; font-weight: 800; color: var(--blue-d); margin: 4px 0 12px; line-height: 1.1; }
 .paywall .pay-price small { font-size: 20px; font-weight: 600; color: var(--ink2); }
-.paywall .pay-list { text-align: left; margin: 0 auto 14px; padding-left: 1.2em; font-size: 19px; line-height: 1.5; }
-.paywall .row { display: flex; gap: 12px; }
+.paywall .note { margin: 0 0 14px; }
+.paywall #pay-msg { color: #b3261e; font-weight: 600; }
+.paywall #pay-buy { width: 100%; }
+.paywall .row { display: flex; gap: 12px; margin-top: 12px; }
 .paywall .row button { flex: 1; }
 
 /* Icon app cạnh tiêu đề trang chủ */
@@ -617,7 +597,7 @@ html.fs-xl .home, html.fs-lg .home {
 
 /* ===== Kiểu chữ tối ưu cho mobile ===== */
 h1, h2, .section-title, .loader-title { text-wrap: balance; }
-.hud span:last-child, .score-big b, .stats b, .pill, .day b, .skill-head span {
+.hud span:last-child, .score-big b, .stats b, .skill-head span {
   font-variant-numeric: tabular-nums;
 }
 
@@ -628,19 +608,22 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   .home header { margin-bottom: 12px; }
   .home header h1 { font-size: clamp(24px, 6.8vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
   h1 { font-size: clamp(24px, 6.5vw, 30px); line-height: 1.2; }
-  h2, .home h2, .daily-head h2 { font-size: clamp(20px, 5.2vw, 24px); line-height: 1.25; }
+  h2, .home h2 { font-size: clamp(20px, 5.2vw, 24px); line-height: 1.25; }
   .section-title { font-size: 20px; margin: 20px 4px 12px; }
   .group-title { font-size: 18px; line-height: 1.25; margin-bottom: 10px; }
   .group-ico { font-size: 22px; }
   .group-n { font-size: 13px; padding: 2px 8px; }
-  .pill { font-size: 16px; padding: 3px 12px; }
 
   /* Panel, hướng dẫn, kết quả */
   .panel { padding: 22px 18px; }
   .panel.glass { border-radius: 28px; }
   .sub, .note { font-size: 16px; line-height: 1.4; }
-  #howto { font-size: 17px; line-height: 1.45; padding-left: 1.25em; }
-  #howto li { margin: 8px 0; }
+  #howto { font-size: 16px; line-height: 1.45; padding-left: 1.25em; }
+  #howto li { margin: 6px 0; }
+  #howto-brief { font-size: 18px; margin: 10px 0 12px; }
+  .howto-more summary { font-size: 16px; }
+  .start-icon { margin: 0 0 4px; }
+  .start-icon .app-icon { width: 84px; height: 84px; }
   .big { font-size: 20px; min-height: 58px; padding: 12px 22px; }
   .small { font-size: 16px; min-height: 46px; padding: 8px 14px; }
   .icon-btn { font-size: 28px; min-width: 84px; }
@@ -674,10 +657,6 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   /* Trang chủ: lưới trò chơi & lịch tuần */
   .daily.glass { border-radius: 26px; padding: 16px; }
   .tile .name { font-size: 14px; line-height: 1.25; font-weight: 600; }
-  .done-msg { font-size: 20px; }
-  .day { flex: 1; min-width: 0; max-width: 46px; padding: 5px 0; }
-  .day span { font-size: 12px; }
-  .day b { font-size: 18px; }
 
   /* Thanh tab dưới */
   .tabbar a { min-width: 78px; padding: 6px 10px; font-size: 13px; }
@@ -714,9 +693,16 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   .loader-text { font-size: 18px; }
 
   /* Khi bật Cỡ chữ Lớn / Rất lớn trên điện thoại */
-  html.fs-lg .day b, html.fs-xl .day b { font-size: 16px; }
-  html.fs-lg .day span, html.fs-xl .day span { font-size: 11px; }
   html.fs-lg .float-pts, html.fs-xl .float-pts { font-size: 44px; }
+}
+
+/* Màn thấp: thu icon màn bắt đầu để nút Bắt đầu và hướng dẫn vừa một màn hình */
+@media (max-width: 600px) and (max-height: 680px) {
+  .start-icon .app-icon { width: 60px; height: 60px; }
+  #screen-start { padding-top: 16px; padding-bottom: 10px; }
+  #screen-start .sub { margin: 2px 0 8px; }
+  #screen-start .sub:empty { display: none; }
+  .howto-more { margin-top: 4px; }
 }
 
 @media (max-width: 380px) {

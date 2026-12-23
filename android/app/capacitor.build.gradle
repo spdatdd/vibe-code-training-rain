@@ -8,9 +8,10 @@ android {
 }
 
 dependencies {
+    implementation project(':capacitor-community-admob')
     implementation project(':capacitor-firebase-authentication')
     implementation project(':capacitor-firebase-firestore')
-    implementation project(':capacitor-community-admob')
+    implementation project(':capgo-native-purchases')
 
 }
 

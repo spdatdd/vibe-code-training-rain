@@ -1,6 +1,6 @@
 // Đăng nhập Google + đồng bộ tiến trình chơi lên Firestore (chỉ trong app Android – Capacitor).
 // Dữ liệu: document `brainTraining/{uid}` = { email, displayName, progress, updatedAt },
-// progress = { <khoá localStorage bỏ tiền tố>: dữ liệu } cho mọi game + 'daily' + 'days'.
+// progress = { <khoá localStorage bỏ tiền tố>: dữ liệu } cho mọi game.
 // Trên trình duyệt thường (mở file html) không có đăng nhập; app vẫn chạy offline như cũ.
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { GAMES } from './catalog.js';
@@ -37,7 +37,7 @@ export function onCloudChange(fn) {
 }
 const notify = () => listeners.forEach((fn) => fn(cloud));
 
-const syncKeys = () => [...GAMES.map((g) => g.key), 'daily', 'days'];
+const syncKeys = () => GAMES.map((g) => g.key);
 const stableJson = (v) => JSON.stringify(v, (_, x) => (x && typeof x === 'object' && !Array.isArray(x)
   ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
 
@@ -104,6 +104,7 @@ export function syncNow() {
       const merged = remote ? mergeProgress(local, remote) : local;
       let changed = false;
       for (const [k, v] of Object.entries(merged)) {
+        if (!syncKeys().includes(k)) continue; // khoá của bản app cũ: để nguyên trên cloud
         if (stableJson(v) !== stableJson(local[k])) { saveStore(k, v); changed = true; }
       }
       const needsWrite = remote ? stableJson(merged) !== stableJson(remote) : Object.keys(merged).length > 0;
