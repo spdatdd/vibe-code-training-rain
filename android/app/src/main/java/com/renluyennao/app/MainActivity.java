@@ -21,11 +21,22 @@ public class MainActivity extends BridgeActivity {
         "(function(){var g=document.getElementById('screen-game'),b=document.getElementById('btn-pause');" +
         "if(g&&b&&!g.hidden)b.click();})()";
 
-    // Trả về "<trang>|<ngôn ngữ>": home = trang chủ, playing = đang chơi, other = trang khác.
+    // Đóng bảng mở khoá (premium.js).
+    private static final String JS_CLOSE_PAYWALL =
+        "(function(){var b=document.getElementById('pay-close');if(b)b.click();})()";
+
+    // Báo cỡ chữ hệ thống cho web (settings.js dùng làm cỡ chữ mặc định). Người dùng đã tự chọn cỡ thì giữ nguyên.
+    // Trang đầu tiên đã chạy xong script trước khi có giá trị này nên gắn lớp CSS luôn tại đây.
+    private static final String JS_FONT_SCALE =
+        "(function(f){try{localStorage.setItem('ren-luyen-nao:sys-font',f);" +
+        "if((JSON.parse(localStorage.getItem('ren-luyen-nao:settings'))||{}).size)return;" +
+        "var c=document.documentElement.classList;c.toggle('fs-xl',f>=1.3);c.toggle('fs-lg',f>=1.15&&f<1.3)}catch(e){}})(%.2f)";
+
+    // Trả về "<trang>|<ngôn ngữ>": dialog = đang mở bảng mở khoá, home = trang chủ, playing = đang chơi, other = trang khác.
     private static final String JS_STATE =
         "(function(){var l='vi';try{l=(JSON.parse(localStorage.getItem('ren-luyen-nao:settings'))||{}).lang||'vi'}catch(e){}" +
         "var g=document.getElementById('screen-game'),s=document.getElementById('screen-pause');" +
-        "var st=/\\/(index\\.html)?$/.test(location.pathname)?'home':(g&&!g.hidden&&s&&s.hidden?'playing':'other');" +
+        "var st=document.getElementById('paywall')?'dialog':/\\/(index\\.html)?$/.test(location.pathname)?'home':(g&&!g.hidden&&s&&s.hidden?'playing':'other');" +
         "return st+'|'+l})()";
 
     private AlertDialog exitDialog;
@@ -34,7 +45,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        // Không nhân thêm cỡ chữ của hệ thống (chữ bị to thêm, tràn màn hình): app có mục Cỡ chữ riêng.
+        // Không nhân thêm cỡ chữ của hệ thống (chữ bị to thêm, tràn màn hình): app có mục Cỡ chữ riêng,
+        // máy đặt chữ to thì app tự chọn sẵn Lớn / Rất lớn (JS_FONT_SCALE).
         bridge.getWebView().getSettings().setTextZoom(100);
         hideSystemBars();
         // Plugin SystemBars của Capacitor áp cấu hình thanh hệ thống bằng tác vụ đẩy vào luồng chính
@@ -51,6 +63,8 @@ public class MainActivity extends BridgeActivity {
         bridge.addWebViewListener(new WebViewListener() {
             @Override
             public void onPageCommitVisible(WebView view, String url) {
+                view.evaluateJavascript(
+                    String.format(Locale.US, JS_FONT_SCALE, getResources().getConfiguration().fontScale), null);
                 injectCutoutCss(ViewCompat.getRootWindowInsets(getWindow().getDecorView()));
             }
 
@@ -60,7 +74,7 @@ public class MainActivity extends BridgeActivity {
             }
         });
 
-        // Nút Back: đang chơi → tạm dừng; trang chủ → hỏi thoát; trang khác → quay lại.
+        // Nút Back: đang mở bảng mở khoá → đóng bảng; đang chơi → tạm dừng; trang chủ → hỏi thoát; trang khác → quay lại.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -69,7 +83,9 @@ public class MainActivity extends BridgeActivity {
                     String[] parts = (res == null ? "" : res.replace("\"", "")).split("\\|");
                     String state = parts[0];
                     boolean vi = parts.length < 2 || !"en".equals(parts[1]);
-                    if ("playing".equals(state)) {
+                    if ("dialog".equals(state)) {
+                        web.evaluateJavascript(JS_CLOSE_PAYWALL, null);
+                    } else if ("playing".equals(state)) {
                         web.evaluateJavascript(JS_PAUSE, null);
                     } else if ("home".equals(state) || !"other".equals(state)) {
                         confirmExit(vi);

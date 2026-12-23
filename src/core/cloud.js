@@ -7,6 +7,7 @@ import { GAMES } from './catalog.js';
 import { loadStore, saveStore } from './store.js';
 import { tr } from './i18n.js';
 import { mergeProgress } from './merge.js';
+import { clearOwner, switchOwner } from './owner.js';
 
 const COLLECTION = 'brainTraining';
 const META_KEY = 'cloud-meta';
@@ -65,6 +66,7 @@ function errText(err) {
   if (m.includes('network') || m.includes('offline') || m.includes('unavailable')) {
     return tr('No internet. Progress is kept on this phone and will sync later.', 'Không có mạng. Tiến trình vẫn lưu trên máy, sẽ đồng bộ sau.');
   }
+  if (m.includes('storage full')) return tr('This phone is out of storage for the app.', 'Bộ nhớ của ứng dụng trên máy đã đầy.');
   if (m.includes('permission')) return tr('Firestore rules do not allow saving.', 'Firestore chưa cho phép ghi (kiểm tra Security Rules).');
   return msg || tr('Could not reach Google.', 'Không kết nối được Google.');
 }
@@ -96,13 +98,15 @@ export function syncNow() {
     cloud.status = 'syncing';
     cloud.error = '';
     notify();
+    let changed = false;
     try {
       const uid = cloud.user.uid;
+      // Tài khoản khác lần trước: cất tiến trình người trước, không gộp vào tài khoản này
+      changed = switchOwner(uid, syncKeys(), loadStore, saveStore);
       const remote = await readRemote(uid);
       // Đọc máy SAU khi chờ mạng để không mất thay đổi vừa xảy ra
       const local = localProgress();
       const merged = remote ? mergeProgress(local, remote) : local;
-      let changed = false;
       for (const [k, v] of Object.entries(merged)) {
         if (!syncKeys().includes(k)) continue; // khoá của bản app cũ: để nguyên trên cloud
         if (stableJson(v) !== stableJson(local[k])) { saveStore(k, v); changed = true; }
@@ -119,6 +123,7 @@ export function syncNow() {
       cloud.status = 'error';
       cloud.error = errText(err);
       notify();
+      if (changed) onMerged?.();
       return false;
     } finally {
       running = null;
@@ -201,6 +206,7 @@ export async function deleteAccount() {
     }
     await Store.deleteDocument({ reference: `${COLLECTION}/${uid}` });
     await Auth.deleteUser();
+    clearOwner(saveStore);
     cloud.user = null;
     cloud.status = 'idle';
     cloud.lastSyncAt = 0;

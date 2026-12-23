@@ -265,7 +265,7 @@ body.has-banner .tabbar { bottom: calc(18px + var(--ad-offset, 50px) / var(--z, 
 body.has-banner .home { padding-bottom: calc(140px + var(--ad-offset, 50px) / var(--z, 1)); }
 @media (max-width: 560px) {
   body.has-banner .tabbar a { min-width: 76px; padding: 8px 10px; }
-  body.has-banner .tabbar a span:not(.ti) { font-size: 13px; }
+  body.has-banner .tabbar a span:not(.ti) { font-size: 14px; }
 }
 
 /* Bảng nổi (thanh toán, chúc mừng): banner native luôn nằm trên trang web nên phải nhường chỗ */
@@ -286,7 +286,7 @@ html body.has-banner .panel { bottom: calc(var(--ad-offset, 50px) / var(--z, 1))
   .grid { grid-template-columns: repeat(3, 1fr); gap: 18px 6px; }
   .tile .app-icon { width: 78px; height: 78px; }
   .tile .name { font-size: 16px; }
-  .tile .badge { right: calc(50% - 50px); font-size: 13px; }
+  .tile .badge { right: calc(50% - 50px); font-size: 14px; }
   .tabbar a { min-width: 96px; padding: 6px 12px; white-space: nowrap; font-size: 16px; }
   .start-icon .app-icon { width: 88px; height: 88px; }
 }
@@ -446,15 +446,15 @@ details.more summary { font-size: 28px; }
 
 /* Chú thích ngắn dưới icon */
 .cap { display: block; font-size: 15px; font-weight: 600; line-height: 1.15; margin-top: 3px; opacity: .85; letter-spacing: 0; }
-.ico-t + .cap, .lbl .cap { font-size: 13px; }
+.ico-t + .cap, .lbl .cap { font-size: 14px; }
 .icon-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
 .icon-link { display: inline-flex; flex-direction: column; align-items: center; }
 .big-ico .cap, .big-emoji .cap { font-size: 22px; }
 .answer .cap { font-size: 17px; }
 .tabbar a .tl { font-size: 14px; font-weight: 700; }
 .set-name { font-size: 20px; }
-.seg button .cap { font-size: 13px; }
-#btn-pause .cap { font-size: 11px; margin-top: 1px; }
+.seg button .cap { font-size: 14px; }
+#btn-pause .cap { font-size: 14px; margin-top: 1px; }
 .set-title { white-space: nowrap; margin-bottom: 0; }
 @media (max-width: 640px) {
   .set-row { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -464,7 +464,7 @@ details.more summary { font-size: 28px; }
 @media (max-width: 600px) {
   #prompt { font-size: 20px; padding: 6px 16px; top: 108px; line-height: 1.25; }
   .hud .lbl .ico-t { font-size: 18px; }
-  .hud .cap { font-size: 11px; margin-top: 1px; }
+  .hud .cap { font-size: 14px; margin-top: 1px; }
   .hud span:last-child { font-size: 28px; }
   .answer .cap { font-size: 15px; }
 }
@@ -541,6 +541,9 @@ button.tile:active .app-icon { transform: scale(.9); }
 .paywall #pay-buy { width: 100%; }
 .paywall .row { display: flex; gap: 12px; margin-top: 12px; }
 .paywall .row button { flex: 1; }
+.paywall:focus { outline: none; }
+.pay-links { display: flex; gap: 8px 24px; justify-content: center; flex-wrap: wrap; margin: 10px 0 0; font-size: 16px; }
+.pay-links a { color: var(--blue-d); min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Icon app cạnh tiêu đề trang chủ */
 .brand-icon { width: 1.25em; height: 1.25em; vertical-align: -.22em; border-radius: 22%; box-shadow: 0 6px 16px rgba(40, 30, 120, .25); }
@@ -561,7 +564,7 @@ button.tile:active .app-icon { transform: scale(.9); }
     flex: 1 0 22%; flex-direction: column; gap: 2px; min-height: 64px; padding: 4px 2px; white-space: normal;
   }
   .answers.n5 .answer.swatch .cap, .answers.n6 .answer.swatch .cap,
-  .answers.n7 .answer.swatch .cap, .answers.n8 .answer.swatch .cap { font-size: 13px; margin-top: 0; }
+  .answers.n7 .answer.swatch .cap, .answers.n8 .answer.swatch .cap { font-size: 14px; margin-top: 0; }
   /* 4 số tiền dài (thoi-tien): xếp 2 hàng × 2 nút */
   .answers.n4:has(.money) { flex-wrap: wrap; }
   .answers.n4 .answer.money { flex: 1 0 40%; min-height: 56px; font-size: 24px; }
@@ -593,7 +596,7 @@ html.fs-xl .home, html.fs-lg .home {
 .credits ul { padding-left: 20px; margin: 0; }
 .credits .lic-text { margin-top: 10px; }
 .credits .lic-text summary { font-size: 16px; font-weight: 500; min-height: 40px; }
-.credits .lic-text p { font-size: 13px; }
+.credits .lic-text p { font-size: 14px; }
 
 /* ===== Kiểu chữ tối ưu cho mobile ===== */
 h1, h2, .section-title, .loader-title { text-wrap: balance; }
@@ -612,7 +615,7 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   .section-title { font-size: 20px; margin: 20px 4px 12px; }
   .group-title { font-size: 18px; line-height: 1.25; margin-bottom: 10px; }
   .group-ico { font-size: 22px; }
-  .group-n { font-size: 13px; padding: 2px 8px; }
+  .group-n { font-size: 14px; padding: 2px 8px; }
 
   /* Panel, hướng dẫn, kết quả */
   .panel { padding: 22px 18px; }
@@ -644,11 +647,11 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
 
   /* HUD, câu nhắc & nút trả lời trong game */
   .hud span:last-child { font-size: 22px; }
-  .hud .lbl { font-size: 12px; }
+  .hud .lbl { font-size: 14px; }
   .hud .lbl .ico-t { font-size: 16px; }
   #prompt { font-size: clamp(16px, 4.4vw, 19px); line-height: 1.3; padding: 6px 14px; top: 96px; }
   #practice-badge { font-size: 15px; padding: 6px 14px; }
-  .cap { font-size: 13px; }
+  .cap { font-size: 14px; }
   .answer .cap { font-size: 14px; }
   .float-pts { font-size: 36px; }
   .level-up b { font-size: 26px; }
@@ -659,9 +662,9 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   .tile .name { font-size: 14px; line-height: 1.25; font-weight: 600; }
 
   /* Thanh tab dưới */
-  .tabbar a { min-width: 78px; padding: 6px 10px; font-size: 13px; }
+  .tabbar a { min-width: 78px; padding: 6px 10px; font-size: 14px; }
   .tabbar a .ti { font-size: 24px; }
-  .tabbar a .tl { font-size: 12px; }
+  .tabbar a .tl { font-size: 14px; }
 
   /* Tiến bộ */
   .skill-head { font-size: 17px; }
@@ -675,7 +678,7 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   .set-title .set-ico { font-size: 24px; width: 30px; }
   .set-name { font-size: 17px; }
   .seg button { font-size: 16px; min-height: 48px; line-height: 1.2; padding: 6px 8px; }
-  .seg button .cap { font-size: 12px; }
+  .seg button .cap { font-size: 14px; }
   .account .acc-note, .account .acc-err, .account .acc-del { font-size: 15px; }
   .account .acc-user b { font-size: 17px; }
   .account .acc-user small { font-size: 14px; }
@@ -684,7 +687,7 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
   .credits h3 { font-size: 16px; }
   .credits p, .credits li { font-size: 14px; }
   .credits .lic-text summary { font-size: 14px; }
-  .credits .lic-text p { font-size: 12px; }
+  .credits .lic-text p { font-size: 14px; }
 
   /* Màn chờ tải game */
   .loader-card { padding: 28px 20px; border-radius: 28px; }
@@ -707,7 +710,7 @@ h1, h2, .section-title, .loader-title { text-wrap: balance; }
 
 @media (max-width: 380px) {
   .home header h1 { font-size: 22px; }
-  .tile .name { font-size: 13px; }
+  .tile .name { font-size: 14px; }
   .answers .answer { font-size: 22px; }
   .seg button { font-size: 15px; }
 }

@@ -103,6 +103,16 @@ if (canBuy()) {
 setupBanner(); // banner AdMob dưới thanh tab (chỉ trong app Android)
 setupPrivacyOptions(document.getElementById('ad-privacy'));
 
+// Mở từ bảng mua gói (#dieu-khoan / #quyen-rieng-tu): bung đúng mục và cuộn tới
+function openHash() {
+  const d = document.getElementById(location.hash.slice(1));
+  if (d?.tagName !== 'DETAILS') return;
+  d.open = true;
+  d.scrollIntoView();
+}
+addEventListener('hashchange', openHash);
+openHash();
+
 // Bản web (không có plugin Firebase): thẻ đăng nhập Google theo Google Identity Services
 const titleG = `<div class="set-title"><span class="set-ico" role="img" aria-hidden="true">☁️</span><span class="set-name">${tr('Google account', 'Tài khoản Google')}</span></div>`;
 const webNote = tr('Progress is saved only in this browser; syncing works in the Android app.',

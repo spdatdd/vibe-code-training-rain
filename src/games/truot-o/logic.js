@@ -1,6 +1,6 @@
 // Logic Trượt Ô (8-puzzle 3×3): trượt các ô số về đúng thứ tự 1–8, ô trống ở góc dưới phải.
 import { levelCfg } from '../../core/engine.js';
-// Đề tạo bằng cách xáo từ lời giải k bước; số bước tối ưu tính bằng BFS.
+// Đề tạo bằng cách xáo từ lời giải k bước; số bước tối ưu tính bằng IDA*.
 import { pick } from '../../core/draw2d.js';
 import { tr } from '../../core/i18n.js';
 
@@ -15,27 +15,30 @@ export function slide(state, i) {
   return a.join('');
 }
 
-// Số bước ít nhất từ state về GOAL. Đề chỉ xáo tối đa ~22 bước nên chỉ cần BFS từ GOAL tới độ sâu 24,
-// làm một lần rồi tra bảng (≈ vài chục nghìn trạng thái).
-let DIST = null;
+// Số bước ít nhất từ state về GOAL: tìm sâu dần (IDA*) với tổng khoảng cách từng ô tới chỗ đúng.
+// Không dựng bảng mọi trạng thái (từng làm khựng gần 1 giây ở câu đầu). Quá DEPTH bước → Infinity.
 const DEPTH = 24;
+const away = (v, i) => Math.abs(((v - 1) / 3 | 0) - (i / 3 | 0)) + Math.abs((v - 1) % 3 - i % 3);
 export function optimal(state) {
-  if (!DIST) {
-    DIST = new Map([[GOAL, 0]]);
-    let frontier = [GOAL];
-    for (let d = 1; d <= DEPTH && frontier.length; d++) {
-      const next = [];
-      for (const s of frontier) {
-        const z = s.indexOf('0');
-        for (const i of NB[z]) {
-          const n = slide(s, i);
-          if (!DIST.has(n)) { DIST.set(n, d); next.push(n); }
-        }
-      }
-      frontier = next;
+  const a = [...state].map(Number);
+  // g: số bước đã đi, h: khoảng cách còn lại, prev: ô trống vừa ở đâu (không đi ngược lại)
+  const search = (z, prev, g, h, limit) => {
+    if (h === 0) return true;
+    for (const i of NB[z]) {
+      if (i === prev) continue;
+      const v = a[i], h2 = h - away(v, i) + away(v, z);
+      if (g + 1 + h2 > limit) continue;
+      a[z] = v; a[i] = 0;
+      const ok = search(i, z, g + 1, h2, limit);
+      a[i] = v; a[z] = 0;
+      if (ok) return true;
     }
-  }
-  return DIST.get(state) ?? Infinity;
+    return false;
+  };
+  const h0 = a.reduce((n, v, i) => n + (v ? away(v, i) : 0), 0);
+  // Mỗi bước đổi h đúng 1 đơn vị nên số bước luôn cùng chẵn lẻ với h0
+  for (let limit = h0; limit <= DEPTH; limit += 2) if (search(a.indexOf(0), -1, 0, h0, limit)) return limit;
+  return Infinity;
 }
 
 export const slideGame = {

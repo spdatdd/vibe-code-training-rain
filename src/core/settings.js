@@ -2,8 +2,15 @@
 const KEY = 'ren-luyen-nao:settings';
 // motion: 'more' (nhiều hiệu ứng) | 'less' (ít); mặc định theo cài đặt giảm chuyển động của máy
 const reduce = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Cỡ chữ mặc định theo cỡ chữ hệ thống Android (MainActivity.java ghi vào 'sys-font'; web không có → Vừa)
+function sysSize() {
+  try {
+    const f = +localStorage.getItem('ren-luyen-nao:sys-font');
+    return f >= 1.3 ? 'xl' : f >= 1.15 ? 'lg' : 'md';
+  } catch { return 'md'; }
+}
 // lang: 'vi' (mặc định) | 'en'
-export const DEFAULT_SETTINGS = { lang: 'vi', size: 'md', contrast: false, sound: true, slow: false, motion: reduce() ? 'less' : 'more' };
+export const DEFAULT_SETTINGS = { lang: 'vi', size: sysSize(), contrast: false, sound: true, slow: false, motion: reduce() ? 'less' : 'more' };
 
 export function loadSettings() {
   try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { ...DEFAULT_SETTINGS }; }
